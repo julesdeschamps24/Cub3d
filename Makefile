@@ -1,0 +1,50 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/01/28 02:15:19 by sacgarci          #+#    #+#              #
+#    Updated: 2025/03/04 00:07:36 by sacgarci         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+CC = cc
+NAME = cub3D
+HEADER = inc/cub3d.h
+SRCS = src/main.c
+OBJS = $(SRCS:.c=.o)
+CFLAGS = -Wall -Wextra -Werror -g -I libft -I minilibx-linux -I inc
+MLX = minilibx-linux/libmlx.a
+LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
+LIBFT = libft/libft.a
+
+all:$(NAME)
+
+$(NAME): $(MLX) $(OBJS) $(LIBFT)
+	$(CC) $(OBJS) $(LDFLAGS) -o $(NAME) -lm
+
+%.o : %.c $(HEADER_BONUS) $(HEADER)
+	$(CC) $(CFLAGS) $< -c -o $@
+
+$(LIBFT):
+	make -C libft
+
+$(MLX): minilibx-linux
+	make -C minilibx-linux
+
+minilibx-linux:
+	git clone https://github.com/42Paris/minilibx-linux.git
+
+fclean: clean
+	rm -f $(NAME) $(LIBFT) $(MLX)
+
+clean:
+	make clean -C libft
+	make clean -C minilibx-linux
+	rm -f $(OBJS)
+
+re: fclean all
+
+.PHONY: all fclean clean re
