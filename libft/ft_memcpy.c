@@ -1,27 +1,33 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_memcpy.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/08 01:30:42 by sacgarci          #+#    #+#             */
-/*   Updated: 2024/10/11 18:34:55 by sacgarci         ###   ########.fr       */
-/*                                                                            */
+/*																			*/
+/*														:::	  ::::::::   */
+/*   ft_memcpy.c										:+:	  :+:	:+:   */
+/*													+:+ +:+		 +:+	 */
+/*   By: judescha <marvin@42.fr>					+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2024/10/08 15:19:26 by judescha		  #+#	#+#			 */
+/*   Updated: 2025/02/25 01:36:20 by judescha		 ###   ########.fr	   */
+/*																			*/
 /* ************************************************************************** */
 
 #include "libft.h"
 
 void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	size_t	i;
+	size_t		i;
+	char		*stockd;
+	const char	*stocks;
 
 	i = 0;
-	if (!dest && !src)
+	stockd = dest;
+	stocks = src;
+	if (dest == NULL && src == NULL)
 		return (NULL);
+	if (n == 0)
+		return (dest);
 	while (i < n)
 	{
-		(((char *)dest)[i]) = (((char *)src)[i]);
+		stockd[i] = stocks[i];
 		i++;
 	}
 	return (dest);

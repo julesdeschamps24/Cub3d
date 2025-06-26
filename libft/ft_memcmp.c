@@ -1,26 +1,30 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_memcmp.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/09 18:27:51 by sacgarci          #+#    #+#             */
-/*   Updated: 2024/10/11 18:39:04 by sacgarci         ###   ########.fr       */
-/*                                                                            */
+/*																			*/
+/*														:::	  ::::::::   */
+/*   ft_memcmp.c										:+:	  :+:	:+:   */
+/*													+:+ +:+		 +:+	 */
+/*   By: judescha <marvin@42.fr>					+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2024/10/14 21:35:52 by judescha		  #+#	#+#			 */
+/*   Updated: 2024/10/14 21:42:02 by judescha		 ###   ########.fr	   */
+/*																			*/
 /* ************************************************************************** */
 
 #include "libft.h"
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
-	size_t	i;
+	size_t			i;
+	unsigned char	*str1;
+	unsigned char	*str2;
 
 	i = 0;
+	str1 = (unsigned char *)s1;
+	str2 = (unsigned char *)s2;
 	while (i < n)
 	{
-		if ((((unsigned char *)s1)[i]) != (((unsigned char *)s2)[i]))
-			return ((((unsigned char *)s1)[i]) - (((unsigned char *)s2)[i]));
+		if (str1[i] != str2[i])
+			return (str1[i] - str2[i]);
 		i++;
 	}
 	return (0);

@@ -1,32 +1,49 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_strrchr.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/09 04:34:15 by sacgarci          #+#    #+#             */
-/*   Updated: 2024/10/11 17:55:32 by sacgarci         ###   ########.fr       */
-/*                                                                            */
+/*																			*/
+/*														:::	  ::::::::   */
+/*   ft_strrchr.c									   :+:	  :+:	:+:   */
+/*													+:+ +:+		 +:+	 */
+/*   By: judescha <marvin@42.fr>					+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2024/10/14 02:32:42 by judescha		  #+#	#+#			 */
+/*   Updated: 2024/10/26 02:35:20 by judescha		 ###   ########.fr	   */
+/*																			*/
 /* ************************************************************************** */
 
 #include "libft.h"
 
+static size_t	total_occ(const char *s, int c)
+{
+	size_t	i;
+	size_t	final_occ;
+
+	i = 0;
+	final_occ = 0;
+	while (s[i])
+	{
+		if (s[i] == (char)c)
+			final_occ++;
+		i++;
+	}
+	return (final_occ);
+}
+
 char	*ft_strrchr(const char *s, int c)
 {
-	int	i;
-	int	lens;
+	size_t	i;
+	size_t	occ;
 
-	lens = ft_strlen(s);
-	i = lens;
-	if (s[lens] == (unsigned char)c)
-		return ((char *)&s[lens]);
-	i--;
-	while (i >= 0)
+	i = 0;
+	occ = 0;
+	if (s[i] == (char)c)
+		occ++;
+	while (s[i] != (char)c || occ < total_occ(s, c))
 	{
-		if (s[i] == (unsigned char)c)
-			return ((char *)&s[i]);
-		i--;
+		if (s[i] == '\0')
+			return (NULL);
+		i++;
+		if (s[i] == (char)c)
+			occ++;
 	}
-	return (NULL);
+	return ((char *)&s[i]);
 }

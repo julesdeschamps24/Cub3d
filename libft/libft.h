@@ -1,81 +1,74 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
+/*																			*/
+/*														:::	  ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/09 06:56:07 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/05/16 13:49:57 by sacgarci         ###   ########.fr       */
-/*                                                                            */
+/*													+:+ +:+		 +:+	 */
+/*   By: adrouin <adrouin@student.42.fr>			+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2025/02/10 21:28:27 by judescha		  #+#	#+#			 */
+/*   Updated: 2025/05/30 16:36:39 by adrouin          ###   ########.fr       */
+/*																			*/
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 256
-
-# endif
-
-# include <unistd.h>
+# include <stdarg.h>
 # include <stdlib.h>
+# include <unistd.h>
 
-typedef struct s_list
-{
-	void			*content;
-	struct s_list	*next;
-}					t_list;
+# define BUFFER_SIZE 1
 
-int		ft_atoi_base(const char *nptr, char *base);
-char	*get_next_line(int fd);
-int		ft_strnlen(char *str, char c);
-char	*ft_strjoin_gnl(char *s1, char *s2);
-char	*ft_calloc_gnl(int nmemb, int size);
-void	ft_strcpy(char *dest, char *src);
-int		ft_strchr_gnl(char *src, char c);
-int		ft_atoi(const char *nptr);
-void	ft_bzero(void *s, size_t n);
-void	*ft_calloc(size_t nmemb, size_t size);
-char	*ft_itoa(int n);
-int		ft_isalnum(int c);
-int		ft_isalpha(int c);
-int		ft_isascii(int c);
-int		ft_isdigit(int c);
-int		ft_isprint(int c);
-void	*ft_memchr(const void *s, int c, size_t n);
-int		ft_memcmp(const void *s1, const void *s2, size_t n);
-void	*ft_memcpy(void *dest, const void *src, size_t n);
-void	*ft_memmove(void *dest, const void *src, size_t n);
-void	*ft_memset(void *s, int c, size_t n);
-void	ft_putchar_fd(char c, int fd);
-void	ft_putendl_fd(char *s, int fd);
-void	ft_putnbr_fd(int n, int fd);
-void	ft_putstr_fd(char *s, int fd);
-char	**ft_split(char const *s, char c);
-char	*ft_strchr(const char *s, int c);
-char	*ft_strdup(const char *s);
-void	ft_striteri(char *s, void (*f)(unsigned int, char*));
-char	*ft_strjoin(char const *s1, char const *s2);
-size_t	ft_strlcat(char *dst, const char *src, size_t size);
-size_t	ft_strlcpy(char *dst, const char *src, size_t size);
-size_t	ft_strlen(const char *s);
-char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
-int		ft_strncmp(const char *s1, const char *s2, size_t n);
-char	*ft_strrchr(const char *s, int c);
-char	*ft_strnstr(const char *big, const char *little, size_t len);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-int		ft_tolower(int c);
-int		ft_toupper(int c);
-char	*ft_strtrim(char const *s1, char const *set);
-t_list	*ft_lstnew(void *content);
-void	ft_lstadd_front(t_list **lst, t_list *new_lst);
-int		ft_lstsize(t_list *lst);
-t_list	*ft_lstlast(t_list *lst);
-void	ft_lstadd_back(t_list **lst, t_list *new_lst);
-void	ft_lstdelone(t_list *lst, void (*del)(void*));
-void	ft_lstclear(t_list **lst, void (*del)(void*));
-void	ft_lstiter(t_list *lst, void (*f)(void *));
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
+void		free_s_array(char **array);
+int			ft_isdigit(int c);
+char		*ft_strchr(const char *s, int c);
+long int	ft_atol(const char *nptr);
+void		*ft_memchr(const void *s, int c, size_t n);
+int			ft_isalnum(int c);
+char		*ft_strtrim(char const *s1, char const *set);
+void		ft_striteri(char *s, void (*f)(unsigned int, char *));
+char		*buffer_update(char *buffer);
+char		*ft_line(char *buffer);
+char		*ft_append(char *buffer, char *tmp_buf);
+char		*buffer_init(int fd, char *buf);
+char		*get_next_line(int fd);
+void		ft_putnbr_fd(int n, int fd);
+void		*ft_calloc(size_t nmemb, size_t size);
+char		*ft_strmapi(char const *s, char (*f)(unsigned int, char));
+char		*ft_substr(char const *s, unsigned int start, size_t len);
+int			ft_isprint(int c);
+char		*ft_strdup(const char *s);
+char		*ft_itoa(int n);
+void		*ft_memcpy(void *dest, const void *src, size_t n);
+int			ft_sprintf(char *str, const char *input, ...);
+int			ft_printf(const char *input, ...);
+int			ft_printf_err(const char *input, ...);
+char		*ft_strnstr(const char *big, const char *little, size_t len);
+int			ft_tolower(int c);
+int			ft_isalpha(int c);
+size_t		ft_strlcpy(char *dst, const char *src, size_t size);
+void		ft_putendl_fd(char *s, int fd);
+size_t		ft_strlen(const char *str);
+void		*ft_memset(void *s, int c, size_t n);
+int			ft_memcmp(const void *s1, const void *s2, size_t n);
+void		ft_putstr_fd(char *s, int fd);
+int			ft_isascii(int c);
+char		*ft_strjoin(char *s1, char *s2);
+char		*ft_strjoin_with_size(char const *s1, size_t s1_len, char const *s2,
+				size_t s2_len);
+int			ft_strncmp(const char *s1, const char *s2, size_t n);
+int			ft_strcmp(char *s1, char *s2);
+size_t		ft_strvlen(char **array);
+void		ft_putchar_fd(char c, int fd);
+char		*ft_strrchr(const char *s, int c);
+char		**ft_split(char const *s, char c);
+void		*ft_memmove(void *dest, const void *src, size_t n);
+void		ft_bzero(void *s, size_t n);
+size_t		ft_strlcat(char *dst, const char *src, size_t size);
+int			ft_toupper(int c);
+int			ft_isspace(char c);
+char		**ft_split_space(char const *s);
+void		free_s_array(char **array);
+void		ft_strcat(char *dst, char *src);
 
 #endif

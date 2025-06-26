@@ -1,24 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstiter_bonus.c                                 :+:      :+:    :+:   */
+/*   ft_strcat.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/12 19:43:12 by sacgarci          #+#    #+#             */
-/*   Updated: 2024/10/13 04:17:37 by sacgarci         ###   ########.fr       */
+/*   Created: 2025/05/30 16:36:09 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:36:10 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstiter(t_list *lst, void (*f)(void *))
+void	ft_strcat(char *dst, char *src)
 {
-	if (!lst || !f)
-		return ;
-	while (lst)
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
+	while (dst[i])
+		i++;
+	while (src[j])
 	{
-		f(lst->content);
-		lst = lst->next;
+		dst[i] = src[j];
+		i++;
+		j++;
 	}
+	dst[i] = '\0';
 }

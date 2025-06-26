@@ -1,39 +1,49 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_memmove.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/08 17:34:20 by sacgarci          #+#    #+#             */
-/*   Updated: 2024/10/14 23:42:51 by sacgarci         ###   ########.fr       */
-/*                                                                            */
+/*																			*/
+/*														:::	  ::::::::   */
+/*   ft_memmove.c									   :+:	  :+:	:+:   */
+/*													+:+ +:+		 +:+	 */
+/*   By: judescha <marvin@42.fr>					+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2024/10/08 20:12:26 by judescha		  #+#	#+#			 */
+/*   Updated: 2024/10/22 05:34:20 by judescha		 ###   ########.fr	   */
+/*																			*/
 /* ************************************************************************** */
 
 #include "libft.h"
 
+static char	*ft_else(char *stockd, char *stocks, size_t i, size_t n)
+{
+	while (i < n)
+	{
+		stockd[i] = stocks[i];
+		i++;
+	}
+	return (stockd);
+}
+
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
 	size_t	i;
-	long	j;
+	char	*stockd;
+	char	*stocks;
 
 	i = 0;
-	if (dest == src || n == 0)
-		return (dest);
-	if (dest > src)
+	stockd = dest;
+	stocks = (char *)src;
+	if (dest == NULL && src == NULL)
+		return (NULL);
+	if (stockd > stocks)
 	{
-		j = n - 1;
-		while (j >= 0)
+		while (n > 0)
 		{
-			(((char *)dest)[j]) = (((char *)src)[j]);
-			j--;
+			n--;
+			stockd[n] = stocks[n];
 		}
-		return (dest);
 	}
-	while (i < n)
+	else
 	{
-		(((char *)dest)[i]) = (((char *)src)[i]);
-		i++;
+		ft_else(stockd, stocks, i, n);
 	}
 	return (dest);
 }

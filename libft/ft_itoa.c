@@ -1,57 +1,77 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_itoa.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/10 01:20:23 by sacgarci          #+#    #+#             */
-/*   Updated: 2024/10/11 17:07:27 by sacgarci         ###   ########.fr       */
-/*                                                                            */
+/*																			*/
+/*														:::	  ::::::::   */
+/*   ft_itoa.c										  :+:	  :+:	:+:   */
+/*													+:+ +:+		 +:+	 */
+/*   By: judescha <marvin@42.fr>					+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2024/10/17 07:24:47 by judescha		  #+#	#+#			 */
+/*   Updated: 2024/10/22 05:12:52 by judescha		 ###   ########.fr	   */
+/*																			*/
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static void	put_in_array(char *nb, int size, long long n)
+static int	size_need(int n)
 {
-	if (n < 0)
+	int	i;
+
+	i = 0;
+	if (n == -2147483648)
+		i = 11;
+	while (n != -2147483648)
 	{
-		nb[0] = '-';
-		put_in_array(nb, size, -n);
+		if (n < 0)
+			n *= -1;
+		else if (n <= 9)
+			n = -2147483648;
+		else
+			n /= 10;
+		i++;
 	}
-	else if (n >= 10)
+	return (i);
+}
+
+static char	*copy_str(char *str, int n, int j, int i)
+{
+	str[j] = '\0';
+	if (n == -2147483648)
+		str = "-2147483648";
+	else if (n < 0)
 	{
-		put_in_array(nb, size - 1, n / 10);
-		put_in_array(nb, size, n % 10);
+		str[i] = '-';
+		n *= -1;
 	}
-	else
+	while (n != -2147483648)
 	{
-		nb[size - 1] = n + 48;
+		if (n <= 9)
+		{
+			str[--j] = n + 48;
+			n = -2147483648;
+		}
+		else if (n > 9)
+		{
+			str[--j] = (n % 10) + 48;
+			n /= 10;
+		}
 	}
+	return (str);
 }
 
 char	*ft_itoa(int n)
 {
-	char		*nb;
-	long long	value;
-	int			i;
+	int		i;
+	int		j;
+	char	*str;
 
-	i = 1;
-	value = n;
-	if (value < 0)
-	{
-		value *= -1;
-		i++;
-	}
-	while (value >= 10)
-	{
-		value /= 10;
-		i++;
-	}
-	nb = malloc((i + 1) * sizeof(char));
-	if (!nb)
+	i = 0;
+	j = size_need(n);
+	if (n == -2147483648)
+		return (ft_strdup("-2147483648"));
+	else
+		str = (char *)malloc(sizeof(char) * (j + 1));
+	if (!str)
 		return (NULL);
-	put_in_array(nb, i, n);
-	nb[i] = '\0';
-	return (nb);
+	str = copy_str(str, n, j, i);
+	return (str);
 }

@@ -1,13 +1,13 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_strlcat.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/08 20:09:08 by sacgarci          #+#    #+#             */
-/*   Updated: 2024/10/09 16:40:50 by sacgarci         ###   ########.fr       */
-/*                                                                            */
+/*																			*/
+/*														:::	  ::::::::   */
+/*   ft_strlcat.c									   :+:	  :+:	:+:   */
+/*													+:+ +:+		 +:+	 */
+/*   By: judescha <marvin@42.fr>					+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2024/10/11 20:07:59 by judescha		  #+#	#+#			 */
+/*   Updated: 2024/10/11 23:34:26 by judescha		 ###   ########.fr	   */
+/*																			*/
 /* ************************************************************************** */
 
 #include "libft.h"
@@ -16,22 +16,19 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
 	size_t	i;
 	size_t	j;
-	size_t	lendst;
 
-	if (dst == NULL && size == 0)
+	if (size == 0)
 		return (ft_strlen(src));
-	lendst = ft_strlen(dst);
-	j = 0;
-	i = lendst;
-	if (size > 0 && size > lendst)
+	i = 0;
+	while ((dst[i]) && i < size)
+		i++;
+	j = i;
+	while ((src[i - j]) && (i < size - 1))
 	{
-		while (src[j] && j < (size - lendst - 1))
-		{
-			dst[i + j] = src[j];
-			j++;
-		}
-		dst[i + j] = '\0';
-		return (ft_strlen(src) + lendst);
+		dst[i] = *(char *)&src[i - j];
+		i++;
 	}
-	return (size + ft_strlen(src));
+	if (j < size)
+		dst[i] = '\0';
+	return (ft_strlen(src) + j);
 }
