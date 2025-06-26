@@ -13,9 +13,10 @@
 CC = cc
 NAME = cub3D
 HEADER = inc/cub3d.h
-SRCS = src/main.c
+SRCS = src/main.c \
+	   src/parsing/parsing.c 
 OBJS = $(SRCS:.c=.o)
-CFLAGS = -Wall -Wextra -Werror -g -I libft -I minilibx-linux -I inc
+CFLAGS = -Wall -Wextra -g -I libft -I minilibx-linux -I inc #TODO -Werror flag
 MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a

@@ -11,10 +11,11 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include "errors/errors_parsing.h"
 
 int	main(int argc, char **argv)
 {
-	(void) argv;
 	if (argc != 2)
-		write(2, ERROR_ARGS, 40);
+		write(2, ERROR_ARGS, sizeof(ERROR_ARGS));
+	parsing(argc);
 }
