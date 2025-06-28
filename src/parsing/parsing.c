@@ -47,7 +47,11 @@ int	parsing(char *filename, t_args *args)
 {
 	int		fd;
 	char	*file;
+	char	*extension;
 
+	extension = ft_strnstr(filename, ".cub", ft_strlen(filename));
+	if (!extension || *(extension + 4))
+		return (error_return(ERR_FORMAT, 1));
 	fd = open(filename, O_RDONLY);
 	if (fd == -1)
 		return (perror_return(filename, 1));

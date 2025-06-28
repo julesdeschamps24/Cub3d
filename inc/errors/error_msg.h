@@ -17,6 +17,7 @@
 
 # define ERROR_ARGS "Correct format : ./cub3D [map_name].cub\n"
 # define ERR_EMPTY_MAP "Error: empty map\n"
+# define ERR_FORMAT "Error: file is not a '.cub' extension\n"
 
 int	error_return(char *err_msg, int status);
 int	perror_return(char *file, int status);
