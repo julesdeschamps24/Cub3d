@@ -1,18 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   errors_parsing.h                                   :+:      :+:    :+:   */
+/*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 18:03:55 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/06/26 18:03:55 by sacgarci         ###   ########.fr       */
+/*   Created: 2025/06/27 00:53:56 by sacgarci          #+#    #+#             */
+/*   Updated: 2025/06/27 00:53:56 by sacgarci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef ERRORS_PARSING_H
-# define ERRORS_PARSING_H
+#ifndef PARSING_H
+# define PARSING_H
 
-# define ERROR_ARGS "Correct format : ./cub3D [map_name].cub\n"
+# include "libft.h"
+# include <fcntl.h>
+# include "struct.h"
+
+int	parsing(char *file, t_args *args);
 
 #endif

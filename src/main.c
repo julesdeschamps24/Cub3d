@@ -11,11 +11,25 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
-#include "errors/errors_parsing.h"
+
+t_args	*init_args(void)
+{
+	t_args *args;
+
+	args = malloc(sizeof(t_args));
+	if (!args)
+		return (NULL);
+	args->map = NULL;
+}
 
 int	main(int argc, char **argv)
 {
+	t_args *args;
+
 	if (argc != 2)
-		write(2, ERROR_ARGS, sizeof(ERROR_ARGS));
-	parsing(argc);
+		return (error_return(ERROR_ARGS, 1));
+	args = init_args();
+	if (!args)
+		return (1);
+	parsing(argv[1], args);
 }
