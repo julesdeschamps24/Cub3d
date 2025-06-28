@@ -15,12 +15,15 @@ NAME = cub3D
 HEADER = inc/cub3d.h
 SRCS = src/main.c \
 	   src/parsing/parsing.c \
+	   src/parsing/texture.c \
 	   src/error/error.c 
 OBJS = $(SRCS:.c=.o)
 CFLAGS = -Wall -Wextra -g -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/errors -I inc/structs#TODO -Werror flag
 MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a
+
+ARGS = maps/test.xpm
 
 all:$(NAME)
 
@@ -47,6 +50,13 @@ clean:
 	make clean -C minilibx-linux
 	rm -f $(OBJS)
 
+
+run: all
+	./$(NAME) $(ARGS)
+
+run2: all
+	valgrind --show-leak-kinds=all --leak-check=full --track-fds=yes ./$(NAME) $(ARGS)
+
 re: fclean all
 
-.PHONY: all fclean clean re
+.PHONY: all fclean clean run run2 re 

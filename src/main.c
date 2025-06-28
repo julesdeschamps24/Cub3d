@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include <stdlib.h>
 
 t_args	*init_args(void)
 {
@@ -20,6 +21,7 @@ t_args	*init_args(void)
 	if (!args)
 		return (NULL);
 	args->map = NULL;
+	return (args);
 }
 
 int	main(int argc, char **argv)
@@ -31,5 +33,9 @@ int	main(int argc, char **argv)
 	args = init_args();
 	if (!args)
 		return (1);
-	parsing(argv[1], args);
+	if(parsing(argv[1], args) == 1)
+	{
+		free(args);
+		return (1);
+	}
 }

@@ -11,7 +11,9 @@
 /* ************************************************************************** */
 
 #include "parsing.h"
+#include "texture.h"
 #include "error_msg.h"
+#include <unistd.h>
 
 int parsing(char *file, t_args *args)
 {
@@ -19,9 +21,11 @@ int parsing(char *file, t_args *args)
 
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
+		return (perror_return(file, 1));
+	if(texture_parsing(file, fd, args) == 1)
 	{
-		perror(file);
+		close(fd);
 		return (1);
 	}
-//	texture_parsing(fd);
+	return (0);
 }

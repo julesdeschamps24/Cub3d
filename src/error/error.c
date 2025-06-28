@@ -10,10 +10,17 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "libft.h"
+#include "error_msg.h"
+#include "libft.h"
+
+int	perror_return(char *file, int status)
+{
+	perror(file);
+	return (status);
+}
 
 int	error_return(char *err_msg, int status)
 {
-	ft_printf_err("%s\n", err_msg);
+	write(2, err_msg, ft_strlen(err_msg));
 	return (status);
 }

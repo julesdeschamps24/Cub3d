@@ -13,8 +13,12 @@
 #ifndef ERROR_MSG_H
 # define ERROR_MSG_H
 
-# define ERROR_ARGS "Correct format : ./cub3D [map_name].cub"
+# include <stdio.h>
+
+# define ERROR_ARGS "Correct format : ./cub3D [map_name].cub\n"
+# define ERR_EMPTY_MAP "Error: empty map\n"
 
 int	error_return(char *err_msg, int status);
+int	perror_return(char *file, int status);
 
 #endif

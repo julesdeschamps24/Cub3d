@@ -14,8 +14,8 @@
 # define PARSING_H
 
 # include "libft.h"
-# include <fcntl.h>
 # include "struct.h"
+# include <fcntl.h>
 
 int	parsing(char *file, t_args *args);
 

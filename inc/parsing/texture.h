@@ -1,0 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   texture.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/28 02:06:45 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/28 02:06:46 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef TEXTURE_H
+# define TEXTURE_H
+
+# include "libft.h"
+# include "struct.h"
+# include <fcntl.h>
+
+int	texture_parsing(char *file, int fd, t_args *args);
+
+#endif
