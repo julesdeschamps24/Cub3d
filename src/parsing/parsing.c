@@ -15,17 +15,48 @@
 #include "error_msg.h"
 #include <unistd.h>
 
-int parsing(char *file, t_args *args)
+static char	*read_map(int fd)
 {
-	int	fd;
+	char	*file;
+	char	*tmp;
+	int		br;
+	char	buf[BUFSIZE];
 
-	fd = open(file, O_RDONLY);
+	br = read(fd, buf, sizeof(buf) - 1);
+	buf[br] = '\0';
+	if (br == 0)
+	{
+		ft_printf_err("%s", ERR_EMPTY_MAP);
+		return (NULL);
+	}
+	file = ft_strdup(buf);
+	while (file && br > 0)
+	{
+		br = read(fd, buf, sizeof(buf) - 1);
+		buf[br] = '\0';
+		tmp = ft_strdup(file);
+		free(file);
+		file = ft_strjoin(tmp, buf);
+		if (tmp)
+			free(tmp);
+	}
+	return (file);
+}
+
+int	parsing(char *filename, t_args *args)
+{
+	int		fd;
+	char	*file;
+
+	fd = open(filename, O_RDONLY);
 	if (fd == -1)
-		return (perror_return(file, 1));
-	if(texture_parsing(file, fd, args) == 1)
+		return (perror_return(filename, 1));
+	file = read_map(fd);
+	if (!file || texture_parsing(file, fd, args) == 1)
 	{
 		close(fd);
 		return (1);
 	}
+	free(file);
 	return (0);
 }
