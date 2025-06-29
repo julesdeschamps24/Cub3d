@@ -3,7 +3,39 @@
 #include "mlx.h"
 #include "struct.h"
 #include "texture.h"
-#include <stdio.h>
+
+// ft_strlen pour prendre n'importe qu'elle taille de message
+
+// int	extract_rest(char *file, t_args *args)
+// {
+// const char	*directions[NB_XML] = {"NO", "SO", "WE", "EA"};
+// int			i;
+// int			j;
+// int			size;
+//
+// i = 0;
+// j = 0;
+// size = ft_strlen(directions[j]);
+// while (file[i] && j < NB_XML)
+// {
+// if (file[i] == directions[j][0])
+// {
+// if (ft_strncmp(&file[i], directions[j], size) == 0
+// && ft_isspace(file[i + size]) == true)
+// {
+// if (cardinal_data(&file[i + size], args, j) == 1)
+// return (-1);
+// j++;
+// if (j < NB_XML)
+// size = ft_strlen(directions[j]);
+// }
+// }
+// i++;
+// }
+// if(j < 4)
+// return (error_return(MISS_TEXTURE, 1));
+// return (i);
+// }
 
 static char	*cardinal_path(char *file)
 {
@@ -31,14 +63,7 @@ static char	*cardinal_path(char *file)
 	return (path);
 }
 
-static int fill_args(char *path, t_args *args)
-{
-	// if(args->surfaces.n_texture.addr == NULL)
-	// {
-	// }
-}
-
-static int	cardinal_data(char *file, t_args *args)
+static int	cardinal_data(char *file, t_args *args, int j)
 {
 	int		i;
 	char	*path;
@@ -49,36 +74,33 @@ static int	cardinal_data(char *file, t_args *args)
 	path = cardinal_path(&file[i]);
 	if (path == NULL)
 		return (1);
-	fill_args(path, args);
-	free(path);
+	args->surfaces.cardinals[j].img_path = path;
 	return (0);
 }
 
 int	extract_all_cardinals(char *file, t_args *args)
 {
-	const char	*directions[NB_XML] = {"NO", "SO", "WE", "EA"};
+	const char	*directions[NB_CARD] = {"NO", "SO", "WE", "EA"};
 	int			i;
 	int			j;
-	int			size;
 
 	i = 0;
 	j = 0;
-	size = ft_strlen(directions[j]);
-	while (file[i] && j < NB_XML)
+	while (file[i] && j < NB_CARD)
 	{
 		if (file[i] == directions[j][0])
 		{
-			if (ft_strncmp(&file[i], directions[j], size) == 0
-				&& ft_isspace(file[i + size]) == true)
+			if (ft_strncmp(&file[i], directions[j], 2) == 0 && ft_isspace(file[i
+						+ 2]) == true)
 			{
-				if (cardinal_data(&file[i + size], args) == 1)
+				if (cardinal_data(&file[i + 2], args, j) == 1)
 					return (-1);
 				j++;
-				if (j < NB_XML)
-					size = ft_strlen(directions[j]);
 			}
 		}
 		i++;
 	}
+	if (j < NB_CARD)
+		return (error_return(MISS_TEXTURE, -1));
 	return (i);
 }

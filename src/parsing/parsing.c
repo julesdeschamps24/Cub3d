@@ -12,7 +12,9 @@
 
 #include "parsing.h"
 #include "texture.h"
+#include "free.h"
 #include "error_msg.h"
+#include <stdlib.h>
 #include <unistd.h>
 
 static char	*read_map(int fd)
@@ -59,6 +61,9 @@ int	parsing(char *filename, t_args *args)
 	if (!file || texture_parsing(file, args) == 1)
 	{
 		close(fd);
+		if(file != NULL)
+			free(file);
+		free_args(args);
 		return (1);
 	}
 	free(file);
