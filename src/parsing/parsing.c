@@ -56,7 +56,7 @@ int	parsing(char *filename, t_args *args)
 	if (fd == -1)
 		return (perror_return(filename, 1));
 	file = read_map(fd);
-	if (!file || texture_parsing(file, fd, args) == 1)
+	if (!file || texture_parsing(file, args) == 1)
 	{
 		close(fd);
 		return (1);

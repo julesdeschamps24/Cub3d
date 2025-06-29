@@ -14,7 +14,6 @@
 # define CUB3D_H
 
 # include "mlx.h"
-# include "mlx_int.h"
 # include "libft.h"
 # include "error_msg.h"
 # include "parsing.h"

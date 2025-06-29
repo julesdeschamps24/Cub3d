@@ -1,24 +1,27 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   texture.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/29 02:42:27 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/29 02:42:27 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error_msg.h"
 #include "libft.h"
 #include "struct.h"
 #include "texture.h"
 #include <stdio.h>
 
-static int	extract_cardinal(char *content, t_args *args)
+int	texture_parsing(char *file, t_args *args)
 {
-	static const char	*directions[4] = {"NO", "SO", "WE", "EA"};
-	int i;
+	int	i;
 
-	i = 0;
-
-	while(content[i])
-	{
-		i++;
-	}
-	return (0);
-}
-
-int	texture_parsing(char *file, int fd, t_args *args)
-{
+	i = extract_all_cardinals(file, args);
+	if (i == -1)
+		return (1);
 	return (0);
 }

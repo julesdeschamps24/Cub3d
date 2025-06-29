@@ -15,18 +15,27 @@
 
 # include "libft.h"
 # include "mlx.h"
-# include "mlx_int.h"
 
 # define BUFSIZE 4096
+# define NB_XML 4
+
+typedef struct s_img
+{
+	void		*img;
+	char		*addr;
+	int			bits_per_pixel;
+	int			line_length;
+	int			endian;
+}				t_img;
 
 typedef struct s_textures
 {
 	int			ceiling_color;
 	int			floor_color;
+	t_img		n_texture;
 	t_img		s_texture;
 	t_img		w_texture;
 	t_img		e_texture;
-	t_img		n_texture;
 	t_img		sprite;
 }				t_textures;
 

@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 t_args	*init_args(void)
@@ -21,6 +22,10 @@ t_args	*init_args(void)
 	if (!args)
 		return (NULL);
 	args->map = NULL;
+	// args->surfaces.n_texture.addr = NULL;
+	// args->surfaces.s_texture.addr = NULL;
+	// args->surfaces.w_texture.addr = NULL;
+	// args->surfaces.e_texture.addr = NULL;
 	return (args);
 }
 
