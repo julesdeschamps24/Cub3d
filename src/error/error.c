@@ -11,7 +11,21 @@
 /* ************************************************************************** */
 
 #include "error_msg.h"
+#include "struct.h"
+#include "free.h"
 #include "libft.h"
+#include <stdlib.h>
+
+int	freerror_return(void *ptr, int floor, char *err_msg, int status)
+{
+	if (err_msg != NULL)
+		write(2, err_msg, ft_strlen(err_msg));
+	if (floor == 1)
+		(free((char *)ptr));
+	if (floor == 2)
+		 free_args((t_args *)ptr);
+	return (status);
+}
 
 int	perror_return(char *file, int status)
 {

@@ -18,8 +18,10 @@
 # define ERROR_ARGS "Correct format : ./cub3D [map_name].cub\n"
 # define ERR_EMPTY_MAP "Error: empty map\n"
 # define ERR_FORMAT "Error: file is not a '.cub' extension\n"
+# define MISS_TEXTURE "Error: missing texture definition\n"
 
 int	error_return(char *err_msg, int status);
 int	perror_return(char *file, int status);
+int	freerror_return(void *ptr, int floor, char *err_msg, int status);
 
 #endif
