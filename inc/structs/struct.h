@@ -19,6 +19,13 @@
 # define BUFSIZE 4096
 # define NB_CARD 4
 
+typedef enum s_rgb
+{
+	RED,
+	GREEN,
+	BLUE
+}	t_rgb;
+
 typedef enum s_cardinals
 {
 	NORTH,

@@ -16,6 +16,7 @@
 # include "mlx.h"
 # include "libft.h"
 # include "error_msg.h"
+# include "free.h"
 # include "parsing.h"
 # include "struct.h"
 # include <math.h>

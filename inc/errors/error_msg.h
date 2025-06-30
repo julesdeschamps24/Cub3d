@@ -19,6 +19,8 @@
 # define ERR_EMPTY_MAP "Error: empty map\n"
 # define ERR_FORMAT "Error: file is not a '.cub' extension\n"
 # define MISS_TEXTURE "Error: missing texture definition\n"
+# define ERR_COLOR_RANGE "Error: Color values must be between 0 and 255.\n"
+# define INPUT_PATTERN "Error: Input pattern must be [0-255],[0-255],[0-255].\n"
 
 int	error_return(char *err_msg, int status);
 int	perror_return(char *file, int status);

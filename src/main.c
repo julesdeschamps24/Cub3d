@@ -14,6 +14,7 @@
 #include "struct.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 t_args	*init_args(void)
 {
@@ -41,4 +42,5 @@ int	main(int argc, char **argv)
 		return (1);
 	if (parsing(argv[1], args) == 1)
 		return (1);
+	free_args(args);
 }

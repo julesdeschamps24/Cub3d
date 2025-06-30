@@ -1,6 +1,5 @@
 #include "error_msg.h"
 #include "libft.h"
-#include "mlx.h"
 #include "struct.h"
 #include "texture.h"
 
@@ -91,7 +90,7 @@ int	extract_all_cardinals(char *file, t_args *args)
 		if (file[i] == directions[j][0])
 		{
 			if (ft_strncmp(&file[i], directions[j], 2) == 0 && ft_isspace(file[i
-						+ 2]) == true)
+					+ 2]) == true)
 			{
 				if (cardinal_data(&file[i + 2], args, j) == 1)
 					return (-1);
