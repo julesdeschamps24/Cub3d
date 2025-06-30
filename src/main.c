@@ -20,7 +20,7 @@ t_args	*init_args(void)
 	args = malloc(sizeof(t_args));
 	if (!args)
 		return (NULL);
-	args->map = NULL;
+	args->game.map = NULL;
 	return (args);
 }
 

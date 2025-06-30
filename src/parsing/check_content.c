@@ -1,0 +1,85 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_content.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/30 06:38:27 by sacgarci          #+#    #+#             */
+/*   Updated: 2025/06/30 06:38:27 by sacgarci         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "parsing.h"
+#include "error_msg.h"
+#include <stdbool.h>
+
+static int	check_closed(bool *is_closed, int row, int i, char **map)
+{
+	if (map[row][i] == '1')
+		*is_closed = true;
+	else if (map[row][i] == ' ')
+		*is_closed = false;
+	else if (is_map_part(map[row][i], false, true, true) &&
+			(*is_closed == 0
+			|| !map[row][i + 1]
+			|| map[row][i + 1] == ' '
+			|| !map[row + 1]
+			|| row == 0
+			|| i >= (int)ft_strlen(map[row - 1])
+			|| (i < (int)ft_strlen(map[row - 1]) && map[row - 1][i] == ' ')
+			|| i >= (int)ft_strlen(map[row + 1])
+			|| (i < (int)ft_strlen(map[row + 1]) && map[row + 1][i] == ' ')))
+		return (0);
+	return (1);
+}
+
+static void	check_player(char c, t_args *args, bool *search_player)
+{
+	if (is_map_part(c, false, true, false))
+	{
+		*search_player = false;
+		args->game.player_direction = c;
+	}
+}
+
+static int	check_routine(t_args *args, char **map,
+		int row, bool *search_player)
+{
+	int		i;
+	bool	is_closed;
+
+	i = 0;
+	is_closed = false;
+	while (map[row][i] == ' '
+		|| is_map_part(map[row][i], true, search_player, true))
+	{
+		if (!check_closed(&is_closed, row, i, map))
+			return (error_return(ERR_NOT_CLOSED, 1));
+		check_player(map[row][i], args, search_player);
+		++i;
+	}
+	if (is_map_part(map[row][i], false, true, true))
+		return (error_return(ERR_TOO_MANY_PLAYERS, 1));
+	else if (map[row][i])
+		return (error_return(ERR_INVALID_ID, 1));
+	return (0);
+}
+
+int	check_map(char **map, t_args *args)
+{
+	int		row;
+	bool	search_player;
+
+	search_player = true;
+	row = 0;
+	while (map[row])
+	{
+		if (check_routine(args, map, row, &search_player))
+			return (1);
+		++row;
+	}
+	if (search_player)
+		return (error_return(ERR_NO_PLAYER, 1));
+	return (0);
+}

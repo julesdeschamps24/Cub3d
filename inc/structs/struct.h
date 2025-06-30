@@ -30,9 +30,17 @@ typedef struct s_textures
 	t_img		sprite;
 }				t_textures;
 
+typedef struct s_game
+{
+	char	**map;
+	char	player_direction;
+	int		player_x;
+	int		player_y;
+}	t_game;
+
 typedef struct s_args
 {
-	char		**map;
+	t_game		game;
 	t_textures	surfaces;
 }				t_args;
 

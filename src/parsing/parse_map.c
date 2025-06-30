@@ -12,92 +12,44 @@
 
 #include "parsing.h"
 #include "error_msg.h"
+#include <stdbool.h>
 
-static int	is_map_part(char c)
+int	is_map_part(char c, bool include_walls,
+		bool include_player, bool include_content)
 {
-	if (c == '1' || c == '0' || c == 'S' || c == 'N' || c == 'W' || c == 'E')
+	if ((include_walls && c == '1') || (include_content && c == '0')
+		|| (include_player && (c == 'S' || c == 'N' || c == 'W' || c == 'E')))
 		return (1);
 	return (0);
 }
 
-static int	check_closed(int *is_closed, char c, char c_next)
-{
-	if (c == '1')
-		*is_closed = 1;
-	else if (c == ' ')
-		*is_closed = 0;
-	else if ((*is_closed == 0 && c == '0')
-		|| (c == '0' && (!c_next || c_next == ' ')))
-		return (error_return(ERR_NOT_CLOSED, 0));
-}
-
-static int	check_horizontal(char **map)
+static int	check_empty_and_skip_spaces(char *file)
 {
 	int	i;
-	int	row;
-	int	is_closed;
 
-	is_closed = -1;
-	row = 0;
-	while (map[row])
-	{
-		i = 0;
-		while (map[row][i] == ' ' || is_map_part(map[row][i]))
-		{
-			if (!check_closed(&is_closed, map[row][i]))
-				return (-1);
-			++i;
-		}
-		if (map[row][i])
-			return (error_return(ERR_INVALID_ID, -1));
-		++row;
-	}
-	return (0);
-}
-
-static int	check_vertical(char **map)
-{
-	int	i;
-	int	row;
-	int	is_closed;
-
-	is_closed = -1;
 	i = 0;
-	while (map[row] && map[row][i])
+	while (ft_isspace(file[i]))
 	{
-		row = 0;
-		while (map[row] && i < ft_strlen(map[row]))
-			++row;
-		while (map[row] && (map[row][i] == ' ' || is_map_part(map[row][i])))
+		if (file[i] == '\n')
 		{
-			if (map[row][i] == '1')
-				is_closed *= -1;
-			else if (is_closed == -1 && map[row][i] == '0')
-				return (error_return(ERR_NOT_CLOSED, 1))
-			++row;
+			file += i;
+			i = 0;
 		}
-		if (map[row])
-			return (error_return(ERR_INVALID_ID, 1));
 		++i;
 	}
-}
-
-static int	check_map(char **map)
-{
+	if (!file[i])
+		return (error_return(ERR_EMPTY_MAP, 1));
+	return (0);
 }
 
 int	parse_map(t_args *args, char *file)
 {
-	int	i;
-
-	while (ft_isspace(file[i]))
-	{
-		if (file[i] == '\n')
-			file += i;
-		++i;
-	}
-	args->map = ft_split(file, '\n');
-	if (!args->map)
+	if (check_empty_and_skip_spaces(file))
 		return (1);
-	check_map(args->map);
+	args->game.map = map_splitter(file);
+	if (!args->game.map)
+		return (1);
+	if (check_map(args->game.map, args))
+		return (1);
+	return (0);
 }
