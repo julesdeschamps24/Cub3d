@@ -19,12 +19,15 @@
 # define ERR_EMPTY_MAP "Error: empty map\n"
 # define ERR_FORMAT "Error: file is not a '.cub' extension\n"
 # define ERR_NOT_CLOSED "Error: the map is not surrounded by walls\n"
-# define ERR_TOO_MANY_PLAYERS "Error: there is more than one player on the map\n"
+# define ERR_TOO_MANY_PLAYERS "Error: there is more than one player\n"
 # define ERR_NO_PLAYER "Error: there is no player on the map\n"
 # define ERR_INVALID_ID "Error: the map contains an invalid symbol\n"
-# define ERR_INVALID_AFTER_MAP "Error: invalid character detected after map\n"
+# define MISS_TEXTURE "Error: missing texture definition\n"
+# define ERR_COLOR_RANGE "Error: Color values must be between 0 and 255.\n"
+# define INPUT_PATTERN "Error: Input pattern must be [0-255],[0-255],[0-255].\n"
 
 int	error_return(char *err_msg, int status);
 int	perror_return(char *file, int status);
+int	freerror_return(void *ptr, int floor, char *err_msg, int status);
 
 #endif

@@ -16,7 +16,13 @@
 # include "libft.h"
 # include "struct.h"
 # include <fcntl.h>
+# include <stdbool.h>
+# include <stdio.h>
+# include <stdlib.h>
 
-int	texture_parsing(char *file, int fd, t_args *args);
+int	texture_parsing(char **file, t_args *args);
+int	extract_all_cardinals(char *file, t_args *args);
+int	extract_bound(t_args *args, char *file, int i);
+int	go_to_bound_color(char *file, int i, char bound);
 
 #endif

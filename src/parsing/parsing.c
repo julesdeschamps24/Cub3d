@@ -10,9 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "error_msg.h"
+#include "free.h"
 #include "parsing.h"
 #include "texture.h"
-#include "error_msg.h"
+#include <stdlib.h>
 #include <unistd.h>
 
 static char	*read_map(int fd)
@@ -48,6 +50,7 @@ int	parsing(char *filename, t_args *args)
 	int		fd;
 	char	*file;
 	char	*extension;
+	char	*save;
 
 	extension = ft_strnstr(filename, ".cub", ft_strlen(filename));
 	if (!extension || *(extension + 4))
@@ -56,11 +59,16 @@ int	parsing(char *filename, t_args *args)
 	if (fd == -1)
 		return (perror_return(filename, 1));
 	file = read_map(fd);
-	if (!file || texture_parsing(file, fd, args) == 1 || parse_map(args, file) == 1)
+	save = file;
+	if (!file || texture_parsing(&file, args) == 1
+		|| parse_map(args, file) == 1)
 	{
 		close(fd);
+		if (save != NULL)
+			free(save);
+		free_args(args);
 		return (1);
 	}
-	free(file);
+	free(save);
 	return (0);
 }

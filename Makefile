@@ -19,9 +19,12 @@ SRCS = src/main.c \
 	   src/parsing/parse_map.c \
 	   src/parsing/map_splitter.c \
 	   src/parsing/check_content.c \
-	   src/error/error.c 
+	   src/parsing/extract_cardinal.c \
+	   src/parsing/extract_bound.c \
+	   src/error/error.c \
+	   src/free/free_struct.c
 OBJS = $(SRCS:.c=.o)
-CFLAGS = -Wall -Wextra -g -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/errors -I inc/structs#TODO -Werror flag
+CFLAGS = -Wall -Wextra -g -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/errors -I inc/free -I inc/structs#TODO -Werror flag
 MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a

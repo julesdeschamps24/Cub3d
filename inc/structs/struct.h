@@ -15,19 +15,42 @@
 
 # include "libft.h"
 # include "mlx.h"
-# include "mlx_int.h"
 
 # define BUFSIZE 4096
+# define NB_CARD 4
+
+typedef enum s_rgb
+{
+	RED,
+	GREEN,
+	BLUE
+}	t_rgb;
+
+typedef enum s_cardinals
+{
+	NORTH,
+	SOUTH,
+	WEST,
+	EST
+}				t_cardinals;
+
+typedef struct s_img
+{
+	void		*mlx_ptr;
+	void		*img_ptr;
+	char		*img_path;
+	int			img_w;
+	int			img_h;
+
+}				t_img;
 
 typedef struct s_textures
 {
 	int			ceiling_color;
 	int			floor_color;
-	t_img		s_texture;
-	t_img		w_texture;
-	t_img		e_texture;
-	t_img		n_texture;
-	t_img		sprite;
+	t_img		cardinals[4];
+	// t_img 		sprite[4];
+	// t_img 		door[4];
 }				t_textures;
 
 typedef struct s_game
