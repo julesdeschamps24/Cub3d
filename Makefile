@@ -21,6 +21,7 @@ SRCS = src/main.c \
 	   src/parsing/check_content.c \
 	   src/parsing/extract_cardinal.c \
 	   src/parsing/extract_bound.c \
+	   src/mlx/mlx_init.c \
 	   src/error/error.c \
 	   src/free/free_struct.c
 OBJS = $(SRCS:.c=.o)
@@ -29,7 +30,7 @@ MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a
 
-ARGS = maps/test2.cub
+ARGS = maps/test3.cub
 
 all:$(NAME)
 

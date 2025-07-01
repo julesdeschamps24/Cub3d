@@ -40,7 +40,9 @@ int	main(int argc, char **argv)
 	args = init_args();
 	if (!args)
 		return (1);
-	if (parsing(argv[1], args) == 1)
+	if (parsing(argv[1], args) == 1 )
+		return (1);
+	if (mlx_initialisation(args) == 1)
 		return (1);
 	free_args(args);
 }

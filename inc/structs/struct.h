@@ -15,9 +15,12 @@
 
 # include "libft.h"
 # include "mlx.h"
+# include "mlx_int.h"
 
 # define BUFSIZE 4096
 # define NB_CARD 4
+# define HEIGHT 1080
+# define LENGTH 1920
 
 typedef enum s_rgb
 {
@@ -34,23 +37,31 @@ typedef enum s_cardinals
 	EST
 }				t_cardinals;
 
-typedef struct s_img
+typedef struct	s_data 
 {
-	void		*mlx_ptr;
-	void		*img_ptr;
-	char		*img_path;
-	int			img_w;
-	int			img_h;
+	void	*img;
+	char	*addr;
+	int		bpp;
+	int		line_length;
+	int		endian;
+}				t_data;
 
-}				t_img;
+typedef struct s_sprite
+{
+	t_data  data;
+	char	*img_path;
+	int		img_w;
+	int		img_h;
+
+}				t_sprite;
 
 typedef struct s_textures
 {
 	int			ceiling_color;
 	int			floor_color;
-	t_img		cardinals[4];
-	// t_img 		sprite[4];
-	// t_img 		door[4];
+	t_sprite		cardinals[4];
+	// t_sprite 		sprite[4];
+	// t_sprite 		door[4];
 }				t_textures;
 
 typedef struct s_game
@@ -64,7 +75,10 @@ typedef struct s_game
 typedef struct s_args
 {
 	t_game		game;
+	t_data		render[2];
 	t_textures	surfaces;
+	void		*mlx_ptr;
+	void		*win_ptr;
 }				t_args;
 
 #endif
