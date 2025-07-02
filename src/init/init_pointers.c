@@ -1,0 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_pointers.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/02 19:51:24 by sacgarci          #+#    #+#             */
+/*   Updated: 2025/07/02 19:51:24 by sacgarci         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+static void	init_pointers(t_args *args)
+{
+	int	i;
+
+	i = 0;
+	while (i < NB_CARD)
+	{
+		if (i < 4)
+		{
+			if (i < 2)
+			{
+				args->render[i].img = NULL;
+			}
+			args->surfaces.cardinals[i].data.img = NULL;
+			args->surfaces.cardinals[i].img_path = NULL;
+		}
+//		args->surfaces.entities[i].data.img = NULL;
+//		args->surfaces.entities[i].img_path = NULL;
+		++i;
+	}
+//	args->surfaces.door.data.img = NULL;
+//	args->surfaces.door.img_path = NULL;
+	args->game.map = NULL;
+	args->mlx_ptr = NULL;
+	args->win_ptr = NULL;
+}
+
+t_args	*init_args(void)
+{
+	t_args	*args;
+	int		i;
+
+	i = -1;
+	args = malloc(sizeof(t_args));
+	if (!args)
+		return (NULL);
+	init_pointers(args);
+	return (args);
+}

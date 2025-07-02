@@ -16,21 +16,6 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-t_args	*init_args(void)
-{
-	t_args	*args;
-	int		i;
-
-	i = -1;
-	args = malloc(sizeof(t_args));
-	if (!args)
-		return (NULL);
-	args->game.map = NULL;
-	while (i++ < NB_CARD - 1)
-		args->surfaces.cardinals[i].img_path = NULL;
-	return (args);
-}
-
 int	main(int argc, char **argv)
 {
 	t_args	*args;
@@ -40,7 +25,7 @@ int	main(int argc, char **argv)
 	args = init_args();
 	if (!args)
 		return (1);
-	if (parsing(argv[1], args) == 1 )
+	if (parsing(argv[1], args) == 1)
 		return (1);
 	if (mlx_initialisation(args) == 1)
 		return (1);

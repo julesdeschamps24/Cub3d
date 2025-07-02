@@ -21,6 +21,7 @@
 # include "struct.h"
 # include <math.h>
 
-int	mlx_initialisation(t_args *args);
+int		mlx_initialisation(t_args *args);
+t_args	*init_args( void );
 
 #endif

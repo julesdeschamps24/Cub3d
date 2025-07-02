@@ -60,8 +60,8 @@ typedef struct s_textures
 	int			ceiling_color;
 	int			floor_color;
 	t_sprite		cardinals[4];
-	// t_sprite 		sprite[4];
-	// t_sprite 		door[4];
+	// t_sprite 		entities[4];
+	// t_sprite 		door;
 }				t_textures;
 
 typedef struct s_game

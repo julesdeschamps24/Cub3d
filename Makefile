@@ -21,7 +21,8 @@ SRCS = src/main.c \
 	   src/parsing/check_content.c \
 	   src/parsing/extract_cardinal.c \
 	   src/parsing/extract_bound.c \
-	   src/mlx/mlx_init.c \
+	   src/init/mlx_init.c \
+	   src/init/init_pointers.c \
 	   src/error/error.c \
 	   src/free/free_struct.c
 OBJS = $(SRCS:.c=.o)
