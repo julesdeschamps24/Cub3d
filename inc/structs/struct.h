@@ -20,7 +20,7 @@
 # define BUFSIZE 4096
 # define NB_CARD 4
 # define HEIGHT 1080
-# define LENGTH 1920
+# define WIDTH 1920
 
 typedef enum s_rgb
 {

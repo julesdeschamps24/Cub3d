@@ -25,7 +25,7 @@
 # define MISS_TEXTURE "Error : missing texture definition\n"
 # define ERR_COLOR_RANGE "Error : color values must be between 0 and 255\n"
 # define INPUT_PATTERN "Error : input pattern must be [0-255],[0-255],[0-255]\n"
-# define ERR_DISPLAY "Error : there is no dislay\n"
+# define ERR_DISPLAY "Error : there is a problem with the display\n"
 
 int	error_return(char *err_msg, int status);
 int	perror_return(char *file, int status);

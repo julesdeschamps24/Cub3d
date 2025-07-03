@@ -27,8 +27,8 @@ static int	init_sprites(t_args *args)
 
 static int	init_render(t_args *args)
 {
-	args->render[0].img = mlx_new_image(args->mlx_ptr, 0, 0);
-	args->render[1].img = mlx_new_image(args->mlx_ptr, 0, 0);
+	args->render[0].img = mlx_new_image(args->mlx_ptr, WIDTH, HEIGHT);
+	args->render[1].img = mlx_new_image(args->mlx_ptr, WIDTH, HEIGHT);
 	if (!args->render[0].img || !args->render[1].img)
 		return (1);
 	args->render[0].addr = mlx_get_data_addr(args->render[0].img,
@@ -51,7 +51,7 @@ int	mlx_initialisation(t_args *args)
 	if (args->mlx_ptr == NULL)
 		return (error_return(ERR_DISPLAY, 1));
 	args->win_ptr = mlx_new_window(args->mlx_ptr,
-			LENGTH, HEIGHT, "Squid Game 3D");
+			WIDTH, HEIGHT, "Squid Game 3D");
 	if (args->win_ptr == NULL)
 		return (1);
 	if (init_sprites(args) == 1 || init_render(args) == 1)
