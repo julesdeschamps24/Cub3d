@@ -1,5 +1,7 @@
 #include "struct.h"
 #include "cub3d.h"
+#include "defined_values.h"
+#include "error_msg.h"
 
 static int	init_sprites(t_args *args)
 {
@@ -42,7 +44,8 @@ static int	init_render(t_args *args)
 
 static void	init_hooks(t_args *args)
 {
-	(void) args;
+	mlx_hook(args->win_ptr, DESTROY_WIN, 0L, end_game, args);
+	mlx_hook(args->win_ptr, KEY_PRESS, 1L << 0, process_keys, args);
 }
 
 int	mlx_initialisation(t_args *args)
@@ -57,6 +60,6 @@ int	mlx_initialisation(t_args *args)
 	if (init_sprites(args) == 1 || init_render(args) == 1)
 		return (1);
 	init_hooks(args);
-//	mlx_loop(args->mlx_ptr);
+	mlx_loop(args->mlx_ptr);
 	return (0);
 }

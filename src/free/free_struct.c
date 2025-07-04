@@ -1,5 +1,6 @@
 #include "libft.h"
 #include "struct.h"
+#include "defined_values.h"
 
 static void	destroy_images(t_args *args)
 {

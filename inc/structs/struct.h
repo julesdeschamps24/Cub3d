@@ -6,7 +6,7 @@
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 01:14:19 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/06/27 01:14:19 by sacgarci         ###   ########.fr       */
+/*   Updated: 2025/07/04 00:16:11 by sacha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,6 @@
 # include "libft.h"
 # include "mlx.h"
 # include "mlx_int.h"
-
-# define BUFSIZE 4096
-# define NB_CARD 4
-# define HEIGHT 1080
-# define WIDTH 1920
 
 typedef enum s_rgb
 {

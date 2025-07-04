@@ -6,15 +6,15 @@
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 17:49:46 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/06/26 17:49:46 by sacgarci         ###   ########.fr       */
+/*   Updated: 2025/07/04 00:59:17 by sacha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include "struct.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+#include "error_msg.h"
+#include "parsing.h"
+#include "free.h"
 
 int	main(int argc, char **argv)
 {

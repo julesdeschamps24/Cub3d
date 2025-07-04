@@ -6,7 +6,7 @@
 #    By: sacgarci <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/28 02:15:19 by sacgarci          #+#    #+#              #
-#    Updated: 2025/03/04 00:07:36 by sacgarci         ###   ########.fr        #
+#    Updated: 2025/07/04 00:54:18 by sacha            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,6 +23,8 @@ SRCS = src/main.c \
 	   src/parsing/extract_bound.c \
 	   src/init/mlx_init.c \
 	   src/init/init_pointers.c \
+	   src/game/finish_game.c \
+	   src/game/process_input.c \
 	   src/error/error.c \
 	   src/free/free_struct.c
 OBJS = $(SRCS:.c=.o)

@@ -6,7 +6,7 @@
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 17:51:47 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/06/26 17:51:47 by sacgarci         ###   ########.fr       */
+/*   Updated: 2025/07/04 02:10:36 by sacha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,11 @@
 
 # include "mlx.h"
 # include "libft.h"
-# include "error_msg.h"
-# include "free.h"
-# include "parsing.h"
 # include "struct.h"
 # include <math.h>
 
+int		end_game(t_args *args);
+int		process_keys(int keycode, t_args *args);
 int		mlx_initialisation(t_args *args);
 t_args	*init_args( void );
 

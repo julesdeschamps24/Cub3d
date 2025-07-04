@@ -6,11 +6,12 @@
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 19:51:24 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/07/02 19:51:24 by sacgarci         ###   ########.fr       */
+/*   Updated: 2025/07/04 01:09:53 by sacha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include "defined_values.h"
 
 static void	init_pointers(t_args *args)
 {
@@ -42,9 +43,7 @@ static void	init_pointers(t_args *args)
 t_args	*init_args(void)
 {
 	t_args	*args;
-	int		i;
 
-	i = -1;
 	args = malloc(sizeof(t_args));
 	if (!args)
 		return (NULL);

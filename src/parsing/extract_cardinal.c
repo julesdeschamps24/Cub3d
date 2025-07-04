@@ -2,6 +2,7 @@
 #include "libft.h"
 #include "struct.h"
 #include "texture.h"
+#include "defined_values.h"
 
 // ft_strlen pour prendre n'importe qu'elle taille de message
 

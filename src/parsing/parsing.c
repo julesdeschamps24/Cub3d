@@ -6,7 +6,7 @@
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 00:58:09 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/06/27 00:58:09 by sacgarci         ###   ########.fr       */
+/*   Updated: 2025/07/04 01:00:11 by sacha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "free.h"
 #include "parsing.h"
 #include "texture.h"
+#include "defined_values.h"
 #include <stdlib.h>
 #include <unistd.h>
 
