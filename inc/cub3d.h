@@ -21,6 +21,8 @@
 int		end_game(t_args *args);
 int		process_keys(int keycode, t_args *args);
 int		mlx_initialisation(t_args *args);
+void	draw_minimap(t_args *args);
+void	pixel_put_custom(int x, int y, t_data *img, int color);
 t_args	*init_args( void );
 
 #endif

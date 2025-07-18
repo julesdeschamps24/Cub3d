@@ -25,6 +25,8 @@ SRCS = src/main.c \
 	   src/init/init_pointers.c \
 	   src/game/finish_game.c \
 	   src/game/process_input.c \
+	   src/game/minimap.c \
+	   src/game/draw_pixels.c \
 	   src/error/error.c \
 	   src/free/free_struct.c
 OBJS = $(SRCS:.c=.o)
@@ -65,7 +67,7 @@ run: all
 	./$(NAME) $(ARGS)
 
 run2: all
-	valgrind --show-leak-kinds=all --leak-check=full --track-fds=yes ./$(NAME) $(ARGS)
+	valgrind --show-leak-kinds=all --leak-check=summary --track-fds=yes ./$(NAME) $(ARGS)
 
 re: fclean all
 

@@ -70,6 +70,7 @@ int	parsing(char *filename, t_args *args)
 		free_args(args);
 		return (1);
 	}
+	close(fd);
 	free(save);
 	return (0);
 }

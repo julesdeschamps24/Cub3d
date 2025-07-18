@@ -32,6 +32,19 @@ typedef enum s_cardinals
 	EST
 }				t_cardinals;
 
+typedef struct s_2_vectors
+{
+	double	x;
+	double	y;
+}	t_2_vectors;
+
+typedef struct s_3_vectors
+{
+	double	x;
+	double	y;
+	double	z;
+}	t_3_vectors;
+
 typedef struct	s_data 
 {
 	void	*img;
@@ -67,11 +80,22 @@ typedef struct s_game
 	int		player_y;
 }	t_game;
 
+typedef struct s_minimap
+{
+	int	max;
+	int	offset_x;
+	int	offset_y;
+	int	global_offset;
+	int	scale;
+}	t_minimap;
+
 typedef struct s_args
 {
 	t_game		game;
 	t_data		render[2];
 	t_textures	surfaces;
+	t_minimap	minimap;
+	int			current_img;
 	void		*mlx_ptr;
 	void		*win_ptr;
 }				t_args;

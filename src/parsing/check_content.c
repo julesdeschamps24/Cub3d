@@ -34,13 +34,16 @@ static int	check_closed(bool *is_closed, int row, int i, char **map)
 	return (1);
 }
 
-static void	check_player(char c, t_args *args, bool *search_player)
+static bool	check_player(char c, t_args *args, int y, int x)
 {
 	if (is_map_part(c, false, true, false))
 	{
-		*search_player = false;
+		args->game.player_x = x;
+		args->game.player_y = y;
 		args->game.player_direction = c;
+		return (false);
 	}
+	return (true);
 }
 
 static int	check_routine(t_args *args, char **map,
@@ -56,7 +59,8 @@ static int	check_routine(t_args *args, char **map,
 	{
 		if (!check_closed(&is_closed, row, i, map))
 			return (error_return(ERR_NOT_CLOSED, 1));
-		check_player(map[row][i], args, search_player);
+		if (*search_player)
+			*search_player = check_player(map[row][i], args, row, i);
 		++i;
 	}
 	if (is_map_part(map[row][i], false, true, true))

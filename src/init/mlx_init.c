@@ -29,15 +29,16 @@ static int	init_sprites(t_args *args)
 
 static int	init_render(t_args *args)
 {
+	args->current_img = 0;
 	args->render[0].img = mlx_new_image(args->mlx_ptr, WIDTH, HEIGHT);
 	args->render[1].img = mlx_new_image(args->mlx_ptr, WIDTH, HEIGHT);
 	if (!args->render[0].img || !args->render[1].img)
 		return (1);
 	args->render[0].addr = mlx_get_data_addr(args->render[0].img,
-			&args->render[0].bpp, &args->render[0].bpp,
+			&args->render[0].bpp, &args->render[0].line_length,
 			&args->render[0].endian);
 	args->render[1].addr = mlx_get_data_addr(args->render[1].img,
-			&args->render[1].bpp, &args->render[1].bpp,
+			&args->render[1].bpp, &args->render[1].line_length,
 			&args->render[1].endian);
 	return (0);
 }
@@ -60,6 +61,8 @@ int	mlx_initialisation(t_args *args)
 	if (init_sprites(args) == 1 || init_render(args) == 1)
 		return (1);
 	init_hooks(args);
+	draw_minimap(args);
+	mlx_put_image_to_window(args->mlx_ptr, args->win_ptr, args->render[args->current_img].img, 0, 0);
 	mlx_loop(args->mlx_ptr);
 	return (0);
 }
