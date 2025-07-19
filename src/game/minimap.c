@@ -10,10 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "mlx.h"
 #include "struct.h"
 #include "defined_values.h"
 #include "cub3d.h"
 #include <stdbool.h>
+#include <unistd.h>
 
 static void	draw_background(t_args *args)
 {
@@ -51,8 +53,8 @@ static void	draw_player(int x, int y, t_args *args)
 	int	n_x;
 
 	n_y = 0;
-	scaled_y = (y * args->minimap.scale) - args->minimap.offset_y;
-	scaled_x = (x * args->minimap.scale) - args->minimap.offset_x;
+	scaled_y = (args->game.player_y * args->minimap.scale) - args->minimap.offset_y;
+	scaled_x = (args->game.player_x * args->minimap.scale) - args->minimap.offset_x;
 	while (n_y < args->minimap.scale / 3)
 	{
 		n_x = 0;
@@ -112,20 +114,20 @@ static void	set_values(t_args *args)
 		args->minimap.max = WIDTH / 4;
 	else
 		args->minimap.max = HEIGHT / 4;
-	printf("max : %d\n", args->minimap.max);
-	args->minimap.scale = args->minimap.max / 10;
-	printf("scale : %d\n", args->minimap.scale);
-	args->minimap.global_offset = args->minimap.max / 10;
-	printf("global_offset : %d\n", args->minimap.global_offset);
+	// printf("max : %d\n", args->minimap.max);
+	args->minimap.scale = args->minimap.max / 15;
+	// printf("scale : %d\n", args->minimap.scale);
+	args->minimap.global_offset = args->minimap.max / 15;
+	// printf("global_offset : %d\n", args->minimap.global_offset);
 	args->minimap.offset_x = args->game.player_x * args->minimap.scale
 			- (args->minimap.max / 2 + args->minimap.global_offset);
-	printf("offset_x : %d\n", args->minimap.offset_x);
+	// printf("offset_x : %d\n", args->minimap.offset_x);
 	args->minimap.offset_y = args->game.player_y * args->minimap.scale
 			- (args->minimap.max / 2 + args->minimap.global_offset);
-	printf("offset_y : %d\n", args->minimap.offset_y);
+	// printf("offset_y : %d\n", args->minimap.offset_y);
 }
 
-void	draw_minimap(t_args *args)
+int	draw_minimap(t_args *args)
 {
 	int	y;
 	int	x;
@@ -149,4 +151,5 @@ void	draw_minimap(t_args *args)
 		}
 		++y;
 	}
+	return (0);
 }

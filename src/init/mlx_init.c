@@ -1,3 +1,4 @@
+#include "mlx.h"
 #include "struct.h"
 #include "cub3d.h"
 #include "defined_values.h"
@@ -61,8 +62,5 @@ int	mlx_initialisation(t_args *args)
 	if (init_sprites(args) == 1 || init_render(args) == 1)
 		return (1);
 	init_hooks(args);
-	draw_minimap(args);
-	mlx_put_image_to_window(args->mlx_ptr, args->win_ptr, args->render[args->current_img].img, 0, 0);
-	mlx_loop(args->mlx_ptr);
 	return (0);
 }

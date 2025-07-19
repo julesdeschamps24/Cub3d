@@ -12,6 +12,19 @@
 
 #include "struct.h"
 #include "defined_values.h"
+#include <stdio.h>
+
+unsigned int get_pixel_color(int x, int y, t_data *img)
+{
+	char	*pixel_dest;
+
+	if (x > 0 && y > 0 && x < WIDTH && y < HEIGHT)
+	{
+		pixel_dest = img->addr + (y * img->line_length + x * (img->bpp / 8));
+		return (*(unsigned int *)pixel_dest);
+	}
+	return (0xFFFFFF);
+}
 
 void	pixel_put_custom(int x, int y, t_data *img, int color)
 {

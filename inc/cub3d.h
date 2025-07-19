@@ -13,16 +13,19 @@
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "mlx.h"
 # include "libft.h"
+# include "mlx.h"
 # include "struct.h"
 # include <math.h>
 
 int		end_game(t_args *args);
 int		process_keys(int keycode, t_args *args);
 int		mlx_initialisation(t_args *args);
-void	draw_minimap(t_args *args);
+int		draw_minimap(t_args *args);
 void	pixel_put_custom(int x, int y, t_data *img, int color);
-t_args	*init_args( void );
+void draw_rays(t_args *args);
+unsigned int get_pixel_color(int x, int y, t_data *img);
+int		game_dispatch(t_args *args);
+t_args	*init_args(void);
 
 #endif

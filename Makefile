@@ -23,10 +23,12 @@ SRCS = src/main.c \
 	   src/parsing/extract_bound.c \
 	   src/init/mlx_init.c \
 	   src/init/init_pointers.c \
+	   src/game/game_disptach.c \
 	   src/game/finish_game.c \
 	   src/game/process_input.c \
 	   src/game/minimap.c \
 	   src/game/draw_pixels.c \
+	   src/game/raycast.c \
 	   src/error/error.c \
 	   src/free/free_struct.c
 OBJS = $(SRCS:.c=.o)
@@ -35,7 +37,7 @@ MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a
 
-ARGS = maps/test3.cub
+ARGS = maps/test2.cub
 
 all:$(NAME)
 

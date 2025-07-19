@@ -29,6 +29,7 @@ int	main(int argc, char **argv)
 		|| parsing(argv[1], args) == 1
 		|| mlx_initialisation(args) == 1)
 		status = 1;
+	game_dispatch(args);
 	// free_args(args);
 	return (status);
 }
