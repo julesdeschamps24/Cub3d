@@ -23,6 +23,7 @@ SRCS = src/main.c \
 	   src/parsing/extract_bound.c \
 	   src/init/mlx_init.c \
 	   src/init/init_pointers.c \
+	   src/init/setup_game.c \
 	   src/game/game_disptach.c \
 	   src/game/finish_game.c \
 	   src/game/process_input.c \

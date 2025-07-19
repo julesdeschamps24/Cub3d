@@ -108,31 +108,11 @@ static void	draw_tile(int x, int y, char c, t_args *args)
 	}
 }
 
-static void	set_values(t_args *args)
-{
-	if (HEIGHT > WIDTH)
-		args->minimap.max = WIDTH / 4;
-	else
-		args->minimap.max = HEIGHT / 4;
-	// printf("max : %d\n", args->minimap.max);
-	args->minimap.scale = args->minimap.max / 15;
-	// printf("scale : %d\n", args->minimap.scale);
-	args->minimap.global_offset = args->minimap.max / 15;
-	// printf("global_offset : %d\n", args->minimap.global_offset);
-	args->minimap.offset_x = args->game.player_x * args->minimap.scale
-			- (args->minimap.max / 2 + args->minimap.global_offset);
-	// printf("offset_x : %d\n", args->minimap.offset_x);
-	args->minimap.offset_y = args->game.player_y * args->minimap.scale
-			- (args->minimap.max / 2 + args->minimap.global_offset);
-	// printf("offset_y : %d\n", args->minimap.offset_y);
-}
-
 int	draw_minimap(t_args *args)
 {
 	int	y;
 	int	x;
 
-	set_values(args);
 	draw_background(args);
 	y = 0;
 	while (args->game.map[y])
