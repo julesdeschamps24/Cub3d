@@ -45,7 +45,7 @@ static bool	is_inbounds(int x, int y, t_args *args)
 	return (false);
 }
 
-static void	draw_player(int x, int y, t_args *args)
+static void	draw_player(t_args *args)
 {
 	int	scaled_x;
 	int	scaled_y;
@@ -53,8 +53,8 @@ static void	draw_player(int x, int y, t_args *args)
 	int	n_x;
 
 	n_y = 0;
-	scaled_y = (args->game.player_y * args->minimap.scale) - args->minimap.offset_y;
-	scaled_x = (args->game.player_x * args->minimap.scale) - args->minimap.offset_x;
+	scaled_y = args->minimap.scaled_player_y - args->minimap.offset_y;
+	scaled_x = args->minimap.scaled_player_x - args->minimap.offset_x;
 	while (n_y < args->minimap.scale / 3)
 	{
 		n_x = 0;
@@ -124,7 +124,7 @@ int	draw_minimap(t_args *args)
 					|| args->game.map[y][x] == 'N'
 					|| args->game.map[y][x] == 'W'
 					|| args->game.map[y][x] == 'E')
-				draw_player(x, y, args);
+				draw_player(args);
 			else if (args->game.map[y][x] != ' ')
 				draw_tile(x, y, args->game.map[y][x], args);
 			++x;

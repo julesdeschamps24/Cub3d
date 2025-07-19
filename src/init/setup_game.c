@@ -24,12 +24,14 @@ static void	set_minimap_values(t_args *args)
 	printf("scale : %d\n", args->minimap.scale);
 	args->minimap.global_offset = args->minimap.max / 15;
 	printf("global_offset : %d\n", args->minimap.global_offset);
-	args->minimap.offset_x = args->game.player_x * args->minimap.scale
-		- ((args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
+	args->minimap.scaled_player_x = args->game.player_x * args->minimap.scale;
+	args->minimap.scaled_player_y = args->game.player_y * args->minimap.scale;
+	args->minimap.offset_x = args->minimap.scaled_player_x - ((args->minimap.max
+				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
 	printf("middle : %d\n", (args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
-	printf("offset_x, player_x : %d %d\n", args->minimap.offset_x, args->game.player_x);
-	args->minimap.offset_y = args->game.player_y * args->minimap.scale
-		- ((args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
+	printf("offset_x, player_x : %d %d\n", args->minimap.offset_x, args->minimap.scaled_player_x);
+	args->minimap.offset_y = args->minimap.scaled_player_y - ((args->minimap.max
+				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
 	printf("offset_y, player_y : %d %d\n", args->minimap.offset_y, args->game.player_y);
 }
 

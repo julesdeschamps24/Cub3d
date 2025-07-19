@@ -67,7 +67,6 @@ int	parsing(char *filename, t_args *args)
 		close(fd);
 		if (save != NULL)
 			free(save);
-		free_args(args);
 		return (1);
 	}
 	close(fd);

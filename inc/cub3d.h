@@ -27,5 +27,6 @@ void draw_rays(t_args *args);
 unsigned int get_pixel_color(int x, int y, t_data *img);
 int		game_dispatch(t_args *args);
 t_args	*init_args(void);
+void	setup_game(t_args *args);
 
 #endif

@@ -55,7 +55,7 @@ static int	check_routine(t_args *args, char **map,
 	i = 0;
 	is_closed = false;
 	while (map[row][i] == ' '
-		|| is_map_part(map[row][i], true, search_player, true))
+		|| is_map_part(map[row][i], true, *search_player, true))
 	{
 		if (!check_closed(&is_closed, row, i, map))
 			return (error_return(ERR_NOT_CLOSED, 1));
