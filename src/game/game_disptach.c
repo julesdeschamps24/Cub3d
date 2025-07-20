@@ -4,7 +4,7 @@
 int render(t_args *args)
 {
 	draw_minimap(args);
-	draw_rays(args,60);
+	draw_rays(args,75);
 	mlx_put_image_to_window(args->mlx_ptr, args->win_ptr, args->render[args->current_img].img, 0, 0);
 	return (0);
 }

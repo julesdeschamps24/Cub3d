@@ -16,9 +16,9 @@
 static void	set_minimap_values(t_args *args)
 {
 	if (HEIGHT > WIDTH)
-		args->minimap.max = WIDTH / 4;
+		args->minimap.max = WIDTH / 2;
 	else
-		args->minimap.max = HEIGHT / 4;
+		args->minimap.max = HEIGHT / 2;
 //	printf("max : %d\n", args->minimap.max);
 	args->minimap.scale = args->minimap.max / 15;
 //	printf("scale : %d\n", args->minimap.scale);
