@@ -23,7 +23,7 @@ int		process_keys(int keycode, t_args *args);
 int		mlx_initialisation(t_args *args);
 int		draw_minimap(t_args *args);
 void	pixel_put_custom(int x, int y, t_data *img, int color);
-void draw_rays(t_args *args);
+void	draw_rays(t_args *args, int nb_rays);
 unsigned int get_pixel_color(int x, int y, t_data *img);
 int		game_dispatch(t_args *args);
 t_args	*init_args(void);
