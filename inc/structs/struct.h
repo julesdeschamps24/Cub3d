@@ -82,13 +82,14 @@ typedef struct s_game
 
 typedef struct s_minimap
 {
-	int	max;
-	int	offset_x;
-	int	offset_y;
-	int	scaled_player_x;
-	int	scaled_player_y;
-	int	global_offset;
-	int	scale;
+	int		max;
+	int		offset_x;
+	int		offset_y;
+	float	scaled_player_x;
+	float	scaled_player_y;
+	int		global_offset;
+	int		scale;
+	int		orientation;
 }	t_minimap;
 
 typedef struct s_args

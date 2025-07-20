@@ -43,7 +43,7 @@ ARGS = maps/test2.cub
 all:$(NAME)
 
 $(NAME): $(MLX) $(OBJS) $(LIBFT)
-	$(CC) $(OBJS) $(LDFLAGS) -o $(NAME) -lm
+	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) -o $(NAME) -lm
 
 %.o : %.c $(HEADER_BONUS) $(HEADER)
 	$(CC) $(CFLAGS) $< -c -o $@

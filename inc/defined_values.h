@@ -27,5 +27,9 @@
 
 //KEYS
 # define ECHAP 65307
+# define ARR_U 65362
+# define ARR_D 65364
+# define ARR_L 65361
+# define ARR_R 65363
 
 #endif
