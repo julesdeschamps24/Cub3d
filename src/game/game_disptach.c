@@ -6,13 +6,14 @@
 /*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 09:08:52 by judescha          #+#    #+#             */
-/*   Updated: 2025/07/21 09:08:52 by judescha         ###   ########.fr       */
+/*   Updated: 2025/07/21 11:18:21 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include "mlx_manager.h"
+#include "raycasting.h"
 #include "struct.h"
-#include <sys/time.h>
 
 void	ms_sleep(int ms)
 {

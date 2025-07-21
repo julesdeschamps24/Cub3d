@@ -10,57 +10,35 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
-#include "stdbool.h"
+#include "mlx_manager.h"
+#include "raycasting.h"
 #include "struct.h"
-#include <stdio.h>
-#include <unistd.h>
 
-bool	is_in_corner(t_args *args, unsigned int *corner, int x, int y)
+static void	get_cross_products(float rest, float *cp_1, float *cp_2)
 {
-	if ((corner[NORTH] == 0xFFFFFF || corner[NORTH] == 0x000000)
-		&& (corner[WEST] == 0xFFFFFF || corner[WEST] == 0x000000))
+	if (rest >= 270)
 	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
+		rest = (int)rest % 270;
+		*cp_2 = (90 - rest) / 90;
+		*cp_1 = -1 * rest / 90;
 	}
-	else if ((corner[NORTH] == 0xFFFFFF || corner[NORTH] == 0x000000)
-		&& (corner[EST] == 0xFFFFFF || corner[EST] == 0x000000))
+	else if (rest >= 180)
 	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
+		rest = (int)rest % 180;
+		*cp_1 = (90 - rest) / 90;
+		*cp_2 = rest / 90;
 	}
-	else if ((corner[SOUTH] == 0xFFFFFF || corner[SOUTH] == 0x000000)
-		&& (corner[WEST] == 0xFFFFFF || corner[WEST] == 0x000000))
+	else if (rest >= 90)
 	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
+		rest = (int)rest % 90;
+		*cp_2 = -1 * (90 - rest) / 90;
+		*cp_1 = rest / 90;
 	}
-	else if ((corner[SOUTH] == 0xFFFFFF || corner[SOUTH] == 0x000000)
-		&& (corner[EST] == 0xFFFFFF || corner[EST] == 0x000000))
+	else
 	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
+		*cp_1 = -1 * (90 - rest) / 90;
+		*cp_2 = -1 * rest / 90;
 	}
-	return (false);
-}
-
-bool	is_wall(t_args *args, int x, int y)
-{
-	unsigned int	color;
-	unsigned int	corner[4];
-
-	color = get_pixel_color(x, y, &args->render[args->current_img]);
-	if (color == 0xFFFFFF || color == 0x000000)
-		return (true);
-	corner[NORTH] = get_pixel_color(x, (y - 1),
-			&args->render[args->current_img]);
-	corner[SOUTH] = get_pixel_color(x, (y + 1),
-			&args->render[args->current_img]);
-	corner[EST] = get_pixel_color((x + 1), y, &args->render[args->current_img]);
-	corner[WEST] = get_pixel_color((x - 1), y,
-			&args->render[args->current_img]);
-	return (is_in_corner(args, corner, x, y));
 }
 
 static void	move_rays(t_args *args, float *y, float *x, int radius_from_base)
@@ -70,29 +48,7 @@ static void	move_rays(t_args *args, float *y, float *x, int radius_from_base)
 	float	cross_product_2;
 
 	rest = (360 + args->minimap.orientation + radius_from_base) % 360;
-	if (rest >= 270)
-	{
-		rest = (int)rest % 270;
-		cross_product_2 = (90 - rest) / 90;
-		cross_product_1 = -1 * rest / 90;
-	}
-	else if (rest >= 180)
-	{
-		rest = (int)rest % 180;
-		cross_product_1 = (90 - rest) / 90;
-		cross_product_2 = rest / 90;
-	}
-	else if (rest >= 90)
-	{
-		rest = (int)rest % 90;
-		cross_product_2 = -1 * (90 - rest) / 90;
-		cross_product_1 = rest / 90;
-	}
-	else
-	{
-		cross_product_1 = -1 * (90 - rest) / 90;
-		cross_product_2 = -1 * rest / 90;
-	}
+	get_cross_products(rest, &cross_product_1, &cross_product_2);
 	while (true)
 	{
 		*x += cross_product_1;
@@ -102,6 +58,7 @@ static void	move_rays(t_args *args, float *y, float *x, int radius_from_base)
 		pixel_put_custom(*x, *y, &args->render[0], 0x33EEFF);
 	}
 }
+
 void	draw_rays(t_args *args, int nb_rays)
 {
 	float	x;

@@ -1,8 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   key_management.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 10:52:41 by judescha          #+#    #+#             */
+/*   Updated: 2025/07/21 10:52:41 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
-#include <sys/time.h>
 #include "defined_values.h"
 #include "struct.h"
-#include <stdio.h>
 
 int	key_press(int keycode, t_args *args)
 {
@@ -48,7 +58,7 @@ int	key_release(int keycode, t_args *args)
 	return (0);
 }
 
-int	update_keys(t_args *args)
+static bool	double_keypress(t_args *args)
 {
 	if ((args->keys & (UP | UP_ARR) && args->keys & RIGHT))
 	{
@@ -71,6 +81,13 @@ int	update_keys(t_args *args)
 		move_player(args, -90, (SPEED / 2));
 	}
 	else
+		return (false);
+	return (true);
+}
+
+int	update_keys(t_args *args)
+{
+	if (double_keypress(args) == false)
 	{
 		if (args->keys & (UP | UP_ARR))
 			move_player(args, 0, SPEED);

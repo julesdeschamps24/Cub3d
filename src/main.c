@@ -12,6 +12,7 @@
 
 #include "cub3d.h"
 #include "struct.h"
+#include "mlx_manager.h"
 #include "error_msg.h"
 #include "parsing.h"
 #include "free.h"

@@ -34,7 +34,7 @@ SRCS = src/main.c \
 	   src/error/error.c \
 	   src/free/free_struct.c
 OBJS = $(SRCS:.c=.o)
-CFLAGS = -Wall -Wextra -g -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/errors -I inc/free -I inc/structs#TODO -Werror flag
+CFLAGS = -Wall -Wextra -g -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/game #TODO -Werror flag
 MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a
