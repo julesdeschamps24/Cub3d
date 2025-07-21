@@ -33,16 +33,16 @@ typedef enum s_cardinals
 	EST
 }				t_cardinals;
 
-typedef struct s_keys
+typedef enum s_keys
 {
-	bool w;
-	bool s;
-	bool a;
-	bool d;
-	bool arr_d;
-	bool arr_u;
-	bool arr_r;
-	bool arr_l;
+	UP = 1 << 0,
+	DOWN = 1 << 1,
+	LEFT = 1 << 2,
+	RIGHT = 1 << 3,
+	UP_ARR = 1 << 4,
+	DOWN_ARR = 1 << 5,
+	L_POV = 1 << 6,
+	R_POV = 1 << 7
 }			t_keys;
 
 typedef struct s_2_vectors
