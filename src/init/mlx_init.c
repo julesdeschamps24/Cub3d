@@ -47,7 +47,8 @@ static int	init_render(t_args *args)
 static void	init_hooks(t_args *args)
 {
 	mlx_hook(args->win_ptr, DESTROY_WIN, 0L, end_game, args);
-	mlx_hook(args->win_ptr, KEY_PRESS, 1L << 0, process_keys, args);
+	mlx_hook(args->win_ptr, KEY_PRESS, 1L << 0, key_press, args);
+	mlx_hook(args->win_ptr, KEY_RELEASE, 1L << 1, key_release, args);
 }
 
 int	mlx_initialisation(t_args *args)
