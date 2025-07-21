@@ -23,6 +23,7 @@ unsigned int get_pixel_color(int x, int y, t_data *img)
 		pixel_dest = img->addr + (y * img->line_length + x * (img->bpp / 8));
 		return (*(unsigned int *)pixel_dest);
 	}
+	printf("help\n");
 	return (0xFFFFFF);
 }
 

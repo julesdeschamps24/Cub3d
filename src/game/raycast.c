@@ -45,7 +45,7 @@ bool	is_in_corner(t_args *args, unsigned int *corner, int x, int y)
 	return (false);
 }
 
-bool	is_wall(t_args *args, int x, int y)
+static bool	is_wall(t_args *args, int x, int y)
 {
 	unsigned int	color;
 	unsigned int	corner[4];
