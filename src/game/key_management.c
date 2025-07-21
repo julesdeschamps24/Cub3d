@@ -13,9 +13,11 @@
 #include "cub3d.h"
 #include "defined_values.h"
 #include "struct.h"
+#include <stdio.h>
 
 int	key_press(int keycode, t_args *args)
 {
+	// printf("%d | one:%d\n", keycode, ARR_R);
 	if (keycode == ECHAP)
 		end_game(args);
 	if (keycode == 'w')
@@ -85,9 +87,25 @@ static bool	double_keypress(t_args *args)
 	return (true);
 }
 
+static int	nb_keypress(t_args *args)
+{
+	int	nb_keys;
+
+	nb_keys = 0;
+	if (args->keys & (UP | UP_ARR))
+		nb_keys++;
+	if (args->keys & (DOWN | DOWN_ARR))
+		nb_keys++;
+	if (args->keys & LEFT)
+		nb_keys++;
+	if (args->keys & RIGHT)
+		nb_keys++;
+	return (nb_keys);
+}
+
 int	update_keys(t_args *args)
 {
-	if (double_keypress(args) == false)
+	if (nb_keypress(args) != 2 || double_keypress(args) == false)
 	{
 		if (args->keys & (UP | UP_ARR))
 			move_player(args, 0, SPEED);
@@ -98,9 +116,9 @@ int	update_keys(t_args *args)
 		if (args->keys & RIGHT)
 			move_player(args, 90, SPEED);
 	}
-	if (args->keys & R_POV)
-		args->minimap.orientation = (360 + args->minimap.orientation + 6) % 360;
 	if (args->keys & L_POV)
 		args->minimap.orientation = (360 + args->minimap.orientation - 6) % 360;
+	if (args->keys & R_POV)
+		args->minimap.orientation = (360 + args->minimap.orientation + 6) % 360;
 	return (0);
 }
