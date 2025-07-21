@@ -1,4 +1,5 @@
 #include "cub3d.h"
+#include <sys/time.h>
 #include "defined_values.h"
 #include "struct.h"
 #include <stdio.h>
@@ -47,16 +48,8 @@ int	key_release(int keycode, t_args *args)
 	return (0);
 }
 
-#include <sys/time.h>
-
 int	update_keys(t_args *args)
 {
-	// struct timeval tv;
-	// 
-	// gettimeofday(&tv, NULL);
-	// 
-	// if (tv.tv_usec >= 50000660)
-		// return (0);
 	if ((args->keys & (UP | UP_ARR) && args->keys & RIGHT))
 	{
 		move_player(args, 0, (SPEED / 2));
