@@ -20,21 +20,23 @@ int	key_press(int keycode, t_args *args)
 	// printf("%d | one:%d\n", keycode, ARR_R);
 	if (keycode == ECHAP)
 		end_game(args);
-	if (keycode == 'w')
+	else if (keycode == 'p')
+		args->minimap.draw_hitbox = true;
+	else if (keycode == 'w')
 		args->keys |= UP;
-	if (keycode == 's')
+	else if (keycode == 's')
 		args->keys |= DOWN;
-	if (keycode == 'a')
+	else if (keycode == 'a')
 		args->keys |= LEFT;
-	if (keycode == 'd')
+	else if (keycode == 'd')
 		args->keys |= RIGHT;
-	if (keycode == ARR_U)
+	else if (keycode == ARR_U)
 		args->keys |= UP_ARR;
-	if (keycode == ARR_D)
+	else if (keycode == ARR_D)
 		args->keys |= DOWN_ARR;
-	if (keycode == ARR_L)
+	else if (keycode == ARR_L)
 		args->keys |= L_POV;
-	if (keycode == ARR_R)
+	else if (keycode == ARR_R)
 		args->keys |= R_POV;
 	return (0);
 }
@@ -43,19 +45,19 @@ int	key_release(int keycode, t_args *args)
 {
 	if (keycode == 'w')
 		args->keys &= ~UP;
-	if (keycode == 's')
+	else if (keycode == 's')
 		args->keys &= ~DOWN;
-	if (keycode == 'a')
+	else if (keycode == 'a')
 		args->keys &= ~LEFT;
-	if (keycode == 'd')
+	else if (keycode == 'd')
 		args->keys &= ~RIGHT;
-	if (keycode == ARR_U)
+	else if (keycode == ARR_U)
 		args->keys &= ~UP_ARR;
-	if (keycode == ARR_D)
+	else if (keycode == ARR_D)
 		args->keys &= ~DOWN_ARR;
-	if (keycode == ARR_L)
+	else if (keycode == ARR_L)
 		args->keys &= ~L_POV;
-	if (keycode == ARR_R)
+	else if (keycode == ARR_R)
 		args->keys &= ~R_POV;
 	return (0);
 }

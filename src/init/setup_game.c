@@ -33,6 +33,7 @@ static void	set_minimap_values(t_args *args)
 	args->minimap.offset_y = args->minimap.scaled_player_y - ((args->minimap.max
 				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
 //	printf("offset_y, player_y : %d %d\n", args->minimap.offset_y, args->game.player_y);
+	args->minimap.draw_hitbox = false;
 	if (args->game.player_direction == 'S')
 		args->minimap.orientation = 270;
 	else if (args->game.player_direction == 'N')

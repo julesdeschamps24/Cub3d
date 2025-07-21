@@ -103,6 +103,7 @@ typedef struct s_minimap
 	int		global_offset;
 	int		scale;
 	int		orientation;
+	bool	draw_hitbox;
 }	t_minimap;
 
 typedef struct s_args

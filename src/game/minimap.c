@@ -14,6 +14,7 @@
 #include "mlx.h"
 #include "mlx_manager.h"
 #include "struct.h"
+#include <math.h>
 
 static void	draw_background(t_args *args)
 {
@@ -41,6 +42,69 @@ static bool	is_inbounds(int x, int y, t_args *args)
 	return (false);
 }
 
+static t_2_vectors	rotate_arrow(float x, float y, int theta, t_2_vectors player_pos)
+{
+	t_2_vectors	final_points;
+
+	final_points.x = cosf(theta) * x - sinf(theta) * y + player_pos.x;
+	final_points.y = sinf(theta) * x - cosf(theta) * y + player_pos.y;
+	return (final_points);
+}
+
+void	draw_arrow(t_args *args, t_2_vectors player_pos)
+{
+	t_2_vectors	coords;
+	int			theta;
+
+	theta = args->minimap.orientation + 180;
+	coords = rotate_arrow(-2, -3, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(-2, -2, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(-2, -1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(-2, 0, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(2, 3, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(2, 2, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(2, 1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(2, 0, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(-1, -2, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(-1, -1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(-1, 0, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(-1, 1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(-1, 2, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(1, -2, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(1, -1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(1, 0, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(1, 1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(1, 2, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(0, -1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(0, 0, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(0, 1, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0x9f0808);
+	coords = rotate_arrow(0, 2, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+	coords = rotate_arrow(0, 3, theta, player_pos);
+	pixel_put_custom(coords.x, coords.y, &args->render[args->current_img], 0xFF0000);
+}
+
 void	draw_player(t_args *args)
 {
 	int	scaled_x;
@@ -48,6 +112,11 @@ void	draw_player(t_args *args)
 	int	n_y;
 	int	n_x;
 
+	if (args->minimap.draw_hitbox == false)
+	{
+		draw_arrow(args, (t_2_vectors){args->minimap.scaled_player_x - args->minimap.offset_x, args->minimap.scaled_player_y - args->minimap.offset_y});
+		return ;
+	}
 	n_y = -1 * args->minimap.scale / 6;
 	scaled_y = args->minimap.scaled_player_y - args->minimap.offset_y;
 	scaled_x = args->minimap.scaled_player_x - args->minimap.offset_x;

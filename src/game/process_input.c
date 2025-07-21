@@ -54,13 +54,13 @@ void	move_player(t_args *args, int radius_from_up, int speed)
 	offset_tmp = (int) args->minimap.scaled_player_x + cross_product_1 - ((args->minimap.max
 				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
 	if (cross_product_1 >= 0)
-		points_to_check_x[0] = (args->minimap.scaled_player_x + cross_product_1  + (args->minimap.scale / 6 - 1)) / args->minimap.scale;
+		points_to_check_x[0] = (args->minimap.scaled_player_x + cross_product_1 + (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	else
-		points_to_check_x[0] = (args->minimap.scaled_player_x + cross_product_1  - (args->minimap.scale / 6 - 1)) / args->minimap.scale;
+		points_to_check_x[0] = (args->minimap.scaled_player_x + cross_product_1 - (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	points_to_check_y[0] = (args->minimap.scaled_player_y - (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	points_to_check_y[1] = (args->minimap.scaled_player_y + (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	points_to_check_y[2] = args->minimap.scaled_player_y / args->minimap.scale;
-	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[2]][(int)points_to_check_x[0]]);
+//	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[2]][(int)points_to_check_x[0]]);
 	if (args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '1'
 		&& args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]] != '1'
 		&& args->game.map[(int)points_to_check_y[2]][(int)points_to_check_x[0]] != '1')
@@ -71,13 +71,13 @@ void	move_player(t_args *args, int radius_from_up, int speed)
 	offset_tmp = (int) args->minimap.scaled_player_y + cross_product_2 - ((args->minimap.max
 				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
 	if (cross_product_2 >= 0)
-		points_to_check_y[0] = (args->minimap.scaled_player_y + cross_product_2  + (args->minimap.scale / 6 - 1)) / args->minimap.scale;
+		points_to_check_y[0] = (args->minimap.scaled_player_y + cross_product_2 + (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	else
-		points_to_check_y[0] = (args->minimap.scaled_player_y + cross_product_2  - (args->minimap.scale / 6 - 1)) / args->minimap.scale;
+		points_to_check_y[0] = (args->minimap.scaled_player_y + cross_product_2 - (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	points_to_check_x[0] = (args->minimap.scaled_player_x - (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	points_to_check_x[1] = (args->minimap.scaled_player_x + (args->minimap.scale / 6 - 1)) / args->minimap.scale;
 	points_to_check_x[2] = args->minimap.scaled_player_x / args->minimap.scale;
-	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[2]]);
+//	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[2]]);
 	if (args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '1'
 		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]] != '1'
 		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[2]] != '1')
