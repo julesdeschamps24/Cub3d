@@ -12,6 +12,8 @@
 
 #include "cub3d.h"
 #include "defined_values.h"
+#include "libft.h"
+#include "struct.h"
 
 static void	init_pointers(t_args *args)
 {
@@ -47,6 +49,7 @@ t_args	*init_args(void)
 	args = malloc(sizeof(t_args));
 	if (!args)
 		return (NULL);
+	ft_bzero(&args->keys, sizeof(t_keys));
 	init_pointers(args);
 	return (args);
 }

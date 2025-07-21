@@ -16,6 +16,7 @@
 # include "libft.h"
 # include "mlx.h"
 # include <stdio.h>
+# include <stdbool.h>
 
 typedef enum s_rgb
 {
@@ -31,6 +32,18 @@ typedef enum s_cardinals
 	WEST,
 	EST
 }				t_cardinals;
+
+typedef enum s_keys
+{
+	UP = 1 << 0,
+	DOWN = 1 << 1,
+	LEFT = 1 << 2,
+	RIGHT = 1 << 3,
+	UP_ARR = 1 << 4,
+	DOWN_ARR = 1 << 5,
+	L_POV = 1 << 6,
+	R_POV = 1 << 7
+}			t_keys;
 
 typedef struct s_2_vectors
 {
@@ -98,6 +111,7 @@ typedef struct s_args
 	t_data		render[2];
 	t_textures	surfaces;
 	t_minimap	minimap;
+	t_keys		keys;
 	int			current_img;
 	void		*mlx_ptr;
 	void		*win_ptr;

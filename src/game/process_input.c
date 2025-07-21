@@ -13,6 +13,7 @@
 #include "struct.h"
 #include "defined_values.h"
 #include "cub3d.h"
+#include <stdio.h>
 
 static bool	check_wall(t_args *args, int x, int y)
 {
@@ -24,7 +25,7 @@ static bool	check_wall(t_args *args, int x, int y)
 	return (false);
 }
 
-static void	move_player(t_args *args, int radius_from_up)
+void	move_player(t_args *args, int radius_from_up, int speed)
 {
 	int		orientation;
 	float	rest;
@@ -38,26 +39,26 @@ static void	move_player(t_args *args, int radius_from_up)
 	if (orientation >= 270)
 	{
 		rest = orientation % 270;
-		cross_product_2 = 4 * (90 - rest) / 90;
-		cross_product_1 = -4 * rest / 90;
+		cross_product_2 = speed * (90 - rest) / 90;
+		cross_product_1 = -1 * speed * rest / 90;
 	}
 	else if (orientation >= 180)
 	{
 		rest = orientation % 180;
-		cross_product_1 = 4 * (90 - rest) / 90;
-		cross_product_2 = 4 * rest / 90;
+		cross_product_1 = speed * (90 - rest) / 90;
+		cross_product_2 = speed * rest / 90;
 	}
 	else if (orientation >= 90)
 	{
 		rest = orientation % 90;
-		cross_product_2 = -4 * (90 - rest) / 90;
-		cross_product_1 = 4 * rest / 90;
+		cross_product_2 = -1 * speed * (90 - rest) / 90;
+		cross_product_1 = speed * rest / 90;
 	}
 	else
 	{
 		rest = orientation;
-		cross_product_1 = -4 * (90 - rest) / 90;
-		cross_product_2 = -4 * rest / 90;
+		cross_product_1 = -1 * speed * (90 - rest) / 90;
+		cross_product_2 = -1 * speed * rest / 90;
 	}
 	if (cross_product_1 >= 0)
 		way_to_check_x = args->minimap.scale / 3;
@@ -83,23 +84,4 @@ static void	move_player(t_args *args, int radius_from_up)
 	}
 //	printf("offset_x, player_x : %d %d\n", args->minimap.offset_x, args->minimap.scaled_player_x);
 //	printf("offset_y, player_y : %d %f\n", args->minimap.offset_y, args->minimap.scaled_player_y);
-}
-
-int	process_keys(int keycode, t_args *args)
-{
-	if (keycode == ECHAP)
-		end_game(args);
-	else if (keycode == 'w' || keycode == ARR_U)
-		move_player(args, 0);
-	else if (keycode == 's' || keycode == ARR_D)
-		move_player(args, 180);
-	else if (keycode == 'a')
-		move_player(args, -90);
-	else if (keycode == 'd')
-		move_player(args, 90);
-	else if (keycode == ARR_L)
-		args->minimap.orientation = (360 + args->minimap.orientation - 6) % 360;
-	else if (keycode == ARR_R)
-		args->minimap.orientation = (360 + args->minimap.orientation + 6) % 360;
-	return (0);
 }

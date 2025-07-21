@@ -10,12 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "mlx.h"
-#include "struct.h"
 #include "defined_values.h"
-#include "cub3d.h"
-#include <stdbool.h>
-#include <unistd.h>
+#include "mlx.h"
+#include "mlx_manager.h"
+#include "struct.h"
 
 static void	draw_background(t_args *args)
 {
@@ -37,10 +35,8 @@ static void	draw_background(t_args *args)
 
 static bool	is_inbounds(int x, int y, t_args *args)
 {
-	if (x > args->minimap.global_offset
-		&& x < args->minimap.max
-		&& y > args->minimap.global_offset
-		&& y < args->minimap.max)
+	if (x > args->minimap.global_offset && x < args->minimap.max
+		&& y > args->minimap.global_offset && y < args->minimap.max)
 		return (true);
 	return (false);
 }

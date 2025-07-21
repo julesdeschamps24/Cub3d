@@ -6,7 +6,7 @@
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 17:51:47 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/07/04 02:10:36 by sacha            ###   ########.fr       */
+/*   Updated: 2025/07/21 10:44:03 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,12 @@
 # include <math.h>
 # include <stdbool.h>
 
-int				end_game(t_args *args);
-int				process_keys(int keycode, t_args *args);
-int				mlx_initialisation(t_args *args);
+void			move_player(t_args *args, int radius_from_up, int speed);
 int				draw_minimap(t_args *args);
-void			pixel_put_custom(int x, int y, t_data *img, int color);
-void			draw_rays(t_args *args, int nb_rays);
-unsigned int	get_pixel_color(int x, int y, t_data *img);
-int				game_dispatch(t_args *args);
+void			draw_player(t_args *args);
 t_args			*init_args(void);
 void			setup_game(t_args *args);
-void			draw_player(t_args *args);
+int				game_dispatch(t_args *args);
+int				end_game(t_args *args);
 
 #endif
