@@ -20,7 +20,11 @@
 
 int		end_game(t_args *args);
 int		process_keys(int keycode, t_args *args);
+void	move_player(t_args *args, int radius_from_up);
+int	key_release(int keycode, t_args *args);
+int	key_press(int keycode, t_args *args);
 int		mlx_initialisation(t_args *args);
+int	update_keys(t_args *args);
 int		draw_minimap(t_args *args);
 void	pixel_put_custom(int x, int y, t_data *img, int color);
 void	draw_rays(t_args *args, int nb_rays);

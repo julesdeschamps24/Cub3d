@@ -24,6 +24,7 @@
 //EVENTS
 # define DESTROY_WIN 17
 # define KEY_PRESS 2
+# define KEY_RELEASE 3
 
 //KEYS
 # define ECHAP 65307

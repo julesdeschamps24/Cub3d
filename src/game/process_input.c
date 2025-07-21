@@ -13,8 +13,9 @@
 #include "struct.h"
 #include "defined_values.h"
 #include "cub3d.h"
+#include <stdio.h>
 
-static void	move_player(t_args *args, int radius_from_up)
+void	move_player(t_args *args, int radius_from_up)
 {
 	int		orientation;
 	float	rest;
@@ -50,23 +51,4 @@ static void	move_player(t_args *args, int radius_from_up)
 	args->minimap.offset_y = (int) args->minimap.scaled_player_y - ((args->minimap.max
 				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
 //	printf("offset_y, player_y : %d %f\n", args->minimap.offset_y, args->minimap.scaled_player_y);
-}
-
-int	process_keys(int keycode, t_args *args)
-{
-	if (keycode == ECHAP)
-		end_game(args);
-	else if (keycode == 'w' || keycode == ARR_U)
-		move_player(args, 0);
-	else if (keycode == 's' || keycode == ARR_D)
-		move_player(args, 180);
-	else if (keycode == 'a')
-		move_player(args, -90);
-	else if (keycode == 'd')
-		move_player(args, 90);
-	else if (keycode == ARR_L)
-		args->minimap.orientation = (360 + args->minimap.orientation - 6) % 360;
-	else if (keycode == ARR_R)
-		args->minimap.orientation = (360 + args->minimap.orientation + 6) % 360;
-	return (0);
 }
