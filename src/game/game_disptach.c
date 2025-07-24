@@ -14,6 +14,7 @@
 #include "mlx_manager.h"
 #include "raycasting.h"
 #include "struct.h"
+#include <sys/time.h>
 
 void	ms_sleep(int ms)
 {

@@ -20,8 +20,10 @@ int	key_press(int keycode, t_args *args)
 	// printf("%d | one:%d\n", keycode, ARR_R);
 	if (keycode == ECHAP)
 		end_game(args);
-	else if (keycode == 'p')
+	else if (keycode == 'p' && !args->minimap.draw_hitbox)
 		args->minimap.draw_hitbox = true;
+	else if (keycode == 'p' && args->minimap.draw_hitbox)
+		args->minimap.draw_hitbox = false;
 	else if (keycode == 'w')
 		args->keys |= UP;
 	else if (keycode == 's')
