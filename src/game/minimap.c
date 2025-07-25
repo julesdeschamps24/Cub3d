@@ -42,7 +42,7 @@ static bool	is_inbounds(int x, int y, t_args *args)
 	return (false);
 }
 
-static t_2_vectors	rotate_arrow(float x, float y, float theta)
+t_2_vectors	rotate_2d(float x, float y, float theta)
 {
 	t_2_vectors	final_points;
 	float		cos_res;
@@ -55,7 +55,7 @@ static t_2_vectors	rotate_arrow(float x, float y, float theta)
 	return (final_points);
 }
 
-void	draw_square(t_2_vectors points, float theta, int width, t_args *args)
+void	draw_square(t_2_vectors points, float theta, int width, t_args *args, unsigned int color)
 {
 	int	x;
 	int	y;
@@ -70,8 +70,8 @@ void	draw_square(t_2_vectors points, float theta, int width, t_args *args)
 		x = 0;
 		while (x <= width)
 		{
-			final_points = rotate_arrow(points.x + x, points.y + y, theta);
-			pixel_put_custom(final_points.x + origin.x, final_points.y + origin.y, &args->render[args->current_img], 0xFF0000);
+			final_points = rotate_2d(points.x + x, points.y + y, theta);
+			pixel_put_custom(final_points.x + origin.x, final_points.y + origin.y, &args->render[args->current_img], color);
 			++x;
 		}
 		++y;
@@ -96,7 +96,12 @@ void	draw_arrow(t_args *args, float theta)
 			if ((y <= 0 && (x == -2 || x == 2))
 				|| (y != -3 && y <= 2 && (x == -1 || x == 1))
 				|| (y <= 3 && y >= -1 && x == 0))
-				draw_square((t_2_vectors){x * pixel_width - pixel_width * 0.5, y * pixel_width - pixel_width * 0.5}, theta, pixel_width, args);
+			{
+				if (x > 0 || (x == 0 && y < 0))
+					draw_square((t_2_vectors){x * pixel_width - pixel_width * 0.5, y * pixel_width - pixel_width * 0.5}, theta, pixel_width, args, 0xFF0000);
+				else	
+					draw_square((t_2_vectors){x * pixel_width - pixel_width * 0.5, y * pixel_width - pixel_width * 0.5}, theta, pixel_width, args, 0xAA0020);
+			}
 			++x;
 		}
 		++y;
