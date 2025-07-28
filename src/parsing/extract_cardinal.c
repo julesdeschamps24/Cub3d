@@ -63,7 +63,7 @@ static char	*cardinal_path(char *file)
 	return (path);
 }
 
-static int	cardinal_data(char *file, t_args *args, int j)
+int	cardinal_data(char *file, t_args *args, int j)
 {
 	int		i;
 	char	*path;

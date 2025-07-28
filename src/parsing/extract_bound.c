@@ -66,20 +66,15 @@ static int	get_rgb_colors(char *file, int *color)
 	return (0);
 }
 
-int	extract_bound(t_args *args, char *file, int i)
+int	extract_bound(t_args *args, char *file, char c)
 {
 	int	color[3];
 
-	if (get_rgb_colors(&file[i], color) == 1)
+	if (get_rgb_colors(file, color) == 1)
 		return (-1);
-	args->surfaces.floor_color = color_value_convert(color);
-	i = go_to_bound_color(file, i, 'C');
-	if (i == -1)
-		return (-1);
-	if (get_rgb_colors(&file[i], color) == 1)
-		return (-1);
-	args->surfaces.ceiling_color = color_value_convert(color);
-	while (file[i] && file[i] != '\n')
-		i++;
-	return (i);
+	if(c == 'F')
+		args->surfaces.floor_color = color_value_convert(color);
+	if(c == 'C')
+		args->surfaces.ceiling_color = color_value_convert(color);
+	return (0);
 }
