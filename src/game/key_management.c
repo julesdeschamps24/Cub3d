@@ -68,23 +68,23 @@ static bool	double_keypress(t_args *args)
 {
 	if ((args->keys & (UP | UP_ARR) && args->keys & RIGHT))
 	{
-		move_player(args, 0, (SPEED / 2));
-		move_player(args, 90, (SPEED / 2));
+		move_player(args, 0, (SPEED * 0.75));
+		move_player(args, 90, (SPEED * 0.75));
 	}
 	else if ((args->keys & (UP | UP_ARR) && args->keys & LEFT))
 	{
-		move_player(args, 0, (SPEED / 2));
-		move_player(args, -90, (SPEED / 2));
+		move_player(args, 0, (SPEED * 0.75));
+		move_player(args, -90, (SPEED * 0.75));
 	}
 	else if ((args->keys & (DOWN | DOWN_ARR) && args->keys & RIGHT))
 	{
-		move_player(args, 180, (SPEED / 2));
-		move_player(args, 90, (SPEED / 2));
+		move_player(args, 180, (SPEED * 0.75));
+		move_player(args, 90, (SPEED * 0.75));
 	}
 	else if ((args->keys & (DOWN | DOWN_ARR) && args->keys & LEFT))
 	{
-		move_player(args, 180, (SPEED / 2));
-		move_player(args, -90, (SPEED / 2));
+		move_player(args, 180, (SPEED * 0.75));
+		move_player(args, -90, (SPEED * 0.75));
 	}
 	else
 		return (false);
