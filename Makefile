@@ -26,8 +26,9 @@ SRCS = src/main.c \
 	   src/init/setup_game.c \
 	   src/game/game_disptach.c \
 	   src/game/finish_game.c \
-	   src/game/process_input.c \
+	   src/game/move_player.c \
 	   src/game/minimap.c \
+	   src/game/draw_player.c \
 	   src/game/draw_pixels.c \
 	   src/game/key_management.c \
 	   src/game/raycast.c \
