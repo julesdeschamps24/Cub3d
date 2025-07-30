@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   extract_bound.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/30 03:23:32 by judescha          #+#    #+#             */
+/*   Updated: 2025/07/30 03:23:32 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error_msg.h"
 #include "libft.h"
 #include "struct.h"
@@ -52,34 +64,31 @@ static int	get_rgb_colors(char *file, int *color)
 		{
 			tmp = extract_color(ascii_color, &file[i]);
 			if (tmp == -1)
-				return (1);
+				return (-1);
 			i += tmp;
 			color[nb_color] = ft_atol(ascii_color);
 			if (color[nb_color] > 255)
-				return (error_return(ERR_COLOR_RANGE, 1));
+				return (error_return(ERR_COLOR_RANGE, -1));
 			nb_color++;
 		}
 		if (nb_color < 3 && file[i] != ',')
-			return (error_return(INPUT_PATTERN, 1));
+			return (error_return(INPUT_PATTERN, -1));
 		++i;
 	}
-	return (0);
+	return (i - 1);
 }
 
-int	extract_bound(t_args *args, char *file, int i)
+int	extract_bound(t_args *args, char *file, int id)
 {
+	int	i;
 	int	color[3];
 
-	if (get_rgb_colors(&file[i], color) == 1)
-		return (-1);
-	args->surfaces.floor_color = color_value_convert(color);
-	i = go_to_bound_color(file, i, 'C');
+	i = get_rgb_colors(file, color);
 	if (i == -1)
 		return (-1);
-	if (get_rgb_colors(&file[i], color) == 1)
-		return (-1);
-	args->surfaces.ceiling_color = color_value_convert(color);
-	while (file[i] && file[i] != '\n')
-		i++;
+	if (id == 4)
+		args->surfaces.floor_color = color_value_convert(color);
+	if (id == 5)
+		args->surfaces.ceiling_color = color_value_convert(color);
 	return (i);
 }
