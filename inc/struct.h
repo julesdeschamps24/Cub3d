@@ -47,15 +47,15 @@ typedef enum s_keys
 
 typedef struct s_2_vectors
 {
-	double	x;
-	double	y;
+	float	x;
+	float	y;
 }	t_2_vectors;
 
 typedef struct s_3_vectors
 {
-	double	x;
-	double	y;
-	double	z;
+	float	x;
+	float	y;
+	float	z;
 }	t_3_vectors;
 
 typedef struct	s_data 
@@ -100,6 +100,7 @@ typedef struct s_minimap
 	int		offset_y;
 	float	scaled_player_x;
 	float	scaled_player_y;
+	float	speed;
 	int		global_offset;
 	int		scale;
 	int		orientation;

@@ -33,6 +33,4 @@
 # define ARR_L 65361
 # define ARR_R 65363
 
-//SPEED
-# define SPEED 4
 #endif
