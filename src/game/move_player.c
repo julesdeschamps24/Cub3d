@@ -13,7 +13,7 @@
 #include "struct.h"
 #include "cub3d.h"
 
-void	move_player(t_args *args, int radius_from_up, int speed)
+void	move_player(t_args *args, int radius_from_up, float speed)
 {
 	int		orientation;
 	int		offset_tmp;

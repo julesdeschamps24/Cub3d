@@ -68,23 +68,23 @@ static bool	double_keypress(t_args *args)
 {
 	if ((args->keys & (UP | UP_ARR) && args->keys & RIGHT))
 	{
-		move_player(args, 0, (SPEED * 0.75));
-		move_player(args, 90, (SPEED * 0.75));
+		move_player(args, 0, (args->minimap.speed * 0.65));
+		move_player(args, 90, (args->minimap.speed * 0.65));
 	}
 	else if ((args->keys & (UP | UP_ARR) && args->keys & LEFT))
 	{
-		move_player(args, 0, (SPEED * 0.75));
-		move_player(args, -90, (SPEED * 0.75));
+		move_player(args, 0, (args->minimap.speed * 0.65));
+		move_player(args, -90, (args->minimap.speed * 0.65));
 	}
 	else if ((args->keys & (DOWN | DOWN_ARR) && args->keys & RIGHT))
 	{
-		move_player(args, 180, (SPEED * 0.75));
-		move_player(args, 90, (SPEED * 0.75));
+		move_player(args, 180, (args->minimap.speed * 0.65));
+		move_player(args, 90, (args->minimap.speed * 0.65));
 	}
 	else if ((args->keys & (DOWN | DOWN_ARR) && args->keys & LEFT))
 	{
-		move_player(args, 180, (SPEED * 0.75));
-		move_player(args, -90, (SPEED * 0.75));
+		move_player(args, 180, (args->minimap.speed * 0.65));
+		move_player(args, -90, (args->minimap.speed * 0.65));
 	}
 	else
 		return (false);
@@ -112,13 +112,13 @@ int	update_keys(t_args *args)
 	if (nb_keypress(args) != 2 || double_keypress(args) == false)
 	{
 		if (args->keys & (UP | UP_ARR))
-			move_player(args, 0, SPEED);
+			move_player(args, 0, args->minimap.speed);
 		if (args->keys & (DOWN | DOWN_ARR))
-			move_player(args, 180, SPEED);
+			move_player(args, 180, args->minimap.speed);
 		if (args->keys & LEFT)
-			move_player(args, -90, SPEED);
+			move_player(args, -90, args->minimap.speed);
 		if (args->keys & RIGHT)
-			move_player(args, 90, SPEED);
+			move_player(args, 90, args->minimap.speed);
 	}
 	if (args->keys & L_POV)
 		args->minimap.orientation = (360 + args->minimap.orientation - 6) % 360;
