@@ -18,6 +18,8 @@
 # define ERROR_ARGS "Correct format : ./cub3D [map_name].cub\n"
 # define ERR_EMPTY_MAP "Error : empty map\n"
 # define ERR_FORMAT "Error : file is not a '.cub' extension\n"
+# define ERR_REDEF "Error: Redefinition of a texture\n"
+# define UNWN_ELEMS "Error: Unknown elements in map identifiers.\n"
 # define ERR_NOT_CLOSED "Error : the map is not surrounded by walls\n"
 # define ERR_TOO_MANY_PLAYERS "Error : there is more than one player\n"
 # define ERR_NO_PLAYER "Error : there is no player on the map\n"

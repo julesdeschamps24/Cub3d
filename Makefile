@@ -19,7 +19,7 @@ SRCS = src/main.c \
 	   src/parsing/parse_map.c \
 	   src/parsing/map_splitter.c \
 	   src/parsing/check_content.c \
-	   src/parsing/extract_cardinal.c \
+	   src/parsing/extract_identifier.c \
 	   src/parsing/extract_bound.c \
 	   src/init/mlx_init.c \
 	   src/init/init_pointers.c \
