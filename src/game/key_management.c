@@ -14,6 +14,7 @@
 #include "defined_values.h"
 #include "struct.h"
 #include <stdio.h>
+#include <math.h>
 
 int	key_press(int keycode, t_args *args)
 {
@@ -68,23 +69,23 @@ static bool	double_keypress(t_args *args)
 {
 	if ((args->keys & (UP | UP_ARR) && args->keys & RIGHT))
 	{
-		move_player(args, 0, (args->minimap.speed * 0.65));
-		move_player(args, 90, (args->minimap.speed * 0.65));
+		move_player(args, 'N', (args->player.speed * 0.65));
+		move_player(args, 'E', (args->player.speed * 0.65));
 	}
 	else if ((args->keys & (UP | UP_ARR) && args->keys & LEFT))
 	{
-		move_player(args, 0, (args->minimap.speed * 0.65));
-		move_player(args, -90, (args->minimap.speed * 0.65));
+		move_player(args, 'N', (args->player.speed * 0.65));
+		move_player(args, 'W', (args->player.speed * 0.65));
 	}
 	else if ((args->keys & (DOWN | DOWN_ARR) && args->keys & RIGHT))
 	{
-		move_player(args, 180, (args->minimap.speed * 0.65));
-		move_player(args, 90, (args->minimap.speed * 0.65));
+		move_player(args, 'S', (args->player.speed * 0.65));
+		move_player(args, 'E', (args->player.speed * 0.65));
 	}
 	else if ((args->keys & (DOWN | DOWN_ARR) && args->keys & LEFT))
 	{
-		move_player(args, 180, (args->minimap.speed * 0.65));
-		move_player(args, -90, (args->minimap.speed * 0.65));
+		move_player(args, 'S', (args->player.speed * 0.65));
+		move_player(args, 'W', (args->player.speed * 0.65));
 	}
 	else
 		return (false);
@@ -112,17 +113,17 @@ int	update_keys(t_args *args)
 	if (nb_keypress(args) != 2 || double_keypress(args) == false)
 	{
 		if (args->keys & (UP | UP_ARR))
-			move_player(args, 0, args->minimap.speed);
+			move_player(args, 'N', args->player.speed);
 		if (args->keys & (DOWN | DOWN_ARR))
-			move_player(args, 180, args->minimap.speed);
+			move_player(args, 'S', args->player.speed);
 		if (args->keys & LEFT)
-			move_player(args, -90, args->minimap.speed);
+			move_player(args, 'W', args->player.speed);
 		if (args->keys & RIGHT)
-			move_player(args, 90, args->minimap.speed);
+			move_player(args, 'E', args->player.speed);
 	}
 	if (args->keys & L_POV)
-		args->minimap.orientation = (360 + args->minimap.orientation - 6) % 360;
+		calc_player_dir(&args->player.player_dir, -0.104528, 0.994521);
 	if (args->keys & R_POV)
-		args->minimap.orientation = (360 + args->minimap.orientation + 6) % 360;
+		calc_player_dir(&args->player.player_dir, 0.104528, 0.994521);
 	return (0);
 }

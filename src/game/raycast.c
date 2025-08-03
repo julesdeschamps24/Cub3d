@@ -14,6 +14,32 @@
 #include "raycasting.h"
 #include "struct.h"
 
+static void	add_missing_value(float *cp1, float *cp2)
+{
+	float	factor;
+	float	negative_1;
+	float	negative_2;
+
+	negative_1 = 1;
+	negative_2 = 1;
+	if (*cp1 < 0)
+		negative_1 = -1;
+	if (*cp2 < 0)
+		negative_2 = -1;
+	if (*cp1 * negative_1 > *cp2 * negative_2)
+	{
+		factor = *cp1 * negative_1 / (*cp1 * negative_1);
+		*cp2 += *cp2 / factor;
+		*cp1 = negative_1;
+	}
+	else
+	{
+		factor = *cp2 * negative_2 / (*cp2 * negative_2);
+		*cp1 += *cp1 / factor;
+		*cp2 = negative_2;
+	}
+}
+
 static void	get_cross_products(float rest, float *cp_1, float *cp_2)
 {
 	if (rest >= 270)
@@ -39,6 +65,7 @@ static void	get_cross_products(float rest, float *cp_1, float *cp_2)
 		*cp_1 = -1 * (90 - rest) / 90;
 		*cp_2 = -1 * rest / 90;
 	}
+	add_missing_value(cp_1, cp_2);
 }
 
 static void	move_rays(t_args *args, float *y, float *x, int radius_from_base)

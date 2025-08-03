@@ -98,14 +98,17 @@ typedef struct s_minimap
 	int		max;
 	int		offset_x;
 	int		offset_y;
-	float	scaled_player_x;
-	float	scaled_player_y;
-	float	speed;
 	int		global_offset;
 	int		scale;
-	int		orientation;
 	bool	draw_hitbox;
 }	t_minimap;
+
+typedef struct s_player
+{
+	t_2_vectors	player_scaled;
+	t_2_vectors	player_dir;
+	float	speed;
+}	t_player;
 
 typedef struct s_args
 {
@@ -113,6 +116,7 @@ typedef struct s_args
 	t_data		render[2];
 	t_textures	surfaces;
 	t_minimap	minimap;
+	t_player	player;
 	t_keys		keys;
 	int			current_img;
 	void		*mlx_ptr;

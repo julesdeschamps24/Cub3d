@@ -19,7 +19,8 @@
 # include <math.h>
 # include <stdbool.h>
 
-void			move_player(t_args *args, int radius_from_up, float speed);
+void			move_player(t_args *args, char dir, float speed);
+void			calc_player_dir(t_2_vectors *dir, float sin_res, float cos_res);
 int				draw_minimap(t_args *args);
 void			draw_player(t_args *args);
 t_args			*init_args(void);
