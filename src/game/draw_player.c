@@ -13,13 +13,13 @@ static void	draw_arrow_part(t_2_vectors points, int width, t_args *args, unsigne
 
 	origin.x = args->player.player_scaled.x - args->minimap.offset_x;
 	origin.y = args->player.player_scaled.y - args->minimap.offset_y;
+	final_points.y = points.y * cos(args->player.orientation_rad) + points.x * sin(args->player.orientation_rad);
+	final_points.x = points.x * cos(args->player.orientation_rad) - points.y * sin(args->player.orientation_rad);
 	new_dir.x = args->player.player_dir.y;
 	new_dir.y = -args->player.player_dir.x;
 	i = 0;
-	final_points.y = points.y;
 	while (i <= width)
 	{
-		final_points.x = points.x;
 		j = 0;
 		while (j <= width)
 		{
@@ -27,6 +27,7 @@ static void	draw_arrow_part(t_2_vectors points, int width, t_args *args, unsigne
 			++j;
 		}
 		final_points.y -= args->player.player_dir.y;
+		final_points.x -= args->player.player_dir.x;
 		++i;
 	}
 }

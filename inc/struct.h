@@ -108,6 +108,8 @@ typedef struct s_player
 	t_2_vectors	player_scaled;
 	t_2_vectors	player_dir;
 	float	speed;
+	float	orientation;
+	float	orientation_rad;
 }	t_player;
 
 typedef struct s_args

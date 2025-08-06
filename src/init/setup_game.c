@@ -12,19 +12,33 @@
 
 #include "struct.h"
 #include "defined_values.h"
+#include <math.h>
 
 static void	set_player_direction(t_args *args)
 {
 	args->player.player_dir.x = 0;
 	args->player.player_dir.y = 0;
 	if (args->game.player_direction == 'S')
+	{
 		args->player.player_dir.y = 1;
+		args->player.orientation = 180;
+	}
 	else if (args->game.player_direction == 'N')
+	{
 		args->player.player_dir.y = -1;
+		args->player.orientation = 0;
+	}
 	else if (args->game.player_direction == 'E')
+	{
 		args->player.player_dir.x = 1;
+		args->player.orientation = 270;
+	}
 	else if (args->game.player_direction == 'W')
+	{
 		args->player.player_dir.x = -1;
+		args->player.orientation = 90;
+	}
+	args->player.orientation_rad = args->player.orientation * M_PI / 180;
 }
 
 static void	set_minimap_values(t_args *args)
@@ -34,13 +48,13 @@ static void	set_minimap_values(t_args *args)
 	else																									//MINIMAP SIZE
 		args->minimap.max = HEIGHT * 0.3;
 	args->minimap.scale = args->minimap.max / 13;															//SCALE FACTOR (ZOOM)
-	args->player.speed = args->minimap.max / 100;															//PLAYER SPEED
+	args->player.speed = (float) args->minimap.max / 150;															//PLAYER SPEED
 	args->minimap.global_offset = args->minimap.max / 15;													//SPACE BETWEEN THE SCREEN BORDERS AND THE MINIMAP
-	args->player.player_scaled.x = args->game.player_x * args->minimap.scale + args->minimap.scale / 2;
-	args->player.player_scaled.y = args->game.player_y * args->minimap.scale + args->minimap.scale / 2;	//POSITION OF THE PLAYER SCALED FOR THE MINIMAP
-	args->minimap.offset_x = args->player.player_scaled.x - ((args->minimap.max
+	args->player.player_scaled.x = args->game.player_x * args->minimap.scale + (float) args->minimap.scale / 2;
+	args->player.player_scaled.y = args->game.player_y * args->minimap.scale + (float) args->minimap.scale / 2;	//POSITION OF THE PLAYER SCALED FOR THE MINIMAP
+	args->minimap.offset_x = args->player.player_scaled.x - (((float) args->minimap.max
 				- args->minimap.global_offset) / 2 + args->minimap.global_offset);							//OFFSET BETWEEN THE SCALED POSITION AND THE MINIMAP POSITION
-	args->minimap.offset_y = args->player.player_scaled.y - ((args->minimap.max
+	args->minimap.offset_y = args->player.player_scaled.y - (((float) args->minimap.max
 				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
 	args->minimap.draw_hitbox = false;																		//PLAYER APPEARANCE (ARROW OR HITBOX)
 	set_player_direction(args);																				//PLAYER DIRECTION DEPENDING ON THE BASE ONE	
