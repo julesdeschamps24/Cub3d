@@ -50,7 +50,7 @@ static void	set_minimap_values(t_args *args)
 	else																									//MINIMAP SIZE
 		args->minimap.max = HEIGHT * 0.3;
 	args->minimap.scale = args->minimap.max / 13;															//SCALE FACTOR (ZOOM)
-	args->player.speed = (float) args->minimap.max / 150;															//PLAYER SPEED
+	args->player.speed = (float) args->minimap.max / 120;															//PLAYER SPEED
 	args->minimap.global_offset = args->minimap.max / 15;													//SPACE BETWEEN THE SCREEN BORDERS AND THE MINIMAP
 	args->player.player_scaled.x = args->game.player_x * args->minimap.scale + (float) args->minimap.scale / 2;
 	args->player.player_scaled.y = args->game.player_y * args->minimap.scale + (float) args->minimap.scale / 2;	//POSITION OF THE PLAYER SCALED FOR THE MINIMAP

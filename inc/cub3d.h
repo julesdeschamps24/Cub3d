@@ -19,7 +19,6 @@
 # include <math.h>
 # include <stdbool.h>
 
-void 			draw_roof_and_floor(t_args *args);
 void			move_player(t_args *args, char dir, float speed);
 void			calc_player_dir(t_2_vectors *dir, float sin_res, float cos_res);
 int				draw_minimap(t_args *args);
