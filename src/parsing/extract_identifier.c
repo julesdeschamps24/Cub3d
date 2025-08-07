@@ -112,6 +112,8 @@ int	extract_all_identifier(char *file, t_args *args)
 				return (-1);
 			while (file[i] && ft_isspace(file[i]))
 				i++;
+			if (file[i] == '\0')
+				return (error_return(UNWN_ELEMS, -1));
 			if (fill_surfaces(file, args, &i, id) == false)
 				return (-1);
 			j++;
