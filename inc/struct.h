@@ -112,17 +112,26 @@ typedef struct s_player
 	float	orientation_rad;
 }	t_player;
 
+typedef struct	s_raycasting
+{
+	t_2_vectors	cam_plane;
+	t_2_vectors	ray_dir;
+	t_2_vectors	side_dist;
+	t_2_vectors	delta_dist;
+}	t_raycasting;
+
 typedef struct s_args
 {
-	t_game		game;
-	t_data		render[2];
-	t_textures	surfaces;
-	t_minimap	minimap;
-	t_player	player;
-	t_keys		keys;
-	int			current_img;
-	void		*mlx_ptr;
-	void		*win_ptr;
+	t_game			game;
+	t_data			render[2];
+	t_textures		surfaces;
+	t_minimap		minimap;
+	t_player		player;
+	t_raycasting	raycast;
+	t_keys			keys;
+	int				current_img;
+	void			*mlx_ptr;
+	void			*win_ptr;
 }				t_args;
 
 #endif

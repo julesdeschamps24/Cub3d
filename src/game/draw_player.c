@@ -8,13 +8,10 @@ static void	draw_arrow_part(t_2_vectors points, int width, t_args *args, unsigne
 	int	i;
 	int	j;
 	t_2_vectors	origin;
-	t_2_vectors	final_points;
 	t_2_vectors	new_dir;
 
 	origin.x = args->player.player_scaled.x - args->minimap.offset_x;
 	origin.y = args->player.player_scaled.y - args->minimap.offset_y;
-	final_points.y = points.y * cos(args->player.orientation_rad) + points.x * sin(args->player.orientation_rad);
-	final_points.x = points.x * cos(args->player.orientation_rad) - points.y * sin(args->player.orientation_rad);
 	new_dir.x = args->player.player_dir.y;
 	new_dir.y = -args->player.player_dir.x;
 	i = 0;
@@ -23,11 +20,11 @@ static void	draw_arrow_part(t_2_vectors points, int width, t_args *args, unsigne
 		j = 0;
 		while (j <= width)
 		{
-			pixel_put_custom(final_points.x + (new_dir.x * j) + origin.x, final_points.y + (new_dir.y * j) + origin.y, &args->render[args->current_img], color);
+			pixel_put_custom(points.x + (new_dir.x * j) + origin.x, points.y + (new_dir.y * j) + origin.y, &args->render[args->current_img], color);
 			++j;
 		}
-		final_points.y -= args->player.player_dir.y;
-		final_points.x -= args->player.player_dir.x;
+		points.y -= args->player.player_dir.y;
+		points.x -= args->player.player_dir.x;
 		++i;
 	}
 }
@@ -37,9 +34,14 @@ static void	draw_arrow(t_args *args)
 	int			pixel_width;
 	int			y;
 	int			x;
+	float		cos_val;
+	float		sin_val;
+	t_2_vectors	points;
 
+	cos_val = cos(args->player.orientation_rad);
+	sin_val = sin(args->player.orientation_rad);
 	y = -3;
-	pixel_width = roundf(args->minimap.scale * 0.1f);
+	pixel_width = args->minimap.scale * 0.1f;
 	if (!pixel_width)
 		pixel_width = 1;
 	while (y < 4)
@@ -51,10 +53,12 @@ static void	draw_arrow(t_args *args)
 				|| (y != -3 && y <= 2 && (x == -1 || x == 1))
 				|| (y >= -1 && x == 0))
 			{
+				points.x = cos_val * (x * pixel_width - pixel_width * 0.5) - sin_val * (y * pixel_width - pixel_width * 0.5);
+				points.y = cos_val * (y * pixel_width - pixel_width * 0.5) + sin_val * (x * pixel_width - pixel_width * 0.5);
 				if (x > 0 || (x == 0 && y < 0))
-					draw_arrow_part((t_2_vectors){x * pixel_width - pixel_width * 0.5, y * pixel_width - pixel_width * 0.5}, pixel_width, args, 0xFF0000);
+					draw_arrow_part(points, pixel_width, args, 0xFF0000);
 				else	
-					draw_arrow_part((t_2_vectors){x * pixel_width - pixel_width * 0.5, y * pixel_width - pixel_width * 0.5}, pixel_width, args, 0xAA0020);
+					draw_arrow_part(points, pixel_width, args, 0xAA0020);
 			}
 			++x;
 		}

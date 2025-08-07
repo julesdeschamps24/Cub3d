@@ -19,6 +19,7 @@
 # include <math.h>
 # include <stdbool.h>
 
+void 			draw_roof_and_floor(t_args *args);
 void			move_player(t_args *args, char dir, float speed);
 void			calc_player_dir(t_2_vectors *dir, float sin_res, float cos_res);
 int				draw_minimap(t_args *args);
@@ -28,5 +29,7 @@ void			draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int 
 void			setup_game(t_args *args);
 int				game_dispatch(t_args *args);
 int				end_game(t_args *args);
+void 			draw_vert_line(t_args *args, t_3_vectors limits, unsigned int color);
+void			raycasting(t_args *args);
 
 #endif

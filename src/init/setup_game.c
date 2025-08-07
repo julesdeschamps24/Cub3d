@@ -38,6 +38,8 @@ static void	set_player_direction(t_args *args)
 		args->player.player_dir.x = -1;
 		args->player.orientation = 90;
 	}
+	args->raycast.cam_plane.x = -args->player.player_dir.y;
+	args->raycast.cam_plane.y = args->player.player_dir.x;
 	args->player.orientation_rad = args->player.orientation * M_PI / 180;
 }
 

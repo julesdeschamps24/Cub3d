@@ -51,3 +51,41 @@ void draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int co
 		++i;
 	}
 }
+
+void draw_vert_line(t_args *args, t_3_vectors limits, unsigned int color)
+{
+	while (limits.y < limits.z)
+	{
+		pixel_put_custom(limits.x, limits.y, &args->render[args->current_img], color);
+		++limits.y;
+	}
+}
+
+void draw_roof_and_floor(t_args *args)
+{
+	int	x;
+	int	y;
+
+	y = 0;
+	while (y < HEIGHT * 0.5)
+	{
+		x = 0;
+		while (x < WIDTH)
+		{
+			pixel_put_custom(x, y, &args->render[args->current_img], args->surfaces.ceiling_color);
+			++x;
+		}
+		++y;
+	}
+	while (y < HEIGHT)
+	{
+		x = 0;
+		while (x < WIDTH)
+		{
+			pixel_put_custom(x, y, &args->render[args->current_img], args->surfaces.floor_color);
+			++x;
+		}
+		++y;
+	}
+
+}

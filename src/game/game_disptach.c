@@ -37,8 +37,9 @@ int	render(t_args *args)
 {
 	ms_sleep(20);
 	update_keys(args);
+	draw_roof_and_floor(args);
+	raycasting(args);
 	draw_minimap(args);
-//	draw_rays(args, 75);
 	draw_player(args);
 	mlx_put_image_to_window(args->mlx_ptr, args->win_ptr,
 		args->render[args->current_img].img, 0, 0);
