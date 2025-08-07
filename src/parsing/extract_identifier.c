@@ -10,21 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "defined_values.h"
 #include "error_msg.h"
 #include "libft.h"
 #include "struct.h"
 #include "texture.h"
-#include "defined_values.h"
-
-static int	identifier_size(char *s)
-{
-	int	i;
-
-	i = 0;
-	while (s[i] && !ft_isspace(s[i]))
-		i++;
-	return (i);
-}
+#include <stdio.h>
+#include <unistd.h>
 
 static int	which_identifier(char *id, int *i)
 {
@@ -34,7 +26,9 @@ static int	which_identifier(char *id, int *i)
 	int			size;
 
 	j = 0;
-	size = identifier_size(id);
+	size = 0;
+	while (id[size] && !ft_isspace(id[size]))
+		size++;
 	(*i) += size;
 	while (j < 6)
 	{
@@ -95,29 +89,43 @@ static bool	fill_surfaces(char *file, t_args *args, int *i, int id)
 	return (true);
 }
 
+static int	check_identifier(char *file, int *i, bool *jump_line, int *id)
+{
+	if (*jump_line == false)
+		return (error_return(UNWN_ELEMS, -1));
+	*id = which_identifier(&file[*i], i);
+	if (*id == -1)
+		return (-1);
+	while (file[*i] && ft_isspace(file[*i]))
+		(*i)++;
+	if (file[*i] == '\0')
+		return (error_return(UNWN_ELEMS, -1));
+	return (0);
+}
+
 int	extract_all_identifier(char *file, t_args *args)
 {
-	int	i;
-	int	j;
-	int	id;
+	int		i;
+	int		j;
+	int		id;
+	bool	jump_line;
 
 	j = 0;
 	i = 0;
+	jump_line = true;
 	while (file[i] && j < 6)
 	{
 		if (!ft_isspace(file[i]))
 		{
-			id = which_identifier(&file[i], &i);
-			if (id == -1)
+			if (check_identifier(file, &i, &jump_line, &id) == -1)
 				return (-1);
-			while (file[i] && ft_isspace(file[i]))
-				i++;
-			if (file[i] == '\0')
-				return (error_return(UNWN_ELEMS, -1));
 			if (fill_surfaces(file, args, &i, id) == false)
 				return (-1);
+			jump_line = false;
 			j++;
 		}
+		if (file[i] == '\n')
+			jump_line = true;
 		i++;
 	}
 	return (i);
