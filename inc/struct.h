@@ -76,13 +76,20 @@ typedef struct s_sprite
 
 }				t_sprite;
 
+typedef struct s_entitie
+{
+	char *path;
+	t_sprite *sprites;
+	int nb_sprites;
+}	t_entitie;
+
 typedef struct s_textures
 {
 	int			ceiling_color;
 	int			floor_color;
 	t_sprite		cardinals[4];
-	t_sprite 		entities[4];
-	t_sprite 		door;
+	t_entitie 		door;
+	t_entitie       enemie;
 }				t_textures;
 
 typedef struct s_game

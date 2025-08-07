@@ -9,8 +9,6 @@ static void	destroy_images(t_args *args)
 	i = 0;
 	while (i < NB_CARD)
 	{
-//		if (args->surfaces.entities[i].data.img)
-//			mlx_destroy_image(args->mlx_ptr, args->surfaces.entities[i].data.img);
 		if (i < 4)
 		{
 			if (i < 2)
@@ -48,8 +46,6 @@ static void	free_img_path(t_args *args)
 	i = 0;
 	while (i < NB_CARD)
 	{
-//		if (args->surfaces.entities[i].img_path)
-//			free(args->surfaces.entities[i].img_path);
 		if (i < 4)
 		{
 			if (args->surfaces.cardinals[i].img_path)
@@ -57,8 +53,10 @@ static void	free_img_path(t_args *args)
 		}
 		++i;
 	}
-//	if (args->surfaces.door.img_path)
-//		free(args->surfaces.door.img_path);
+	if (args->surfaces.door.path)
+		free(args->surfaces.door.path);
+	if (args->surfaces.enemie.path)
+		free(args->surfaces.enemie.path);
 }
 
 void	free_args(t_args *args)
