@@ -38,8 +38,7 @@ static int	which_identifier(char *id, int *i)
 	(*i) += size;
 	while (j < 6)
 	{
-		if (ft_strncmp(identifier[j], id, size) == 0 && id[size]
-			&& ft_isspace(id[size]))
+		if (ft_strncmp(identifier[j], id, size) == 0 && ft_isspace(id[size]))
 		{
 			if (exist[j] == true)
 				return (error_return(ERR_REDEF, -1));
