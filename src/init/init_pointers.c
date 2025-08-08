@@ -31,11 +31,10 @@ static void	init_pointers(t_args *args)
 			args->surfaces.cardinals[i].data.img = NULL;
 			args->surfaces.cardinals[i].img_path = NULL;
 		}
-//		args->surfaces.entities[i].data.img = NULL;
-//		args->surfaces.entities[i].img_path = NULL;
 		++i;
 	}
-//	args->surfaces.door.data.img = NULL;
+	args->surfaces.door.path = NULL;
+	args->surfaces.enemie.path = NULL;
 //	args->surfaces.door.img_path = NULL;
 	args->game.map = NULL;
 	args->mlx_ptr = NULL;

@@ -72,7 +72,7 @@ run: all
 	./$(NAME) $(ARGS)
 
 run2: all
-	valgrind --show-leak-kinds=all --leak-check=summary --track-fds=yes ./$(NAME) $(ARGS)
+	valgrind --show-leak-kinds=all --leak-check=full --track-fds=yes ./$(NAME) $(ARGS)
 
 re: fclean all
 

@@ -16,6 +16,7 @@
 #include "mlx.h"
 #include "mlx_manager.h"
 #include "struct.h"
+#include <dirent.h>
 
 static int	init_sprites(t_args *args)
 {
@@ -62,6 +63,11 @@ static void	init_hooks(t_args *args)
 	mlx_hook(args->win_ptr, KEY_RELEASE, 1L << 1, key_release, args);
 }
 
+// static int init_entities(t_args *args)
+// {
+	// 
+// }
+
 int	mlx_initialisation(t_args *args)
 {
 	args->mlx_ptr = mlx_init();
@@ -73,6 +79,11 @@ int	mlx_initialisation(t_args *args)
 		return (1);
 	if (init_sprites(args) == 1 || init_render(args) == 1)
 		return (1);
+	if(args->surfaces.door.path != NULL || args->surfaces.enemie.path != NULL)
+	{
+		// if(init_entities(args) == 1)
+			// return (1);
+	}
 	init_hooks(args);
 	return (0);
 }

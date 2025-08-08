@@ -41,44 +41,44 @@ static int	valid_entitie(char *file, int *type, int *i)
 	return (error_return(ERR_INVALID_ID, 1));
 }
 
-static int	dir_path(char *file, t_args *args, int type)
+static char	*dir_path(char *file, t_args *args, int *i, int size)
 {
-	int		i;
-	int		size;
 	char	*path;
+	int j;
 
-	i = 0;
-	size = 0;
-	while (!ft_isspace(file[size]))
-		size++;
+	j = 0;
 	path = malloc(sizeof(char) * (size + 1));
 	if (!path)
-		return (-1);
-	while (i < size)
+		return (NULL);
+	while (j < size)
 	{
-		path[i] = file[i];
-		i++;
+		path[j] = file[*i];
+		(*i)++;
+		j++;
 	}
-	path[i] = '\0';
-	if (type == 0)
-		args->surfaces.door.path = path;
-	else
-		args->surfaces.enemie.path = path;
-	return (i);
+	path[j] = '\0';
+	return (path);
 }
 
 static int	fill_entities(char *file, t_args *args, int *i, int type)
 {
-	int	tmp_i;
+	int		size;
+	char    *path;
 
+	size = 0;
 	while (ft_isspace(file[*i]))
 		(*i)++;
 	if (file[*i] == '\0')
 		return (error_return(UNWN_ELEMS, -1));
-	tmp_i = dir_path(&file[*i], args, type);
-	if (tmp_i == -1)
+	while (!ft_isspace(file[*i + size]))
+		size++;
+	path = dir_path(file, args, i, size);
+	if (path == NULL)
 		return (-1);
-	*i += tmp_i;
+	if (type == 0)
+		args->surfaces.door.path = path;
+	else
+		args->surfaces.enemie.path = path;
 	return (0);
 }
 
