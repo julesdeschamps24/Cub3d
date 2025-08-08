@@ -64,5 +64,11 @@ static void	set_minimap_values(t_args *args)
 
 void	setup_game(t_args *args)
 {
+	int	x;
+	int	y;
+
+	mlx_mouse_get_pos(args->mlx_ptr, args->win_ptr, &x, &y);
+	args->mouse.last_pos.x = x;
+	args->mouse.last_pos.y = y;
 	set_minimap_values(args);
 }
