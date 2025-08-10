@@ -34,35 +34,10 @@ void	ms_sleep(int ms)
 	}
 }
 
-static void	update_mouse_dir(t_args *args)
-{
-	int		x;
-	int		y;
-	int		diff;
-	float	cos_val;
-	float	sin_val;
-
-	mlx_mouse_get_pos(args->mlx_ptr, args->win_ptr, &x, &y);
-	diff = (x - args->mouse.last_pos.x) * 0.1;
-	cos_val = cos((diff) * M_PI / 180);
-	sin_val = sin((diff) * M_PI / 180);
-	calc_player_dir(&args->player.player_dir, sin_val, cos_val);
-	calc_player_dir(&args->raycast.cam_plane, sin_val, cos_val);
-	args->player.orientation = (360 + (int)args->player.orientation + (int)(diff)) % 360;
-	args->player.orientation_rad = args->player.orientation * M_PI / 180;
-	args->mouse.last_pos.x = x;
-	args->mouse.last_pos.y = y;
-	if (x == WIDTH - 1 && diff > 0)
-		mlx_mouse_move(args->mlx_ptr, args->win_ptr, 0, y);
-	else if (x == 0 && diff < 0)
-		mlx_mouse_move(args->mlx_ptr, args->win_ptr, WIDTH - 1, y);
-}
-
 int	render(t_args *args)
 {
 //	ms_sleep(20);
 	update_keys(args);
-	update_mouse_dir(args);
 	raycasting(args);
 	draw_minimap(args);
 	draw_player(args);

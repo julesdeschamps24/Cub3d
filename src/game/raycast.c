@@ -39,9 +39,9 @@ static void	cast_ray(t_args *args, t_2_vectors map_tile, t_2_vectors step, int s
 			hit_wall = true;
 	}
 	if (y_side == true)
-		draw_stripe(args, args->raycast.side_dist.y - args->raycast.delta_dist.y, 0xFF0000, stripe_x);
+		draw_stripe(args, args->raycast.side_dist.y - args->raycast.delta_dist.y, 0x990000, stripe_x);
 	else
-		draw_stripe(args, args->raycast.side_dist.x - args->raycast.delta_dist.x, 0x0000FF, stripe_x);
+		draw_stripe(args, args->raycast.side_dist.x - args->raycast.delta_dist.x, 0x000099, stripe_x);
 }
 
 static void	init_ray_dist_and_step(t_args *args, t_2_vectors *step , t_2_vectors player, t_2_vectors map_tile)

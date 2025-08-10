@@ -23,6 +23,7 @@
 
 //EVENTS
 # define DESTROY_WIN 17
+# define MOTION_NOTIFY 6
 # define KEY_PRESS 2
 # define KEY_RELEASE 3
 

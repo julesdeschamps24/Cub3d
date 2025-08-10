@@ -123,16 +123,16 @@ int	update_keys(t_args *args)
 	}
 	if (args->keys & L_POV)
 	{
-		calc_player_dir(&args->player.player_dir, -0.104528, 0.994521);
-		calc_player_dir(&args->raycast.cam_plane, -0.104528, 0.994521);
-		args->player.orientation = (360 + (int)args->player.orientation - 6) % 360;
+		calc_player_dir(&args->player.player_dir, -0.0523, 0.9986);
+		calc_player_dir(&args->raycast.cam_plane, -0.0523, 0.9986);
+		args->player.orientation = (360 + (int)args->player.orientation - 3) % 360;
 		args->player.orientation_rad = args->player.orientation * M_PI / 180;
 	}
 	if (args->keys & R_POV)
 	{
-		calc_player_dir(&args->player.player_dir, 0.104528, 0.994521);
-		calc_player_dir(&args->raycast.cam_plane, 0.104528, 0.994521);
-		args->player.orientation = (360 + (int)args->player.orientation + 6) % 360;
+		calc_player_dir(&args->player.player_dir, 0.0523, 0.9986);
+		calc_player_dir(&args->raycast.cam_plane, 0.0523, 0.9986);
+		args->player.orientation = (360 + (int)args->player.orientation + 3) % 360;
 		args->player.orientation_rad = args->player.orientation * M_PI / 180;
 	}
 	return (0);

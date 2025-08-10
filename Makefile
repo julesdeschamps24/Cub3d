@@ -33,6 +33,7 @@ SRCS = src/main.c \
 	   src/game/draw_pixels.c \
 	   src/game/pixel_checks.c \
 	   src/game/key_management.c \
+	   src/game/mouse_management.c \
 	   src/game/raycast.c \
 	   src/error/error.c \
 	   src/free/free_struct.c

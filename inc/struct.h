@@ -123,6 +123,7 @@ typedef struct	s_raycasting
 typedef struct s_mouse
 {
 	t_2_vectors	last_pos;
+	float		diff_pos;
 }	t_mouse;
 
 typedef struct s_args
@@ -133,8 +134,8 @@ typedef struct s_args
 	t_minimap		minimap;
 	t_player		player;
 	t_raycasting	raycast;
-	t_mouse			mouse;
 	t_keys			keys;
+	t_mouse			mouse;
 	int				current_img;
 	void			*mlx_ptr;
 	void			*win_ptr;
