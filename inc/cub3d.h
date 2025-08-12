@@ -29,7 +29,7 @@ void	draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int co
 void	setup_game(t_args *args);
 int		game_dispatch(t_args *args);
 int		end_game(t_args *args);
-void	draw_vert_line(t_args *args, t_3_vectors limits, unsigned int color);
+void	draw_vert_line(t_args *args, t_3_vectors limits, float step, int texture_x);
 void	raycasting(t_args *args);
 
 #endif

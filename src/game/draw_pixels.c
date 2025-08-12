@@ -52,20 +52,34 @@ void draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int co
 	}
 }
 
-void draw_vert_line(t_args *args, t_3_vectors limits, unsigned int color)
+static unsigned int	get_pixel_color(int x, int y, t_data *img)
 {
-	int	y;
+	char	*pixel;
+
+	if (x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT)
+	{
+		pixel = img->addr + (y * img->line_length + x * (img->bpp / 8));
+		return (*(unsigned int *)pixel);
+	}
+	return (0x000000);
+}
+
+void draw_vert_line(t_args *args, t_3_vectors limits, float step, int texture_x)
+{
+	int		y;
+	float	texture_y;
 
 	y = 0;
+	texture_y = 0;
 	while (y < limits.y)
 	{
 		pixel_put_custom(limits.x, y, &args->render, args->surfaces.ceiling_color);
 		++y;
 	}
-	while (limits.y <= limits.z)
+	while (y <= limits.z)
 	{
-		pixel_put_custom(limits.x, limits.y, &args->render, color);
-		++limits.y;
+		pixel_put_custom(limits.x, y, &args->render, get_pixel_color(texture_x, texture_y, &args->surfaces.cardinals[args->raycast.curr_texture].data));
+		texture_y += step;
 		++y;
 	}
 	while (y < HEIGHT)
