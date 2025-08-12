@@ -45,7 +45,7 @@ void draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int co
 	step.y = step.y / n;
 	while (i <= n)
 	{
-		pixel_put_custom(start.x, start.y, &args->render[args->current_img], color);
+		pixel_put_custom(start.x, start.y, &args->render, color);
 		start.x += step.x;
 		start.y += step.y;
 		++i;
@@ -59,18 +59,18 @@ void draw_vert_line(t_args *args, t_3_vectors limits, unsigned int color)
 	y = 0;
 	while (y < limits.y)
 	{
-		pixel_put_custom(limits.x, y, &args->render[args->current_img], args->surfaces.ceiling_color);
+		pixel_put_custom(limits.x, y, &args->render, args->surfaces.ceiling_color);
 		++y;
 	}
 	while (limits.y <= limits.z)
 	{
-		pixel_put_custom(limits.x, limits.y, &args->render[args->current_img], color);
+		pixel_put_custom(limits.x, limits.y, &args->render, color);
 		++limits.y;
 		++y;
 	}
 	while (y < HEIGHT)
 	{
-		pixel_put_custom(limits.x, y, &args->render[args->current_img], args->surfaces.floor_color);
+		pixel_put_custom(limits.x, y, &args->render, args->surfaces.floor_color);
 		++y;
 	}
 }

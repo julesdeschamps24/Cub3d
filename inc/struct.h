@@ -129,14 +129,13 @@ typedef struct s_mouse
 typedef struct s_args
 {
 	t_game			game;
-	t_data			render[2];
+	t_data			render;
 	t_textures		surfaces;
 	t_minimap		minimap;
 	t_player		player;
 	t_raycasting	raycast;
 	t_keys			keys;
 	t_mouse			mouse;
-	int				current_img;
 	void			*mlx_ptr;
 	void			*win_ptr;
 }				t_args;

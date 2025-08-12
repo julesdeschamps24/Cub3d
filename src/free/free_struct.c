@@ -13,17 +13,14 @@ static void	destroy_images(t_args *args)
 //			mlx_destroy_image(args->mlx_ptr, args->surfaces.entities[i].data.img);
 		if (i < 4)
 		{
-			if (i < 2)
-			{
-				if (args->render[i].img)
-					mlx_destroy_image(args->mlx_ptr, args->render[i].img);
-			}
 			if (args->surfaces.cardinals[i].data.img)
 				mlx_destroy_image(args->mlx_ptr,
 					args->surfaces.cardinals[i].data.img);
 		}
 		++i;
 	}
+	if (args->render.img)
+		mlx_destroy_image(args->mlx_ptr, args->render.img);
 //	if (args->surfaces.door.data.img)
 //		mlx_destroy_image(args->mlx_ptr, args->surfaces.door.data.img);
 }

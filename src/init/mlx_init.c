@@ -41,17 +41,12 @@ static int	init_sprites(t_args *args)
 
 static int	init_render(t_args *args)
 {
-	args->current_img = 0;
-	args->render[0].img = mlx_new_image(args->mlx_ptr, WIDTH, HEIGHT);
-	args->render[1].img = mlx_new_image(args->mlx_ptr, WIDTH, HEIGHT);
-	if (!args->render[0].img || !args->render[1].img)
+	args->render.img = mlx_new_image(args->mlx_ptr, WIDTH, HEIGHT);
+	if (!args->render.img)
 		return (1);
-	args->render[0].addr = mlx_get_data_addr(args->render[0].img,
-			&args->render[0].bpp, &args->render[0].line_length,
-			&args->render[0].endian);
-	args->render[1].addr = mlx_get_data_addr(args->render[1].img,
-			&args->render[1].bpp, &args->render[1].line_length,
-			&args->render[1].endian);
+	args->render.addr = mlx_get_data_addr(args->render.img,
+			&args->render.bpp, &args->render.line_length,
+			&args->render.endian);
 	return (0);
 }
 

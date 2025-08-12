@@ -28,7 +28,7 @@ void	ms_sleep(int ms)
 	{
 		gettimeofday(&now, NULL);
 		elapsed = (now.tv_sec - start.tv_sec) * 1000 + (now.tv_usec
-				- start.tv_usec) / 1000;
+				- start.tv_usec) * 0.001;
 		if (elapsed >= ms)
 			break ;
 	}
@@ -36,15 +36,15 @@ void	ms_sleep(int ms)
 
 int	render(t_args *args)
 {
-//	ms_sleep(20);
+	ms_sleep(3);
 	update_keys(args);
 	raycasting(args);
 	draw_minimap(args);
 	draw_player(args);
 	mlx_put_image_to_window(args->mlx_ptr, args->win_ptr,
-		args->render[args->current_img].img, 0, 0);
+		args->render.img, 0, 0);
 	return (0);
-}
+	}
 
 int	game_dispatch(t_args *args)
 {

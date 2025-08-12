@@ -20,7 +20,7 @@ static void	draw_arrow_part(t_2_vectors points, int width, t_args *args, unsigne
 		j = 0;
 		while (j <= width)
 		{
-			pixel_put_custom(points.x + (new_dir.x * j) + origin.x, points.y + (new_dir.y * j) + origin.y, &args->render[args->current_img], color);
+			pixel_put_custom(points.x + (new_dir.x * j) + origin.x, points.y + (new_dir.y * j) + origin.y, &args->render, color);
 			++j;
 		}
 		points.y -= args->player.player_dir.y;
@@ -86,7 +86,7 @@ void	draw_player(t_args *args)
 		n_x = -1 * args->minimap.scale / 6;
 		while (n_x < args->minimap.scale / 6)
 		{
-			pixel_put_custom(scaled_x + n_x, scaled_y + n_y, &args->render[args->current_img], 0xFF0000);
+			pixel_put_custom(scaled_x + n_x, scaled_y + n_y, &args->render, 0xFF0000);
 			++n_x;
 		}
 		++n_y;
