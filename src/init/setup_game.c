@@ -21,12 +21,12 @@ static void	set_player_direction(t_args *args)
 	if (args->game.player_direction == 'S')
 	{
 		args->player.player_dir.y = 1;
-		args->player.orientation = 180;
+		args->player.orientation = 0;
 	}
 	else if (args->game.player_direction == 'N')
 	{
 		args->player.player_dir.y = -1;
-		args->player.orientation = 0;
+		args->player.orientation = 180;
 	}
 	else if (args->game.player_direction == 'E')
 	{
