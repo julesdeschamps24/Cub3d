@@ -49,7 +49,6 @@ int	render(t_args *args)
 int	game_dispatch(t_args *args)
 {
 	mlx_loop_hook(args->mlx_ptr, render, args);
-	mlx_mouse_hide(args->mlx_ptr, args->win_ptr);
 	mlx_clear_window(args->mlx_ptr, args->win_ptr);
 	mlx_loop(args->mlx_ptr);
 	return (0);

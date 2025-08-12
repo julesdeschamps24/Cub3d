@@ -127,6 +127,7 @@ typedef struct s_mouse
 {
 	t_2_vectors	last_pos;
 	float		diff_pos;
+	int			mode;
 }	t_mouse;
 
 typedef struct s_args

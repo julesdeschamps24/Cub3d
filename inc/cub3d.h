@@ -19,6 +19,7 @@
 # include <math.h>
 # include <stdbool.h>
 
+int		mouse_handler(int button, int x, int y, t_args *args);
 int		mouse_move(int x, int y, t_args *args);
 void	move_player(t_args *args, char dir, float speed);
 void	calc_player_dir(t_2_vectors *dir, float sin_res, float cos_res);

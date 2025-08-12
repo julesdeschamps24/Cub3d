@@ -62,11 +62,18 @@ static void	set_minimap_values(t_args *args)
 	set_player_direction(args);																				//PLAYER DIRECTION DEPENDING ON THE BASE ONE	
 }
 
-void	setup_game(t_args *args)
+static void	setup_mouse(t_args *args)
 {
 	args->mouse.last_pos.x = 0;
 	args->mouse.last_pos.y = 0;
 	args->mouse.diff_pos = 0;
+	args->mouse.mode = 1;
+	mlx_mouse_hide(args->mlx_ptr, args->win_ptr);
 	mlx_mouse_move(args->mlx_ptr, args->win_ptr, WIDTH / 2, HEIGHT / 2);
+}
+
+void	setup_game(t_args *args)
+{
+	setup_mouse(args);
 	set_minimap_values(args);
 }
