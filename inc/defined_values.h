@@ -23,6 +23,7 @@
 
 //EVENTS
 # define DESTROY_WIN 17
+# define MOTION_NOTIFY 6
 # define KEY_PRESS 2
 # define KEY_RELEASE 3
 
@@ -33,6 +34,4 @@
 # define ARR_L 65361
 # define ARR_R 65363
 
-//SPEED
-# define SPEED 4
 #endif

@@ -24,10 +24,6 @@ static void	init_pointers(t_args *args)
 	{
 		if (i < 4)
 		{
-			if (i < 2)
-			{
-				args->render[i].img = NULL;
-			}
 			args->surfaces.cardinals[i].data.img = NULL;
 			args->surfaces.cardinals[i].img_path = NULL;
 		}
@@ -39,6 +35,7 @@ static void	init_pointers(t_args *args)
 	args->surfaces.door.sprites = NULL;
 	args->surfaces.door.nb_sprites = 0;
 	args->surfaces.enemie.nb_sprites = 0;
+	args->render.img = NULL;
 	args->game.map = NULL;
 	args->mlx_ptr = NULL;
 	args->win_ptr = NULL;

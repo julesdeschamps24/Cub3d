@@ -12,19 +12,7 @@
 
 #include "defined_values.h"
 #include "struct.h"
-
-unsigned int	get_pixel_color(int x, int y, t_data *img)
-{
-	char	*pixel_dest;
-
-	if (x > 0 && y > 0 && x < WIDTH && y < HEIGHT)
-	{
-		pixel_dest = img->addr + (y * img->line_length + x * (img->bpp / 8));
-		return (*(unsigned int *)pixel_dest);
-	}
-	printf("help\n");
-	return (0xFFFFFF);
-}
+#include <math.h>
 
 void	pixel_put_custom(int x, int y, t_data *img, int color)
 {
@@ -37,51 +25,68 @@ void	pixel_put_custom(int x, int y, t_data *img, int color)
 	}
 }
 
-//tant que la couleur du sol
-
-static bool	is_in_corner(t_args *args, unsigned int *corner, int x, int y)
+void draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int color)
 {
-	if ((corner[NORTH] == 0xFFFFFF || corner[NORTH] == 0x000000)
-		&& (corner[WEST] == 0xFFFFFF || corner[WEST] == 0x000000))
+	t_2_vectors diff;
+	t_2_vectors step;
+	int n;
+	int i;
+
+	i = 0;
+	step.x = end.x - start.x;
+	step.y = end.y - start.y;
+	diff.x = fabsf(step.x);
+	diff.y = fabsf(step.y);
+	if (diff.x >= diff.y)
+		n = diff.x;
+	else
+		n = diff.y;
+	step.x = step.x / n;
+	step.y = step.y / n;
+	while (i <= n)
 	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
+		pixel_put_custom(start.x, start.y, &args->render, color);
+		start.x += step.x;
+		start.y += step.y;
+		++i;
 	}
-	else if ((corner[NORTH] == 0xFFFFFF || corner[NORTH] == 0x000000)
-		&& (corner[EST] == 0xFFFFFF || corner[EST] == 0x000000))
-	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
-	}
-	else if ((corner[SOUTH] == 0xFFFFFF || corner[SOUTH] == 0x000000)
-		&& (corner[WEST] == 0xFFFFFF || corner[WEST] == 0x000000))
-	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
-	}
-	else if ((corner[SOUTH] == 0xFFFFFF || corner[SOUTH] == 0x000000)
-		&& (corner[EST] == 0xFFFFFF || corner[EST] == 0x000000))
-	{
-		pixel_put_custom(x, y, &args->render[args->current_img], 0x33EEFF);
-		return (true);
-	}
-	return (false);
 }
 
-bool	is_wall(t_args *args, int x, int y)
+static unsigned int	get_pixel_color(int x, int y, t_data *img)
 {
-	unsigned int	color;
-	unsigned int	corner[4];
+	char	*pixel;
 
-	color = get_pixel_color(x, y, &args->render[args->current_img]);
-	if (color == 0xFFFFFF || color == 0x000000)
-		return (true);
-	corner[NORTH] = get_pixel_color(x, (y - 1),
-			&args->render[args->current_img]);
-	corner[SOUTH] = get_pixel_color(x, (y + 1),
-			&args->render[args->current_img]);
-	corner[EST] = get_pixel_color((x + 1), y, &args->render[args->current_img]);
-	corner[WEST] = get_pixel_color((x - 1), y,
-			&args->render[args->current_img]);
-	return (is_in_corner(args, corner, x, y));
+	if (x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT)
+	{
+		pixel = img->addr + (y * img->line_length + x * (img->bpp / 8));
+		return (*(unsigned int *)pixel);
+	}
+	return (0x000000);
+}
+
+void draw_vert_line(t_args *args, t_3_vectors limits, float step, int texture_x)
+{
+	int		y;
+	float	texture_y;
+
+	y = 0;
+	texture_y = 0;
+	while (y < limits.y)
+	{
+		pixel_put_custom(limits.x, y, &args->render, args->surfaces.ceiling_color);
+		++y;
+	}
+	if (limits.y < 0)
+		texture_y = step * -limits.y;
+	while (y <= limits.z)
+	{
+		pixel_put_custom(limits.x, y, &args->render, get_pixel_color(texture_x, texture_y, &args->surfaces.cardinals[args->raycast.curr_texture].data));
+		texture_y += step;
+		++y;
+	}
+	while (y < HEIGHT)
+	{
+		pixel_put_custom(limits.x, y, &args->render, args->surfaces.floor_color);
+		++y;
+	}
 }

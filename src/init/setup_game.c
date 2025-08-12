@@ -12,39 +12,68 @@
 
 #include "struct.h"
 #include "defined_values.h"
+#include <math.h>
+
+static void	set_player_direction(t_args *args)
+{
+	args->player.player_dir.x = 0;
+	args->player.player_dir.y = 0;
+	if (args->game.player_direction == 'S')
+	{
+		args->player.player_dir.y = 1;
+		args->player.orientation = 180;
+	}
+	else if (args->game.player_direction == 'N')
+	{
+		args->player.player_dir.y = -1;
+		args->player.orientation = 0;
+	}
+	else if (args->game.player_direction == 'E')
+	{
+		args->player.player_dir.x = 1;
+		args->player.orientation = 270;
+	}
+	else if (args->game.player_direction == 'W')
+	{
+		args->player.player_dir.x = -1;
+		args->player.orientation = 90;
+	}
+	args->raycast.cam_plane.x = -args->player.player_dir.y;
+	args->raycast.cam_plane.y = args->player.player_dir.x;
+	args->player.orientation_rad = args->player.orientation * M_PI / 180;
+}
 
 static void	set_minimap_values(t_args *args)
 {
 	if (HEIGHT > WIDTH)
-		args->minimap.max = WIDTH / 2;
-	else
-		args->minimap.max = HEIGHT / 2;
-//	printf("max : %d\n", args->minimap.max);
-	args->minimap.scale = args->minimap.max / 15;
-//	printf("scale : %d\n", args->minimap.scale);
-	args->minimap.global_offset = args->minimap.max / 15;
-//	printf("global_offset : %d\n", args->minimap.global_offset);
-	args->minimap.scaled_player_x = args->game.player_x * args->minimap.scale + args->minimap.scale / 2;
-	args->minimap.scaled_player_y = args->game.player_y * args->minimap.scale + args->minimap.scale / 2;
-	args->minimap.offset_x = args->minimap.scaled_player_x - ((args->minimap.max
+		args->minimap.max = WIDTH * 0.3;
+	else																									//MINIMAP SIZE
+		args->minimap.max = HEIGHT * 0.3;
+	args->minimap.scale = args->minimap.max / 13;															//SCALE FACTOR (ZOOM)
+	args->player.speed = (float) args->minimap.max / 120;															//PLAYER SPEED
+	args->minimap.global_offset = args->minimap.max / 15;													//SPACE BETWEEN THE SCREEN BORDERS AND THE MINIMAP
+	args->player.player_scaled.x = args->game.player_x * args->minimap.scale + (float) args->minimap.scale / 2;
+	args->player.player_scaled.y = args->game.player_y * args->minimap.scale + (float) args->minimap.scale / 2;	//POSITION OF THE PLAYER SCALED FOR THE MINIMAP
+	args->minimap.offset_x = args->player.player_scaled.x - (((float) args->minimap.max
+				- args->minimap.global_offset) / 2 + args->minimap.global_offset);							//OFFSET BETWEEN THE SCALED POSITION AND THE MINIMAP POSITION
+	args->minimap.offset_y = args->player.player_scaled.y - (((float) args->minimap.max
 				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
-//	printf("middle : %d\n", (args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
-//	printf("offset_x, player_x : %d %d\n", args->minimap.offset_x, args->minimap.scaled_player_x);
-	args->minimap.offset_y = args->minimap.scaled_player_y - ((args->minimap.max
-				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
-//	printf("offset_y, player_y : %d %d\n", args->minimap.offset_y, args->game.player_y);
-	args->minimap.draw_hitbox = false;
-	if (args->game.player_direction == 'S')
-		args->minimap.orientation = 270;
-	else if (args->game.player_direction == 'N')
-		args->minimap.orientation = 90;
-	else if (args->game.player_direction == 'E')
-		args->minimap.orientation = 180;
-	else if (args->game.player_direction == 'W')
-		args->minimap.orientation = 0;
+	args->minimap.draw_hitbox = false;																		//PLAYER APPEARANCE (ARROW OR HITBOX)
+	set_player_direction(args);																				//PLAYER DIRECTION DEPENDING ON THE BASE ONE	
+}
+
+static void	setup_mouse(t_args *args)
+{
+	args->mouse.last_pos.x = 0;
+	args->mouse.last_pos.y = 0;
+	args->mouse.diff_pos = 0;
+	args->mouse.mode = 1;
+	mlx_mouse_hide(args->mlx_ptr, args->win_ptr);
+	mlx_mouse_move(args->mlx_ptr, args->win_ptr, WIDTH / 2, HEIGHT / 2);
 }
 
 void	setup_game(t_args *args)
 {
+	setup_mouse(args);
 	set_minimap_values(args);
 }

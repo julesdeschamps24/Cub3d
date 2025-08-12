@@ -6,7 +6,7 @@
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 17:51:47 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/07/21 10:44:03 by judescha         ###   ########.fr       */
+/*   Updated: 2025/07/29 22:40:47 by sacgarci         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,18 @@
 # include <math.h>
 # include <stdbool.h>
 
-void			move_player(t_args *args, int radius_from_up, int speed);
-int				draw_minimap(t_args *args);
-void			draw_player(t_args *args);
-t_args			*init_args(void);
-void			setup_game(t_args *args);
-int				game_dispatch(t_args *args);
-int				end_game(t_args *args);
+int		mouse_handler(int button, int x, int y, t_args *args);
+int		mouse_move(int x, int y, t_args *args);
+void	move_player(t_args *args, char dir, float speed);
+void	calc_player_dir(t_2_vectors *dir, float sin_res, float cos_res);
+int		draw_minimap(t_args *args);
+void	draw_player(t_args *args);
+t_args	*init_args(void);
+void	draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int color);
+void	setup_game(t_args *args);
+int		game_dispatch(t_args *args);
+int		end_game(t_args *args);
+void	draw_vert_line(t_args *args, t_3_vectors limits, float step, int texture_x);
+void	raycasting(t_args *args);
 
 #endif

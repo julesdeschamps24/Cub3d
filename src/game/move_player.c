@@ -13,74 +13,69 @@
 #include "struct.h"
 #include "cub3d.h"
 
-void	move_player(t_args *args, int radius_from_up, int speed)
+static t_2_vectors	set_dir(t_2_vectors *current_dir_vector, char dir)
 {
-	int		orientation;
-	int		offset_tmp;
-	float	rest;
-	float	cross_product_1;
-	float	cross_product_2;
-	float	points_to_check_x[3];
-	float	points_to_check_y[3];
+	t_2_vectors	new_dir;
 
-	orientation = (360 + args->minimap.orientation + radius_from_up) % 360;
-	if (orientation >= 270)
+	if (dir == 'N')
+		return (*current_dir_vector);
+	else if (dir == 'S')
 	{
-		rest = orientation % 270;
-		cross_product_2 = speed * (90 - rest) / 90;
-		cross_product_1 = -1 * speed * rest / 90;
+		new_dir.x = -current_dir_vector->x; 
+		new_dir.y = -current_dir_vector->y;
 	}
-	else if (orientation >= 180)
+	else if (dir == 'E')
 	{
-		rest = orientation % 180;
-		cross_product_1 = speed * (90 - rest) / 90;
-		cross_product_2 = speed * rest / 90;
-	}
-	else if (orientation >= 90)
-	{
-		rest = orientation % 90;
-		cross_product_2 = -1 * speed * (90 - rest) / 90;
-		cross_product_1 = speed * rest / 90;
+		new_dir.x = -current_dir_vector->y;
+		new_dir.y = current_dir_vector->x;
 	}
 	else
 	{
-		rest = orientation;
-		cross_product_1 = -1 * speed * (90 - rest) / 90;
-		cross_product_2 = -1 * speed * rest / 90;
+		new_dir.x = current_dir_vector->y;
+		new_dir.y = -current_dir_vector->x;
 	}
-	offset_tmp = args->minimap.scaled_player_x + cross_product_1 - (((float)args->minimap.max
-				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
-	if (cross_product_1 >= 0)
-		points_to_check_x[0] = (args->minimap.scaled_player_x + cross_product_1 + ((float) args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	else
-		points_to_check_x[0] = (args->minimap.scaled_player_x + cross_product_1 - ((float)args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	points_to_check_y[0] = (args->minimap.scaled_player_y - ((float)args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	points_to_check_y[1] = (args->minimap.scaled_player_y + ((float)args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	points_to_check_y[2] = args->minimap.scaled_player_y / args->minimap.scale;
+	return (new_dir);
+}
+
+void	move_player(t_args *args, char dir, float speed)
+{
+	float		points_to_check_x[3];
+	float		points_to_check_y[3];
+	float		mid_hitbox;
+	int			sign;
+	t_2_vectors	actual_dir;
+
+	sign = 1;
+	mid_hitbox = (float) args->minimap.scale / 6 - 1;
+	actual_dir = set_dir(&args->player.player_dir, dir);
+	if (actual_dir.x < 0)
+		sign = -1;
+	points_to_check_x[0] = (args->player.player_scaled.x + actual_dir.x * speed + mid_hitbox * sign) / args->minimap.scale;
+	points_to_check_y[0] = (args->player.player_scaled.y - mid_hitbox) / args->minimap.scale;
+	points_to_check_y[1] = (args->player.player_scaled.y + mid_hitbox) / args->minimap.scale;
+	points_to_check_y[2] = args->player.player_scaled.y / args->minimap.scale;
 //	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[2]][(int)points_to_check_x[0]]);
 	if (args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '1'
 		&& args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]] != '1'
 		&& args->game.map[(int)points_to_check_y[2]][(int)points_to_check_x[0]] != '1')
 	{
-		args->minimap.scaled_player_x += cross_product_1;
-		args->minimap.offset_x = offset_tmp;
+		args->player.player_scaled.x += actual_dir.x * speed;
+		args->minimap.offset_x = args->player.player_scaled.x - (((float)args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
 	}
-	offset_tmp = args->minimap.scaled_player_y + cross_product_2 - (((float)args->minimap.max
-				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
-	if (cross_product_2 >= 0)
-		points_to_check_y[0] = (args->minimap.scaled_player_y + cross_product_2 + ((float)args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	else
-		points_to_check_y[0] = (args->minimap.scaled_player_y + cross_product_2 - ((float)args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	points_to_check_x[0] = (args->minimap.scaled_player_x - ((float)args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	points_to_check_x[1] = (args->minimap.scaled_player_x + ((float)args->minimap.scale / 6 - 1)) / args->minimap.scale;
-	points_to_check_x[2] = args->minimap.scaled_player_x / args->minimap.scale;
+	sign = 1;
+	if (actual_dir.y < 0)
+		sign = -1;
+	points_to_check_y[0] = (args->player.player_scaled.y + actual_dir.y * speed + mid_hitbox * sign) / args->minimap.scale;
+	points_to_check_x[0] = (args->player.player_scaled.x - mid_hitbox) / args->minimap.scale;
+	points_to_check_x[1] = (args->player.player_scaled.x + mid_hitbox) / args->minimap.scale;
+	points_to_check_x[2] = args->player.player_scaled.x / args->minimap.scale;
 //	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[2]]);
 	if (args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '1'
 		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]] != '1'
 		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[2]] != '1')
 	{
-		args->minimap.scaled_player_y += cross_product_2;
-		args->minimap.offset_y = offset_tmp;
+		args->player.player_scaled.y += actual_dir.y * speed;
+		args->minimap.offset_y = args->player.player_scaled.y - (((float)args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
 	}
 //	printf("offset_x, player_x : %d %d\n", args->minimap.offset_x, args->minimap.scaled_player_x);
 //	printf("offset_y, player_y : %d %f\n", args->minimap.offset_y, args->minimap.scaled_player_y);

@@ -24,7 +24,7 @@ static void	draw_background(t_args *args)
 		x = args->minimap.global_offset;
 		while (x < args->minimap.max)
 		{
-			pixel_put_custom(x, y, &args->render[args->current_img], 0x808080);
+			pixel_put_custom(x, y, &args->render, 0x808080);
 			++x;
 		}
 		++y;
@@ -71,7 +71,7 @@ static void	draw_tile(int x, int y, char c, t_args *args)
 		{
 			if (is_inbounds(scaled_x + n_x, scaled_y + n_y, args))
 				pixel_put_custom(scaled_x + n_x, scaled_y + n_y,
-					&args->render[args->current_img], color);
+					&args->render, color);
 			++n_x;
 		}
 		++n_y;

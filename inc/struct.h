@@ -47,15 +47,15 @@ typedef enum s_keys
 
 typedef struct s_2_vectors
 {
-	double	x;
-	double	y;
+	float	x;
+	float	y;
 }	t_2_vectors;
 
 typedef struct s_3_vectors
 {
-	double	x;
-	double	y;
-	double	z;
+	float	x;
+	float	y;
+	float	z;
 }	t_3_vectors;
 
 typedef struct	s_data 
@@ -105,24 +105,50 @@ typedef struct s_minimap
 	int		max;
 	int		offset_x;
 	int		offset_y;
-	float	scaled_player_x;
-	float	scaled_player_y;
 	int		global_offset;
 	int		scale;
-	int		orientation;
 	bool	draw_hitbox;
 }	t_minimap;
 
+typedef struct s_player
+{
+	t_2_vectors	player_scaled;
+	t_2_vectors	player_dir;
+	float	speed;
+	float	orientation;
+	float	orientation_rad;
+}	t_player;
+
+typedef struct	s_raycasting
+{
+	t_2_vectors	cam_plane;
+	t_2_vectors	ray_dir;
+	t_2_vectors	side_dist;
+	t_2_vectors	delta_dist;
+	t_2_vectors	player_on_map;
+	int			curr_x;
+	int			curr_texture;
+}	t_raycasting;
+
+typedef struct s_mouse
+{
+	t_2_vectors	last_pos;
+	float		diff_pos;
+	int			mode;
+}	t_mouse;
+
 typedef struct s_args
 {
-	t_game		game;
-	t_data		render[2];
-	t_textures	surfaces;
-	t_minimap	minimap;
-	t_keys		keys;
-	int			current_img;
-	void		*mlx_ptr;
-	void		*win_ptr;
+	t_game			game;
+	t_data			render;
+	t_textures		surfaces;
+	t_minimap		minimap;
+	t_player		player;
+	t_raycasting	raycast;
+	t_keys			keys;
+	t_mouse			mouse;
+	void			*mlx_ptr;
+	void			*win_ptr;
 }				t_args;
 
 #endif
