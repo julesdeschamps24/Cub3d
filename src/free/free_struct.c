@@ -1,6 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   free_struct.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/12 18:23:42 by judescha          #+#    #+#             */
+/*   Updated: 2025/08/12 18:23:42 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "defined_values.h"
 #include "libft.h"
 #include "struct.h"
-#include "defined_values.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 static void	destroy_images(t_args *args)
 {
@@ -22,8 +36,6 @@ static void	destroy_images(t_args *args)
 		}
 		++i;
 	}
-//	if (args->surfaces.door.data.img)
-//		mlx_destroy_image(args->mlx_ptr, args->surfaces.door.data.img);
 }
 
 static void	destroy_mlx_pointers(t_args *args)
@@ -36,7 +48,37 @@ static void	destroy_mlx_pointers(t_args *args)
 		mlx_destroy_display(args->mlx_ptr);
 		free(args->mlx_ptr);
 	}
+}
 
+static void	free_entite_img(t_entitie *ent)
+{
+	int	i;
+
+	i = 0;
+	if (ent->sprites != NULL)
+	{
+		while (ent->sprites[i].img_path)
+		{
+			free(ent->sprites[i].img_path);
+			i++;
+		}
+		free(ent->sprites);
+	}
+	ent->nb_sprites = i;
+	free(ent->path);
+}
+
+static void	destroy_entitie_img(void *mlx_ptr, t_entitie *ent)
+{
+	int	i;
+
+	i = 0;
+	while (i < ent->nb_sprites)
+	{
+		if (ent->sprites[i].data.img)
+			mlx_destroy_image(mlx_ptr, ent->sprites[i].data.img);
+		++i;
+	}
 }
 
 static void	free_img_path(t_args *args)
@@ -54,9 +96,15 @@ static void	free_img_path(t_args *args)
 		++i;
 	}
 	if (args->surfaces.door.path)
-		free(args->surfaces.door.path);
+	{
+		destroy_entitie_img(args->mlx_ptr, &args->surfaces.door);
+		free_entite_img(&args->surfaces.door);
+	}
 	if (args->surfaces.enemie.path)
-		free(args->surfaces.enemie.path);
+	{
+		destroy_entitie_img(args->mlx_ptr, &args->surfaces.enemie);
+		free_entite_img(&args->surfaces.enemie);
+	}
 }
 
 void	free_args(t_args *args)

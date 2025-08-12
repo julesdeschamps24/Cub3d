@@ -24,6 +24,7 @@ SRCS = src/main.c \
 	   src/init/mlx_init.c \
 	   src/init/init_pointers.c \
 	   src/init/setup_game.c \
+	   src/init/init_entities.c \
 	   src/game/game_disptach.c \
 	   src/game/finish_game.c \
 	   src/game/move_player.c \

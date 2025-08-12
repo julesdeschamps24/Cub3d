@@ -14,7 +14,6 @@
 #include "libft.h"
 #include "struct.h"
 #include "texture.h"
-#include <stdio.h>
 
 static int	valid_entitie(char *file, int *type, int *i)
 {
@@ -41,10 +40,10 @@ static int	valid_entitie(char *file, int *type, int *i)
 	return (error_return(ERR_INVALID_ID, 1));
 }
 
-static char	*dir_path(char *file, t_args *args, int *i, int size)
+static char	*dir_path(char *file, int *i, int size)
 {
 	char	*path;
-	int j;
+	int		j;
 
 	j = 0;
 	path = malloc(sizeof(char) * (size + 1));
@@ -63,7 +62,7 @@ static char	*dir_path(char *file, t_args *args, int *i, int size)
 static int	fill_entities(char *file, t_args *args, int *i, int type)
 {
 	int		size;
-	char    *path;
+	char	*path;
 
 	size = 0;
 	while (ft_isspace(file[*i]))
@@ -72,7 +71,7 @@ static int	fill_entities(char *file, t_args *args, int *i, int type)
 		return (error_return(UNWN_ELEMS, -1));
 	while (!ft_isspace(file[*i + size]))
 		size++;
-	path = dir_path(file, args, i, size);
+	path = dir_path(file, i, size);
 	if (path == NULL)
 		return (-1);
 	if (type == 0)
