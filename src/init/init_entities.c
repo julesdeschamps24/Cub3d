@@ -24,13 +24,15 @@
 static int	get_nb_files(DIR *dir)
 {
 	int				nb_f;
+	int size;
 	struct dirent	*entry;
 
 	nb_f = 0;
 	entry = readdir(dir);
 	while (entry != NULL)
 	{
-		if (entry->d_name[0] != '.')
+		size = ft_strlen(entry->d_name);
+		if (size > 4 && ft_strncmp(&entry->d_name[size - 4], ".xpm", 5) == 0)
 			nb_f++;
 		entry = readdir(dir);
 	}
@@ -48,12 +50,16 @@ static int	fill_img_path(t_entitie *entitie, DIR *dir)
 	entry = readdir(dir);
 	while (entry != NULL)
 	{
-		if (entry->d_name[0] != '.')
+		size = ft_strlen(entry->d_name);
+		if (size > 4 && ft_strncmp(&entry->d_name[size - 4], ".xpm", 5) == 0)
 		{
 			size = ft_strlen(entry->d_name) + ft_strlen(entitie->path) + 2;
 			full_path = ft_calloc(sizeof(char), size);
 			if (full_path == NULL)
+			{
+				entitie->sprites[i].img_path = NULL;
 				return (1);
+			}
 			ft_sprintf(full_path, "%s/%s", entitie->path, entry->d_name);
 			entitie->sprites[i].img_path = full_path;
 			i++;
