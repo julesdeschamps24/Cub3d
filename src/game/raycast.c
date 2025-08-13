@@ -83,8 +83,8 @@ static void	cast_ray(t_args *args, t_2_vectors map_tile, t_2_vectors step)
 
 static void	init_ray_dist_and_step(t_args *args, t_2_vectors *step , t_2_vectors map_tile)
 {
-	args->raycast.delta_dist.x = fabsf(1 / args->raycast.ray_dir.x);
-	args->raycast.delta_dist.y = fabsf(1 / args->raycast.ray_dir.y);
+	args->raycast.delta_dist.x = fabs(1 / args->raycast.ray_dir.x);
+	args->raycast.delta_dist.y = fabs(1 / args->raycast.ray_dir.y);
 	if (args->raycast.ray_dir.x < 0)
 	{
 		args->raycast.side_dist.x = (args->raycast.player_on_map.x - map_tile.x) * args->raycast.delta_dist.x;

@@ -33,7 +33,7 @@ static void	init_pointers(t_args *args)
 	args->surfaces.door.path = NULL;
 	args->surfaces.enemie.sprites = NULL;
 	args->surfaces.door.sprites = NULL;
-	args->surfaces.door.nb_sprites = 0;
+	args->surfaces.door.nb_sprites = 0;            //remove
 	args->surfaces.enemie.nb_sprites = 0;
 	args->render.img = NULL;
 	args->game.map = NULL;
