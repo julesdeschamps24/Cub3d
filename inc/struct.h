@@ -88,7 +88,7 @@ typedef struct s_textures
 	int			ceiling_color;
 	int			floor_color;
 	t_sprite		cardinals[4];
-	t_entitie 		door;
+	t_sprite 		door;
 	t_entitie       enemie;
 }				t_textures;
 

@@ -12,6 +12,7 @@
 
 #include "defined_values.h"
 #include "libft.h"
+#include "mlx.h"
 #include "struct.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -92,11 +93,8 @@ static void	free_img_path(t_args *args)
 		}
 		++i;
 	}
-	if (args->surfaces.door.path)
-	{
-		destroy_entitie_img(args->mlx_ptr, &args->surfaces.door);
-		free_entite_img(&args->surfaces.door);
-	}
+	if (args->surfaces.door.img_path != NULL)
+		free(args->surfaces.door.img_path);
 	if (args->surfaces.enemie.path)
 	{
 		destroy_entitie_img(args->mlx_ptr, &args->surfaces.enemie);
@@ -106,6 +104,8 @@ static void	free_img_path(t_args *args)
 
 void	free_args(t_args *args)
 {
+	if (args->surfaces.door.img_path != NULL && args->surfaces.door.data.img != NULL)
+		mlx_destroy_image(args->mlx_ptr, args->surfaces.door.data.img);
 	free_img_path(args);
 	free_s_array(args->game.map);
 	destroy_mlx_pointers(args);

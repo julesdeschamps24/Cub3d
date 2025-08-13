@@ -9,7 +9,7 @@ EA textures/beach/plage_3.xpm
 C 99,200,255 			
 NO textures/beach/plage_4.xpm
 
-DOOR textures/door
+DOOR textures/door/door_1.xpm
 ENEMIE textures/enemie
 
         1111111111111111111111111 

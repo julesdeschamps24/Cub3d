@@ -75,7 +75,7 @@ static int	fill_entities(char *file, t_args *args, int *i, int type)
 	if (path == NULL)
 		return (-1);
 	if (type == 0)
-		args->surfaces.door.path = path;
+		args->surfaces.door.img_path = path;
 	else
 		args->surfaces.enemie.path = path;
 	return (0);
