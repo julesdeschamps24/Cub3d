@@ -13,6 +13,14 @@
 #include "mlx_manager.h"
 #include "struct.h"
 
+static bool	is_inbounds(int x, int y, t_args *args)
+{
+	if (x > args->minimap.global_offset && x < args->minimap.max
+		&& y > args->minimap.global_offset && y < args->minimap.max)
+		return (true);
+	return (false);
+}
+
 static void	draw_background(t_args *args)
 {
 	int	x;
@@ -31,50 +39,47 @@ static void	draw_background(t_args *args)
 	}
 }
 
-static bool	is_inbounds(int x, int y, t_args *args)
-{
-	if (x > args->minimap.global_offset && x < args->minimap.max
-		&& y > args->minimap.global_offset && y < args->minimap.max)
-		return (true);
-	return (false);
-}
-
-static int	draw_correct_color(char c)
-{
-	if (c == '1')
-		return (0xFFFFFF);
-	else if (c == '2')
-		return (0x0000FF);
-	else if (c == '3')
-		return (0x00FF00);
-	return (0x808080);
-}
-
-static void	draw_tile(int x, int y, char c, t_args *args)
+static void	draw_minimap_entity(t_args *args, int x, int y, unsigned int color)
 {
 	int	scaled_x;
 	int	scaled_y;
-	int	n_y;
-	int	n_x;
-	int	color;
 
-	color = draw_correct_color(c);
-	if (color == 0x808080)
-		return ;
-	n_y = 0;
+	scaled_y = (y * args->minimap.scale) + args->minimap.scale / 4 - args->minimap.offset_y;
+	scaled_x = (x * args->minimap.scale) + args->minimap.scale / 4 - args->minimap.offset_x;
+	y = 0;
+	while (y < args->minimap.scale / 2)
+	{
+		x = 0;
+		while (x < args->minimap.scale / 2)
+		{
+			if (is_inbounds(scaled_x + x, scaled_y + y, args))
+				pixel_put_custom(scaled_x + x, scaled_y + y,
+					&args->render, color);
+			++x;
+		}
+		++y;
+	}
+}
+
+static void	draw_minimap_square(t_args *args, int x, int y, unsigned int color)
+{
+	int	scaled_x;
+	int	scaled_y;
+
 	scaled_y = (y * args->minimap.scale) - args->minimap.offset_y;
 	scaled_x = (x * args->minimap.scale) - args->minimap.offset_x;
-	while (n_y < args->minimap.scale)
+	y = 0;
+	while (y < args->minimap.scale)
 	{
-		n_x = 0;
-		while (n_x < args->minimap.scale)
+		x = 0;
+		while (x < args->minimap.scale)
 		{
-			if (is_inbounds(scaled_x + n_x, scaled_y + n_y, args))
-				pixel_put_custom(scaled_x + n_x, scaled_y + n_y,
+			if (is_inbounds(scaled_x + x, scaled_y + y, args))
+				pixel_put_custom(scaled_x + x, scaled_y + y,
 					&args->render, color);
-			++n_x;
+			++x;
 		}
-		++n_y;
+		++y;
 	}
 }
 
@@ -89,9 +94,13 @@ int	draw_minimap(t_args *args)
 	{
 		x = 0;
 		while (args->game.map[y][x])
-		{
-			if (args->game.map[y][x] != ' ')
-				draw_tile(x, y, args->game.map[y][x], args);
+		{	
+			if (args->game.map[y][x] == '1')
+				draw_minimap_square(args, x, y, 0xFFFFFF);
+			else if (args->game.map[y][x] == '2')
+				draw_minimap_square(args, x, y, 0xAAFFAA);
+			else if (args->game.map[y][x] == '3')
+				draw_minimap_entity(args, x, y, 0xAAAAFF);
 			++x;
 		}
 		++y;
