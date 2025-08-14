@@ -55,7 +55,9 @@ void	move_player(t_args *args, char dir, float speed)
 	points_to_check_y[1] = (args->player.player_scaled.y + mid_hitbox) / args->minimap.scale;
 //	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[2]][(int)points_to_check_x[0]]);
 	if (args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '1'
-		&& args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]] != '1')
+		&& args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]] != '1'
+		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '2'
+		&& args->game.map[(int)points_to_check_y[1]][(int)points_to_check_x[0]] != '2')
 	{
 		args->player.player_scaled.x += actual_dir.x * speed;
 		args->minimap.offset_x = args->player.player_scaled.x - (((float)args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
@@ -68,7 +70,9 @@ void	move_player(t_args *args, char dir, float speed)
 	points_to_check_x[1] = (args->player.player_scaled.x + mid_hitbox) / args->minimap.scale;
 //	printf("%c %c %c\n", args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]], args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[2]]);
 	if (args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '1'
-		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]] != '1')
+		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]] != '1'
+		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[0]] != '2'
+		&& args->game.map[(int)points_to_check_y[0]][(int)points_to_check_x[1]] != '2')
 	{
 		args->player.player_scaled.y += actual_dir.y * speed;
 		args->minimap.offset_y = args->player.player_scaled.y - (((float)args->minimap.max - args->minimap.global_offset) / 2 + args->minimap.global_offset);
