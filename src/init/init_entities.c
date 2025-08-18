@@ -93,7 +93,7 @@ int	init_entities(void *mlx_ptr, t_entitie *entitie)
 	if (dir == NULL)
 		return (perror_return(entitie->path, 1));
 	entitie->nb_sprites = get_nb_files(dir);
-	entitie->sprites = calloc(sizeof(t_sprite), entitie->nb_sprites + 1);
+	entitie->sprites = ft_calloc(sizeof(t_sprite), entitie->nb_sprites + 1);
 	if (entitie->sprites == NULL)
 	{
 		closedir(dir);
