@@ -45,7 +45,6 @@ static void	draw_stripe(t_args *args, float perpendicular_dist, int	map_tile, bo
 	start_y = HEIGHT * 0.5 - stripe_height * 0.5;
 	end_y = HEIGHT * 0.5 + stripe_height * 0.5;
 	step = (float)args->raycast.curr_texture->img_h / (float)stripe_height;
-	printf("%d, %d, %d\n", args->raycast.curr_texture_dir, args->raycast.curr_texture_type, texture_x);
 	draw_vert_line(args, (t_3_vectors){args->raycast.curr_x, start_y, end_y}, step, texture_x);
 }
 
