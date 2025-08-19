@@ -14,25 +14,21 @@ static int	get_texture_x(t_args *args, float perpendicular_dist, bool hit_y_side
 		wall_x = args->raycast.player_on_map.y + perpendicular_dist * args->raycast.ray_dir.y;
 	wall_x -= map_tile;
 	if (hit_y_side == true && args->raycast.ray_dir.y < 0)
-	{
-		args->raycast.curr_texture = 0;
-		texture_x = wall_x * args->surfaces.cardinals[args->raycast.curr_texture].img_w;
-	}
+		args->raycast.curr_texture_dir = 0;
 	else if (hit_y_side == true)
-	{
-		args->raycast.curr_texture = 1;
-		texture_x = args->surfaces.cardinals[args->raycast.curr_texture].img_w - wall_x * args->surfaces.cardinals[args->raycast.curr_texture].img_w - 1;
-	}
+		args->raycast.curr_texture_dir = 1;
 	else if (hit_y_side == false && args->raycast.ray_dir.x < 0)
-	{
-		args->raycast.curr_texture = 2;
-		texture_x = args->surfaces.cardinals[args->raycast.curr_texture].img_w - wall_x * args->surfaces.cardinals[args->raycast.curr_texture].img_w - 1;
-	}
+		args->raycast.curr_texture_dir = 2;
 	else
-	{
-		args->raycast.curr_texture = 3;
-		texture_x = wall_x * args->surfaces.cardinals[args->raycast.curr_texture].img_w;
-	}
+		args->raycast.curr_texture_dir = 3;
+	if (args->raycast.curr_texture_type == 1)
+		args->raycast.curr_texture = &args->surfaces.cardinals[args->raycast.curr_texture_dir];
+	else
+		args->raycast.curr_texture = &args->surfaces.door;
+	if (args->raycast.curr_texture_dir == 0 || args->raycast.curr_texture_dir == 3)
+		texture_x = wall_x * args->raycast.curr_texture->img_w;
+	else
+		texture_x = args->raycast.curr_texture->img_w - wall_x * args->raycast.curr_texture->img_w - 1;
 	return (texture_x);
 }
 
@@ -48,17 +44,17 @@ static void	draw_stripe(t_args *args, float perpendicular_dist, int	map_tile, bo
 	stripe_height = (HEIGHT / perpendicular_dist);
 	start_y = HEIGHT * 0.5 - stripe_height * 0.5;
 	end_y = HEIGHT * 0.5 + stripe_height * 0.5;
-	step = (float)args->surfaces.cardinals[args->raycast.curr_texture].img_h / (float)stripe_height;
+	step = (float)args->raycast.curr_texture->img_h / (float)stripe_height;
+	printf("%d, %d, %d\n", args->raycast.curr_texture_dir, args->raycast.curr_texture_type, texture_x);
 	draw_vert_line(args, (t_3_vectors){args->raycast.curr_x, start_y, end_y}, step, texture_x);
 }
 
 static void	cast_ray(t_args *args, t_2_vectors map_tile, t_2_vectors step)
 {
-	bool	hit_wall;
 	bool	y_side;
 
-	hit_wall = false;
-	while (hit_wall == false)
+	args->raycast.curr_texture_type = 0;
+	while (args->raycast.curr_texture_type == 0)
 	{
 		if (args->raycast.side_dist.x > args->raycast.side_dist.y)
 		{
@@ -73,7 +69,9 @@ static void	cast_ray(t_args *args, t_2_vectors map_tile, t_2_vectors step)
 			y_side = false;
 		}
 		if (args->game.map[(int)map_tile.y][(int)map_tile.x] == '1')
-			hit_wall = true;
+			args->raycast.curr_texture_type = 1;
+		else if (args->game.map[(int)map_tile.y][(int)map_tile.x] == '2')
+			args->raycast.curr_texture_type = 2;
 	}
 	if (y_side == true)
 		draw_stripe(args, args->raycast.side_dist.y - args->raycast.delta_dist.y, map_tile.x, y_side);

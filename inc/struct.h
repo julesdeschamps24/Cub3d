@@ -126,8 +126,10 @@ typedef struct	s_raycasting
 	t_2_vectors	side_dist;
 	t_2_vectors	delta_dist;
 	t_2_vectors	player_on_map;
+	t_sprite	*curr_texture;
 	int			curr_x;
-	int			curr_texture;
+	int			curr_texture_dir;
+	int			curr_texture_type;
 }	t_raycasting;
 
 typedef struct s_mouse

@@ -80,7 +80,7 @@ void draw_vert_line(t_args *args, t_3_vectors limits, float step, int texture_x)
 		texture_y = step * -limits.y;
 	while (y < limits.z)
 	{
-		pixel_put_custom(limits.x, y, &args->render, get_pixel_color(texture_x, texture_y, &args->surfaces.cardinals[args->raycast.curr_texture].data));
+		pixel_put_custom(limits.x, y, &args->render, get_pixel_color(texture_x, texture_y, &args->raycast.curr_texture->data));
 		texture_y += step;
 		++y;
 	}
