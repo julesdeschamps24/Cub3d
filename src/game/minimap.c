@@ -12,6 +12,7 @@
 
 #include "mlx_manager.h"
 #include "struct.h"
+#include <stdio.h>
 
 static bool	is_inbounds(int x, int y, t_args *args)
 {
@@ -87,6 +88,7 @@ int	draw_minimap(t_args *args)
 {
 	int	y;
 	int	x;
+	static bool first_draw = true;
 
 	draw_background(args);
 	y = 0;
@@ -100,10 +102,15 @@ int	draw_minimap(t_args *args)
 			else if (args->game.map[y][x] == '2')
 				draw_minimap_square(args, x, y, 0xAAFFAA);
 			else if (args->game.map[y][x] == '3')
+			{
 				draw_minimap_entity(args, x, y, 0xAAAAFF);
+				if(first_draw == true)
+					args->surfaces.enemie.total_sprites++;
+			}
 			++x;
 		}
 		++y;
 	}
+	first_draw = false;
 	return (0);
 }

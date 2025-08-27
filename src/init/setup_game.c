@@ -13,6 +13,7 @@
 #include "struct.h"
 #include "defined_values.h"
 #include <math.h>
+#include <stdio.h>
 
 static void	set_player_direction(t_args *args)
 {

@@ -62,7 +62,8 @@ static void	free_entite_img(t_entitie *ent)
 		}
 		free(ent->sprites);
 	}
-	ent->nb_sprites = i;
+	free(ent->zbuffer);
+	ent->nb_img = i;
 	free(ent->path);
 }
 
@@ -71,7 +72,7 @@ static void	destroy_entitie_img(void *mlx_ptr, t_entitie *ent)
 	int	i;
 
 	i = 0;
-	while (i < ent->nb_sprites)
+	while (i < ent->nb_img)
 	{
 		if (ent->sprites[i].data.img)
 			mlx_destroy_image(mlx_ptr, ent->sprites[i].data.img);

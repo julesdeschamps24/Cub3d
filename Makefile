@@ -33,6 +33,7 @@ SRCS = src/main.c \
 	   src/game/draw_player.c \
 	   src/game/draw_pixels.c \
 	   src/game/key_management.c \
+	   src/game/obj_management.c \
 	   src/game/mouse_management.c \
 	   src/game/raycast.c \
 	   src/error/error.c \
@@ -43,7 +44,7 @@ MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a
 
-ARGS = maps/test2.cub
+ARGS = maps/test_bonus.cub
 
 all:$(NAME)
 

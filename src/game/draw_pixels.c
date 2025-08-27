@@ -13,6 +13,7 @@
 #include "defined_values.h"
 #include "struct.h"
 #include <math.h>
+#include <stdio.h>
 
 void	pixel_put_custom(int x, int y, t_data *img, int color)
 {
@@ -52,7 +53,7 @@ void draw_line(t_args *args, t_2_vectors start, t_2_vectors end, unsigned int co
 	}
 }
 
-static unsigned int	get_pixel_color(int x, int y, t_data *img)
+unsigned int	get_pixel_color(int x, int y, t_data *img)
 {
 	char	*pixel;
 
@@ -78,8 +79,12 @@ void draw_vert_line(t_args *args, t_3_vectors limits, float step, int texture_x)
 	}
 	if (limits.y < 0)
 		texture_y = step * -limits.y;
+	// int y_copy;
+	// y_copy = texture_y;
 	while (y < limits.z)
 	{
+		// if(texture_y == y_copy)
+			// printf("limit x :%f | y: %d\n", limits.x, y);
 		pixel_put_custom(limits.x, y, &args->render, get_pixel_color(texture_x, texture_y, &args->raycast.curr_texture->data));
 		texture_y += step;
 		++y;

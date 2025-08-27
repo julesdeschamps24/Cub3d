@@ -2,17 +2,20 @@
 #include "defined_values.h"
 #include "cub3d.h"
 #include <math.h>
+#include <stdio.h>
 
 static int	get_texture_x(t_args *args, float perpendicular_dist, bool hit_y_side, int map_tile)
 {
 	float	wall_x;
 	int		texture_x;
 
+	if (args->surfaces.enemie.zbuffer)
+		args->surfaces.enemie.zbuffer[args->raycast.curr_x] = perpendicular_dist;
 	if (hit_y_side == true)
 		wall_x = args->raycast.player_on_map.x + perpendicular_dist * args->raycast.ray_dir.x;
 	else
 		wall_x = args->raycast.player_on_map.y + perpendicular_dist * args->raycast.ray_dir.y;
-	wall_x -= map_tile;
+	wall_x -= map_tile; 
 	if (hit_y_side == true && args->raycast.ray_dir.y < 0)
 		args->raycast.curr_texture_dir = 0;
 	else if (hit_y_side == true)
@@ -31,6 +34,7 @@ static int	get_texture_x(t_args *args, float perpendicular_dist, bool hit_y_side
 		texture_x = args->raycast.curr_texture->img_w - wall_x * args->raycast.curr_texture->img_w - 1;
 	return (texture_x);
 }
+
 
 static void	draw_stripe(t_args *args, float perpendicular_dist, int	map_tile, bool hit_y_side)
 {
@@ -67,15 +71,23 @@ static void	cast_ray(t_args *args, t_2_vectors map_tile, t_2_vectors step)
 			map_tile.x += step.x;
 			y_side = false;
 		}
+
 		if (args->game.map[(int)map_tile.y][(int)map_tile.x] == '1')
 			args->raycast.curr_texture_type = 1;
 		else if (args->game.map[(int)map_tile.y][(int)map_tile.x] == '2')
 			args->raycast.curr_texture_type = 2;
 	}
-	if (y_side == true)
-		draw_stripe(args, args->raycast.side_dist.y - args->raycast.delta_dist.y, map_tile.x, y_side);
+
+	if (y_side)
+	{
+		draw_stripe(args, args->raycast.side_dist.y - args->raycast.delta_dist.y,
+		            map_tile.x, y_side);
+	}
 	else
-		draw_stripe(args, args->raycast.side_dist.x - args->raycast.delta_dist.x, map_tile.y, y_side);
+	{
+		draw_stripe(args, args->raycast.side_dist.x - args->raycast.delta_dist.x,
+		            map_tile.y, y_side);
+	}
 }
 
 static void	init_ray_dist_and_step(t_args *args, t_2_vectors *step , t_2_vectors map_tile)

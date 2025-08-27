@@ -34,4 +34,6 @@
 # define ARR_L 65361
 # define ARR_R 65363
 
+# define ENEMY_FRAME_MS 500
+
 #endif

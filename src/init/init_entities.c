@@ -74,7 +74,7 @@ static int mlx_entitie_init(void *mlx_ptr, t_entitie *entitie)
 	int i;
 
 	i = 0;
-	while(i < entitie->nb_sprites)
+	while(i < entitie->nb_img)
 	{
 		entitie->sprites[i].data.img = mlx_xpm_file_to_image(mlx_ptr, entitie->sprites[i].img_path, &entitie->sprites[i].img_w, &entitie->sprites[i].img_h);
 		if(entitie->sprites[i].data.img == NULL)
@@ -92,9 +92,10 @@ int	init_entities(void *mlx_ptr, t_entitie *entitie)
 	dir = opendir(entitie->path);
 	if (dir == NULL)
 		return (perror_return(entitie->path, 1));
-	entitie->nb_sprites = get_nb_files(dir);
-	entitie->sprites = ft_calloc(sizeof(t_sprite), entitie->nb_sprites + 1);
-	if (entitie->sprites == NULL)
+	entitie->nb_img = get_nb_files(dir);
+	entitie->sprites = ft_calloc(sizeof(t_sprite), entitie->nb_img + 1);
+	entitie->zbuffer = ft_calloc(sizeof(float), WIDTH);
+	if (entitie->sprites == NULL || entitie->zbuffer == NULL)
 	{
 		closedir(dir);
 		return (1);
