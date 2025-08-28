@@ -99,6 +99,8 @@ static int	project_sprite(t_args *args, t_2_int_vectors coord,
 	proj->camera_depth = cam_space_y;
 	proj->screen_x = (WIDTH / 2.0) * (1.0 + cam_space_x / cam_space_y);
 	proj->height = abs((int)(HEIGHT / cam_space_y));
+	if(proj->height == 0)
+		return (0);
 	proj->first.y = -proj->height / 2 + HEIGHT / 2;
 	proj->last.y = proj->height / 2 + HEIGHT / 2;
 	if (proj->first.y < 0)
@@ -108,10 +110,8 @@ static int	project_sprite(t_args *args, t_2_int_vectors coord,
 	proj->witdh = proj->height;
 	proj->first.x = -proj->witdh / 2 + proj->screen_x;
 	proj->last.x = proj->witdh / 2 + proj->screen_x;
-	if (proj->first.x < 0)
-		proj->first.x = 0;
-	if (proj->last.x >= WIDTH)
-		proj->last.x = WIDTH - 1;
+	if (proj->first.x > proj->last.x || proj->first.y > proj->last.y) 
+		return 0;
 	return (1);
 }
 
@@ -179,6 +179,7 @@ void	render_sprites(t_args *args)
 {
 	int				sprite_index;
 	int				list_size;
+	int i;
 	t_sprite_proj	*projection_list;
 
 	list_size = 0;
@@ -189,8 +190,12 @@ void	render_sprites(t_args *args)
 	fill_projection_list(args, projection_list, &list_size);
 	sort_sprite_list(projection_list, list_size);
 	sprite_index = get_curr_sprite_index(args);
-	for (int i = 0; i < list_size; ++i)
+	i = 0;
+	while (i < list_size)
+	{
 		draw_stripes(args, &args->surfaces.enemie.sprites[sprite_index],
 			args->surfaces.enemie.zbuffer, &projection_list[i]);
+		i++;
+	}
 	free(projection_list);
 }
