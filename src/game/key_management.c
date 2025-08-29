@@ -21,10 +21,6 @@ int	key_press(int keycode, t_args *args)
 	// printf("%d | one:%d\n", keycode, ARR_R);
 	if (keycode == ECHAP)
 		end_game(args);
-	else if (keycode == 'p' && !args->minimap.draw_hitbox)
-		args->minimap.draw_hitbox = true;
-	else if (keycode == 'p' && args->minimap.draw_hitbox)
-		args->minimap.draw_hitbox = false;
 	else if (keycode == 'w')
 		args->keys |= UP;
 	else if (keycode == 's')
@@ -41,6 +37,12 @@ int	key_press(int keycode, t_args *args)
 		args->keys |= L_POV;
 	else if (keycode == ARR_R)
 		args->keys |= R_POV;
+	else if (keycode == 'p' && !args->minimap.draw_hitbox)
+		args->minimap.draw_hitbox = true;
+	else if (keycode == 'p' && args->minimap.draw_hitbox)
+		args->minimap.draw_hitbox = false;
+	else if (keycode == 'e')
+		detect_door(args);
 	return (0);
 }
 
