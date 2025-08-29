@@ -135,7 +135,7 @@ static void	fill_projection_list(t_args *args, t_sprite_proj *list,
 	while (args->game.map[coord.y])
 	{
 		coord.x = 0;
-		while (args->game.map[coord.x][coord.x])
+		while (args->game.map[coord.y][coord.x])
 		{
 			if (args->game.map[coord.y][coord.x] == '3')
 			{
