@@ -110,6 +110,10 @@ static int	project_sprite(t_args *args, t_2_int_vectors coord,
 	proj->witdh = proj->height;
 	proj->first.x = -proj->witdh / 2 + proj->screen_x;
 	proj->last.x = proj->witdh / 2 + proj->screen_x;
+	if (proj->first.x < 0)
+		proj->first.x = 0;
+	if (proj->last.x >= WIDTH)
+		proj->last.x = WIDTH - 1;
 	if (proj->first.x > proj->last.x || proj->first.y > proj->last.y) 
 		return 0;
 	return (1);
