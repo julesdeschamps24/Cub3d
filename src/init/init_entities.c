@@ -92,6 +92,7 @@ int	init_entities(void *mlx_ptr, t_entitie *entitie)
 	dir = opendir(entitie->path);
 	if (dir == NULL)
 		return (perror_return(entitie->path, 1));
+	entitie->transparent_color = COLOR_KEY;
 	entitie->nb_img = get_nb_files(dir);
 	entitie->sprites = ft_calloc(sizeof(t_sprite), entitie->nb_img + 1);
 	entitie->zbuffer = ft_calloc(sizeof(float), WIDTH);

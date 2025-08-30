@@ -9,8 +9,6 @@ static int	get_texture_x(t_args *args, float perpendicular_dist, bool hit_y_side
 	float	wall_x;
 	int		texture_x;
 
-	if (args->surfaces.enemie.zbuffer)
-		args->surfaces.enemie.zbuffer[args->raycast.curr_x] = perpendicular_dist;
 	if (hit_y_side == true)
 		wall_x = args->raycast.player_on_map.x + perpendicular_dist * args->raycast.ray_dir.x;
 	else
@@ -44,6 +42,8 @@ static void	draw_stripe(t_args *args, float perpendicular_dist, int	map_tile, bo
 	int		texture_x;
 	float	step;
 
+	if (args->surfaces.enemie.zbuffer)
+		args->surfaces.enemie.zbuffer[args->raycast.curr_x] = perpendicular_dist;
 	texture_x = get_texture_x(args, perpendicular_dist, hit_y_side, map_tile);
 	stripe_height = (HEIGHT / perpendicular_dist);
 	start_y = HEIGHT * 0.5 - stripe_height * 0.5;
