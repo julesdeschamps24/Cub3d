@@ -6,8 +6,8 @@ EA textures/wall_4.xpm
 
 F 255,255,255
 C 0,0,0
-
 DOOR textures/door.xpm
+ENEMIE textures/enemie/bubble_gum
      1
     101
      1
