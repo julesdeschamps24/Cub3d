@@ -26,7 +26,7 @@ int	main(int argc, char **argv)
 	args = init_args();
 	if (!args
 		|| parsing(argv[1], args) == 1
-		|| mlx_initialisation(args) == 1)
+		|| mlx_initialisation(args, 0) == 1)
 	{
 		free_args(args);
 		return (1);

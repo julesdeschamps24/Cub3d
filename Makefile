@@ -38,7 +38,9 @@ SRCS = src/main.c \
 	   src/game/door_management.c \
 	   src/game/raycast.c \
 	   src/error/error.c \
-	   src/free/free_struct.c
+	   src/free/free_struct.c \
+	   src/free/destroy_img.c 
+
 OBJS = $(SRCS:.c=.o)
 CFLAGS = -Wall -Wextra -Werror -g -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/game #TODO -Werror flag
 MLX = minilibx-linux/libmlx.a

@@ -10,10 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "struct.h"
 #include "defined_values.h"
+#include "struct.h"
 #include <math.h>
-#include <stdio.h>
 
 static void	set_player_direction(t_args *args)
 {
@@ -48,19 +47,23 @@ static void	set_minimap_values(t_args *args)
 {
 	if (HEIGHT > WIDTH)
 		args->minimap.max = WIDTH * 0.3;
-	else																									//MINIMAP SIZE
+	else
 		args->minimap.max = HEIGHT * 0.3;
-	args->minimap.scale = args->minimap.max / 13;															//SCALE FACTOR (ZOOM)
-	args->player.speed = (float) args->minimap.max / 120;															//PLAYER SPEED
-	args->minimap.global_offset = args->minimap.max / 15;													//SPACE BETWEEN THE SCREEN BORDERS AND THE MINIMAP
-	args->player.player_scaled.x = args->game.player_x * args->minimap.scale + (float) args->minimap.scale / 2;
-	args->player.player_scaled.y = args->game.player_y * args->minimap.scale + (float) args->minimap.scale / 2;	//POSITION OF THE PLAYER SCALED FOR THE MINIMAP
-	args->minimap.offset_x = args->player.player_scaled.x - (((float) args->minimap.max
-				- args->minimap.global_offset) / 2 + args->minimap.global_offset);							//OFFSET BETWEEN THE SCALED POSITION AND THE MINIMAP POSITION
-	args->minimap.offset_y = args->player.player_scaled.y - (((float) args->minimap.max
-				- args->minimap.global_offset) / 2 + args->minimap.global_offset);
-	args->minimap.draw_hitbox = false;																		//PLAYER APPEARANCE (ARROW OR HITBOX)
-	set_player_direction(args);																				//PLAYER DIRECTION DEPENDING ON THE BASE ONE	
+	args->minimap.scale = args->minimap.max / 13;
+	args->player.speed = (float)args->minimap.max / 120;
+	args->minimap.global_offset = args->minimap.max / 15;
+	args->player.player_scaled.x = args->game.player_x * args->minimap.scale
+		+ (float)args->minimap.scale / 2;
+	args->player.player_scaled.y = args->game.player_y * args->minimap.scale
+		+ (float)args->minimap.scale / 2;
+	args->minimap.offset_x = args->player.player_scaled.x
+		- (((float)args->minimap.max - args->minimap.global_offset) / 2
+			+ args->minimap.global_offset);
+	args->minimap.offset_y = args->player.player_scaled.y
+		- (((float)args->minimap.max - args->minimap.global_offset) / 2
+			+ args->minimap.global_offset);
+	args->minimap.draw_hitbox = false;
+	set_player_direction(args);
 }
 
 static void	setup_mouse(t_args *args)

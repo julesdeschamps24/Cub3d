@@ -10,21 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
 #include "defined_values.h"
 #include "error_msg.h"
 #include "libft.h"
-#include "mlx.h"
-#include "mlx_manager.h"
 #include "struct.h"
 #include <dirent.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 static int	get_nb_files(DIR *dir)
 {
 	int				nb_f;
-	int size;
+	int				size;
 	struct dirent	*entry;
 
 	nb_f = 0;
@@ -39,14 +34,12 @@ static int	get_nb_files(DIR *dir)
 	return (nb_f);
 }
 
-static int	fill_img_path(t_entitie *entitie, DIR *dir)
+static int	fill_img_path(t_entitie *entitie, DIR *dir, int i)
 {
-	int				i;
 	struct dirent	*entry;
 	char			*full_path;
 	int				size;
 
-	i = 0;
 	entry = readdir(dir);
 	while (entry != NULL)
 	{
@@ -69,17 +62,21 @@ static int	fill_img_path(t_entitie *entitie, DIR *dir)
 	return (0);
 }
 
-static int mlx_entitie_init(void *mlx_ptr, t_entitie *entitie)
+static int	mlx_entitie_init(void *mlx_ptr, t_entitie *ent)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while(i < entitie->nb_img)
+	while (i < ent->nb_img)
 	{
-		entitie->sprites[i].data.img = mlx_xpm_file_to_image(mlx_ptr, entitie->sprites[i].img_path, &entitie->sprites[i].img_w, &entitie->sprites[i].img_h);
-		if(entitie->sprites[i].data.img == NULL)
-			return (perror_return(entitie->sprites[i].img_path, 1));
-		entitie->sprites[i].data.addr = mlx_get_data_addr(entitie->sprites[i].data.img, &entitie->sprites[i].data.bpp, &entitie->sprites[i].data.line_length, &entitie->sprites[i].data.endian);
+		ent->sprites[i].data.img = mlx_xpm_file_to_image(mlx_ptr,
+				ent->sprites[i].img_path, &ent->sprites[i].img_w,
+				&ent->sprites[i].img_h);
+		if (ent->sprites[i].data.img == NULL)
+			return (perror_return(ent->sprites[i].img_path, 1));
+		ent->sprites[i].data.addr = mlx_get_data_addr(ent->sprites[i].data.img,
+				&ent->sprites[i].data.bpp, &ent->sprites[i].data.line_length,
+				&ent->sprites[i].data.endian);
 		i++;
 	}
 	return (0);
@@ -102,13 +99,13 @@ int	init_entities(void *mlx_ptr, t_entitie *entitie)
 		return (1);
 	}
 	rewinddir(dir);
-	if (fill_img_path(entitie, dir) == 1)
+	if (fill_img_path(entitie, dir, 0) == 1)
 	{
 		closedir(dir);
 		return (1);
 	}
 	closedir(dir);
-	if(mlx_entitie_init(mlx_ptr, entitie) == 1)
+	if (mlx_entitie_init(mlx_ptr, entitie) == 1)
 		return (1);
 	return (0);
 }

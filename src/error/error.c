@@ -11,10 +11,9 @@
 /* ************************************************************************** */
 
 #include "error_msg.h"
-#include "struct.h"
 #include "free.h"
 #include "libft.h"
-#include <stdlib.h>
+#include "struct.h"
 
 int	freerror_return(void *ptr, int floor, char *err_msg, int status)
 {
@@ -23,7 +22,7 @@ int	freerror_return(void *ptr, int floor, char *err_msg, int status)
 	if (floor == 1)
 		(free((char *)ptr));
 	if (floor == 2)
-		 free_args((t_args *)ptr);
+		free_args((t_args *)ptr);
 	return (status);
 }
 

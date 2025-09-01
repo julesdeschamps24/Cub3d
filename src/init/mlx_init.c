@@ -51,11 +51,8 @@ static void	init_hooks(t_args *args)
 	mlx_mouse_hook(args->win_ptr, mouse_handler, args);
 }
 
-int	mlx_initialisation(t_args *args)
+int	mlx_initialisation(t_args *args, int i)
 {
-	int	i;
-
-	i = 0;
 	args->mlx_ptr = mlx_init();
 	if (args->mlx_ptr == NULL)
 		return (error_return(ERR_DISPLAY, 1));
