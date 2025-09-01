@@ -15,7 +15,7 @@
 
 # include "struct.h"
 
-int				mlx_initialisation(t_args *args);
+int				mlx_initialisation(t_args *args, int i);
 void			pixel_put_custom(int x, int y, t_data *img, int color);
 unsigned int	get_pixel_color(int x, int y, t_data *img);
 int				update_keys(t_args *args);

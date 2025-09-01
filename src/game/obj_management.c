@@ -28,8 +28,8 @@ static int	get_curr_sprite_index(t_args *args)
 	return (frame_num);
 }
 
-static void	draw_sprite_column(t_args *args, t_sprite *spr, int screen_x,
-		int texture_x, t_sprite_proj *proj)
+static void	draw_sprite_column(t_args *args, t_sprite *spr, int texture_x,
+		t_sprite_proj *proj)
 {
 	int				row_offset;
 	int				texture_y;
@@ -48,7 +48,7 @@ static void	draw_sprite_column(t_args *args, t_sprite *spr, int screen_x,
 		}
 		color = get_pixel_color(texture_x, texture_y, &spr->data);
 		if (color != (unsigned int)args->surfaces.enemie.transparent_color)
-			pixel_put_custom(screen_x, y_screen, &args->render, color);
+			pixel_put_custom(proj->first.x, y_screen, &args->render, color);
 		y_screen++;
 	}
 }
@@ -75,32 +75,13 @@ static void	draw_stripes(t_args *args, t_sprite *spr, float *zbuf,
 			proj->first.x++;
 			continue ;
 		}
-		draw_sprite_column(args, spr, proj->first.x, texture_x, proj);
+		draw_sprite_column(args, spr, texture_x, proj);
 		proj->first.x++;
 	}
 }
 
-static int	project_sprite(t_args *args, t_2_int_vectors coord,
-		t_2_vectors player, float invdet, t_sprite_proj *proj)
+static int	check_limits(t_sprite_proj *proj)
 {
-	float	relx;
-	float	rely;
-	float	cam_space_x;
-	float	cam_space_y;
-
-	relx = (coord.x + 0.5) - player.x;
-	rely = (coord.y + 0.5) - player.y;
-	cam_space_x = invdet * (args->player.player_dir.y * relx
-			- args->player.player_dir.x * rely);
-	cam_space_y = invdet * (-args->raycast.cam_plane.y * relx
-			+ args->raycast.cam_plane.x * rely);
-	if (cam_space_y <= 0.1)
-		return (0);
-	proj->camera_depth = cam_space_y;
-	proj->screen_x = (WIDTH / 2.0) * (1.0 + cam_space_x / cam_space_y);
-	proj->height = abs((int)(HEIGHT / cam_space_y));
-	if(proj->height == 0)
-		return (0);
 	proj->first.y = -proj->height / 2 + HEIGHT / 2;
 	proj->last.y = proj->height / 2 + HEIGHT / 2;
 	if (proj->first.y < 0)
@@ -114,24 +95,46 @@ static int	project_sprite(t_args *args, t_2_int_vectors coord,
 		proj->first.x = 0;
 	if (proj->last.x >= WIDTH)
 		proj->last.x = WIDTH - 1;
-	if (proj->first.x > proj->last.x || proj->first.y > proj->last.y) 
-		return 0;
+	if (proj->first.x > proj->last.x || proj->first.y > proj->last.y)
+		return (0);
 	return (1);
 }
 
-static void	fill_projection_list(t_args *args, t_sprite_proj *list,
-		int *list_size)
+static int	project_sprite(t_args *args, t_2_int_vectors coord,
+		t_2_vectors player, t_sprite_proj *proj)
 {
-	t_2_int_vectors	coord;
+	float	relx;
+	float	rely;
+	float	cam_space_x;
+	float	cam_space_y;
+
+	relx = (coord.x + 0.5) - player.x;
+	rely = (coord.y + 0.5) - player.y;
+	cam_space_x = args->surfaces.enemie.invdet * (args->player.player_dir.y
+			* relx - args->player.player_dir.x * rely);
+	cam_space_y = args->surfaces.enemie.invdet * (-args->raycast.cam_plane.y
+			* relx + args->raycast.cam_plane.x * rely);
+	if (cam_space_y <= 0.1)
+		return (0);
+	proj->camera_depth = cam_space_y;
+	proj->screen_x = (WIDTH / 2.0) * (1.0 + cam_space_x / cam_space_y);
+	proj->height = abs((int)(HEIGHT / cam_space_y));
+	if (proj->height == 0)
+		return (0);
+	return (check_limits(proj));
+}
+
+static void	fill_projection_list(t_args *args, t_2_int_vectors coord,
+		t_sprite_proj *list, int *list_size)
+{
 	t_2_vectors		player;
 	t_sprite_proj	projection;
-	float			invdet;
 
-	coord.y = 0;
 	player.x = args->player.player_scaled.x / args->minimap.scale;
 	player.y = args->player.player_scaled.y / args->minimap.scale;
-	invdet = 1.0 / (args->raycast.cam_plane.x * args->player.player_dir.y
-			- args->player.player_dir.x * args->raycast.cam_plane.y);
+	args->surfaces.enemie.invdet = 1.0 / (args->raycast.cam_plane.x
+			* args->player.player_dir.y - args->player.player_dir.x
+			* args->raycast.cam_plane.y);
 	while (args->game.map[coord.y])
 	{
 		coord.x = 0;
@@ -139,7 +142,7 @@ static void	fill_projection_list(t_args *args, t_sprite_proj *list,
 		{
 			if (args->game.map[coord.y][coord.x] == '3')
 			{
-				if (project_sprite(args, coord, player, invdet, &projection))
+				if (project_sprite(args, coord, player, &projection))
 				{
 					list[*list_size] = projection;
 					(*list_size)++;
@@ -183,15 +186,17 @@ void	render_sprites(t_args *args)
 {
 	int				sprite_index;
 	int				list_size;
-	int i;
+	int				i;
 	t_sprite_proj	*projection_list;
+	t_2_int_vectors	coord;
 
+	coord.y = 0;
 	list_size = 0;
 	projection_list = (t_sprite_proj *)malloc(sizeof(t_sprite_proj)
 			* args->surfaces.enemie.total_sprites);
 	if (!projection_list)
 		return ;
-	fill_projection_list(args, projection_list, &list_size);
+	fill_projection_list(args, coord, projection_list, &list_size);
 	sort_sprite_list(projection_list, list_size);
 	sprite_index = get_curr_sprite_index(args);
 	i = 0;
