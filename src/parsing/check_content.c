@@ -76,9 +76,9 @@ static int	check_routine(t_args *args, char **map,
 	else if (map[row][i])
 		return (error_return(ERR_INVALID_ID, 1));
 	else if (is_entity == true && args->surfaces.enemie.path == NULL)
-		return (error_return(ERR_NO_TEXT_ENTITY, 1));
+		return (error_return(NO_TEXT_ENT, 1));
 	else if (is_door == true && args->surfaces.door.img_path == NULL)
-		return (error_return(ERR_NO_TEXT_DOOR, 1));
+		return (error_return(NO_TEXT_DOOR, 1));
 	return (0);
 }
 

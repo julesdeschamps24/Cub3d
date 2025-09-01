@@ -24,7 +24,7 @@ int				mouse_handler(int button, int x, int y, t_args *args);
 int				mouse_move(int x, int y, t_args *args);
 void			move_player(t_args *args, char dir, float speed);
 void			calc_player_dir(t_2_vectors *dir, float sin_res, float cos_res);
-int				draw_minimap(t_args *args);
+int				draw_minimap(t_args *args, int y);
 void			draw_player(t_args *args);
 t_args			*init_args(void);
 void			draw_line(t_args *args, t_2_vectors start, t_2_vectors end,

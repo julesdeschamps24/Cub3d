@@ -11,11 +11,7 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
-#include "defined_values.h"
 #include "mlx_manager.h"
-#include "raycasting.h"
-#include "struct.h"
-#include <stdio.h>
 #include <sys/time.h>
 
 long int	now_ms(void)
@@ -45,16 +41,16 @@ void	ms_sleep(int ms)
 
 int	render(t_args *args)
 {
-	static bool first_loop = true;
+	static bool	first_loop = true;
 
 	ms_sleep(3);
 	update_keys(args);
 	raycasting(args);
-	if(args->surfaces.enemie.path && first_loop == false)
+	if (args->surfaces.enemie.path && first_loop == false)
 		render_sprites(args);
 	else
 		first_loop = false;
-	draw_minimap(args);
+	draw_minimap(args, 0);
 	draw_player(args);
 	mlx_put_image_to_window(args->mlx_ptr, args->win_ptr, args->render.img, 0,
 		0);

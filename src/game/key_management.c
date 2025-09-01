@@ -12,13 +12,10 @@
 
 #include "cub3d.h"
 #include "defined_values.h"
-#include "struct.h"
-#include <stdio.h>
 #include <math.h>
 
 int	key_press(int keycode, t_args *args)
 {
-	// printf("%d | one:%d\n", keycode, ARR_R);
 	if (keycode == ECHAP)
 		end_game(args);
 	else if (keycode == 'w')
@@ -110,32 +107,31 @@ static int	nb_keypress(t_args *args)
 	return (nb_keys);
 }
 
-int	update_keys(t_args *args)
+void	update_keys(t_args *a)
 {
-	if (nb_keypress(args) != 2 || double_keypress(args) == false)
+	if (nb_keypress(a) != 2 || double_keypress(a) == false)
 	{
-		if (args->keys & (UP | UP_ARR))
-			move_player(args, 'N', args->player.speed);
-		if (args->keys & (DOWN | DOWN_ARR))
-			move_player(args, 'S', args->player.speed);
-		if (args->keys & LEFT)
-			move_player(args, 'W', args->player.speed);
-		if (args->keys & RIGHT)
-			move_player(args, 'E', args->player.speed);
+		if (a->keys & (UP | UP_ARR))
+			move_player(a, 'N', a->player.speed);
+		if (a->keys & (DOWN | DOWN_ARR))
+			move_player(a, 'S', a->player.speed);
+		if (a->keys & LEFT)
+			move_player(a, 'W', a->player.speed);
+		if (a->keys & RIGHT)
+			move_player(a, 'E', a->player.speed);
 	}
-	if (args->keys & L_POV)
+	if (a->keys & L_POV)
 	{
-		calc_player_dir(&args->player.player_dir, -0.0523, 0.9986);
-		calc_player_dir(&args->raycast.cam_plane, -0.0523, 0.9986);
-		args->player.orientation = (360 + (int)args->player.orientation - 3) % 360;
-		args->player.orientation_rad = args->player.orientation * M_PI / 180;
+		calc_player_dir(&a->player.player_dir, -0.0523, 0.9986);
+		calc_player_dir(&a->raycast.cam_plane, -0.0523, 0.9986);
+		a->player.orientation = (360 + (int)a->player.orientation - 3) % 360;
+		a->player.orientation_rad = a->player.orientation * M_PI / 180;
 	}
-	if (args->keys & R_POV)
+	if (a->keys & R_POV)
 	{
-		calc_player_dir(&args->player.player_dir, 0.0523, 0.9986);
-		calc_player_dir(&args->raycast.cam_plane, 0.0523, 0.9986);
-		args->player.orientation = (360 + (int)args->player.orientation + 3) % 360;
-		args->player.orientation_rad = args->player.orientation * M_PI / 180;
+		calc_player_dir(&a->player.player_dir, 0.0523, 0.9986);
+		calc_player_dir(&a->raycast.cam_plane, 0.0523, 0.9986);
+		a->player.orientation = (360 + (int)a->player.orientation + 3) % 360;
+		a->player.orientation_rad = a->player.orientation * M_PI / 180;
 	}
-	return (0);
 }
