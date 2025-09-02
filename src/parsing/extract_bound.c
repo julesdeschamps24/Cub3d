@@ -26,7 +26,7 @@ static int	color_value_convert(int *rgb)
 	return (color);
 }
 
-static int	extract_color(char *ascii, char *file)
+static int	extract_color(char *ascii, char *file, int nb_color)
 {
 	int	i;
 	int	j;
@@ -43,7 +43,8 @@ static int	extract_color(char *ascii, char *file)
 		++j;
 		++i;
 	}
-	if (file[j] && ((!ft_isspace(file[j]) && file[j] != ',') || i == 0))
+	if (file[j] && ((nb_color < 2 && file[j] != ',')
+			|| (nb_color == 2 && !ft_isspace(file[j]))))
 		return (error_return(ERR_COLOR_RANGE, -1));
 	ascii[i] = '\0';
 	return (j);
@@ -62,7 +63,7 @@ static int	get_rgb_colors(char *file, int *color)
 	{
 		if (ft_isdigit(file[i]))
 		{
-			tmp = extract_color(ascii_color, &file[i]);
+			tmp = extract_color(ascii_color, &file[i], nb_color);
 			if (tmp == -1)
 				return (-1);
 			i += tmp;
@@ -71,7 +72,7 @@ static int	get_rgb_colors(char *file, int *color)
 				return (error_return(ERR_COLOR_RANGE, -1));
 			nb_color++;
 		}
-		if (nb_color < 3 && file[i] != ',')
+		if (!ft_isdigit(file[i]) && !ft_isdigit(file[i - 1]))
 			return (error_return(INPUT_PATTERN, -1));
 		++i;
 	}
