@@ -34,9 +34,11 @@ SRCS = src/main.c \
 	   src/game/draw_pixels.c \
 	   src/game/key_management.c \
 	   src/game/obj_management.c \
+	   src/game/obj_management_utils.c \
 	   src/game/mouse_management.c \
 	   src/game/door_management.c \
-	   src/game/raycast.c \
+	   src/game/init_raycast.c \
+	   src/game/cast_rays.c \
 	   src/error/error.c \
 	   src/free/free_struct.c \
 	   src/free/destroy_img.c 
