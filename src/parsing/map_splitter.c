@@ -12,6 +12,7 @@
 
 #include <stdlib.h>
 #include "libft.h"
+#include "error_msg.h"
 
 static int	calc_len(char *file)
 {
@@ -21,6 +22,14 @@ static int	calc_len(char *file)
 	while (file[i] && file[i] != '\n')
 		++i;
 	return (i);
+}
+
+static int	free_map(char **map, int last_row)
+{
+	while (last_row > 0)
+		free(map[--last_row]);
+	free(map);
+	return (1);
 }
 
 static int	split_file(char *file, char **map)
@@ -34,14 +43,14 @@ static int	split_file(char *file, char **map)
 	while (file[i])
 	{
 		len = calc_len(&file[i]);
+		if (len >= 1000)
+		{
+			ft_printf_err("%s", ERR_MAP_TOO_BIG);
+			return (free_map(map, row));
+		}
 		map[row] = ft_substr(&file[i], 0, len);
 		if (!map[row])
-		{
-			while (row > 0)
-				free(map[--row]);
-			free(map);
-			return (1);
-		}
+			return (free_map(map, row));
 		++row;
 		i += len;
 		if (file[i])
@@ -72,8 +81,15 @@ static int	count_strings(char *file)
 char	**map_splitter(char *file)
 {
 	char	**map;
+	int		rows;
 
-	map = malloc((count_strings(file) + 1) * sizeof(char *));
+	rows = (count_strings(file));
+	if (rows >= 1000)
+	{
+		ft_printf_err("%s", ERR_MAP_TOO_BIG);
+		return (NULL);
+	}
+	map = malloc((rows + 1) * sizeof(char *));
 	if (!map)
 		return (NULL);
 	if (split_file(file, map))
