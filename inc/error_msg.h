@@ -17,6 +17,7 @@
 
 # define ERROR_ARGS "Correct format : ./cub3D [map_name].cub\n"
 # define ERR_EMPTY_MAP "Error : empty map\n"
+# define ERR_MAP_TOO_BIG "Error : map exceeds 999 columns or lines\n"
 # define ERR_FORMAT "Error : file is not a '.cub' extension\n"
 # define ERR_REDEF "Error: Redefinition of a texture\n"
 # define UNWN_ELEMS "Error: Unknown elements in map identifiers.\n"
