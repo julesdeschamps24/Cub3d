@@ -46,15 +46,12 @@ static bool	check_player(char c, t_args *args, int y, int x)
 	return (true);
 }
 
-static int	final_map_checks(t_args *args, char map_elem,
-	bool is_entity, bool is_door)
+static int	final_map_checks(t_args *args, char map_elem, bool is_door)
 {
 	if (is_map_part(map_elem, false, true, true))
 		return (error_return(ERR_TOO_MANY_PLAYERS, 1));
 	else if (map_elem)
 		return (error_return(ERR_INVALID_ID, 1));
-	else if (is_entity == true && args->surfaces.enemie.path == NULL)
-		return (error_return(NO_TEXT_ENT, 1));
 	else if (is_door == true && args->surfaces.door.img_path == NULL)
 		return (error_return(NO_TEXT_DOOR, 1));
 	return (0);
@@ -66,12 +63,10 @@ static int	map_check_routine(t_args *args, char **map,
 	int		i;
 	bool	is_closed;
 	bool	is_door;
-	bool	is_entity;
 
 	i = 0;
 	is_closed = false;
 	is_door = false;
-	is_entity = false;
 	while (map[row][i] == ' '
 		|| is_map_part(map[row][i], true, *search_player, true))
 	{
@@ -81,11 +76,9 @@ static int	map_check_routine(t_args *args, char **map,
 			*search_player = check_player(map[row][i], args, row, i);
 		if (map[row][i] == '2')
 			is_door = true;
-		else if (map[row][i] == '3')
-			is_entity = true;
 		++i;
 	}
-	return (final_map_checks(args, map[row][i], is_entity, is_door));
+	return (final_map_checks(args, map[row][i], is_door));
 }
 
 int	check_map(char **map, t_args *args)

@@ -18,7 +18,7 @@ int	is_map_part(char c, bool include_walls,
 		bool include_player, bool include_content)
 {
 	if ((include_walls && c == '1')
-		|| (include_content && (c == '0' || c == '2' || c == '3'))
+		|| (include_content && (c == '0' || c == '2'))
 		|| (include_player && (c == 'S' || c == 'N' || c == 'W' || c == 'E')))
 		return (1);
 	return (0);
