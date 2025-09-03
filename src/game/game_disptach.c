@@ -41,15 +41,9 @@ void	ms_sleep(int ms)
 
 static int	render(t_args *args)
 {
-	static bool	first_loop = true;
-
 	ms_sleep(3);
 	update_keys(args);
 	raycasting(args);
-	if (args->surfaces.enemie.path && first_loop == false)
-		render_sprites(args);
-	else
-		first_loop = false;
 	draw_minimap(args, 0);
 	draw_player(args);
 	mlx_put_image_to_window(args->mlx_ptr, args->win_ptr, args->render.img, 0,

@@ -71,9 +71,6 @@ int	mlx_initialisation(t_args *args, int i)
 	if (args->surfaces.door.img_path != NULL && init_sprite(args->mlx_ptr,
 			&args->surfaces.door) == 1)
 		return (1);
-	if (args->surfaces.enemie.path != NULL && init_entities(args->mlx_ptr,
-			&args->surfaces.enemie) == 1)
-		return (1);
 	init_hooks(args);
 	return (0);
 }

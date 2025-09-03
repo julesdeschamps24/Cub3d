@@ -45,12 +45,6 @@ typedef enum s_keys
 	R_POV = 1 << 7
 }					t_keys;
 
-typedef struct s_2_int_vectors
-{
-	int				x;
-	int				y;
-}					t_2_int_vectors;
-
 typedef struct s_2_vectors
 {
 	float			x;
@@ -73,16 +67,6 @@ typedef struct s_data
 	int				endian;
 }					t_data;
 
-typedef struct s_sprite_proj
-{
-	int				screen_x;
-	t_2_int_vectors	first;
-	t_2_int_vectors	last;
-	int				witdh;
-	int				height;
-	float			camera_depth;
-}					t_sprite_proj;
-
 typedef struct s_sprite
 {
 	t_data			data;
@@ -92,24 +76,12 @@ typedef struct s_sprite
 
 }					t_sprite;
 
-typedef struct s_entitie
-{
-	char			*path;
-	t_sprite		*sprites;
-	float			*zbuffer;
-	int				invdet;
-	int				total_sprites;
-	int				nb_img;
-	int				transparent_color;
-}					t_entitie;
-
 typedef struct s_textures
 {
 	int				ceiling_color;
 	int				floor_color;
 	t_sprite		cardinals[4];
 	t_sprite		door;
-	t_entitie		enemie;
 }					t_textures;
 
 typedef struct s_game

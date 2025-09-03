@@ -62,9 +62,6 @@ static void	draw_stripe(t_args *args, float perpendicular_dist,
 	int		texture_x;
 	float	step;
 
-	if (args->surfaces.enemie.zbuffer)
-		args->surfaces.enemie.zbuffer[args->raycast.curr_x]
-			= perpendicular_dist;
 	texture_x = get_texture_x(args, perpendicular_dist, hit_y_side, map_tile);
 	stripe_height = (HEIGHT / perpendicular_dist);
 	start_y = HEIGHT * 0.5 - stripe_height * 0.5;

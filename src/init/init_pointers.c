@@ -29,13 +29,8 @@ static void	init_pointers(t_args *args)
 		}
 		++i;
 	}
-	args->surfaces.enemie.path = NULL;
 	args->surfaces.door.img_path = NULL;
 	args->surfaces.door.data.img = NULL;
-	args->surfaces.enemie.sprites = NULL;
-	args->surfaces.enemie.zbuffer = NULL;
-	args->surfaces.enemie.nb_img = 0;
-	args->surfaces.enemie.total_sprites = 0;
 	args->render.img = NULL;
 	args->game.map = NULL;
 	args->mlx_ptr = NULL;

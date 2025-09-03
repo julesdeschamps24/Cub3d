@@ -24,7 +24,6 @@ SRCS = src/main.c \
 	   src/init/mlx_init.c \
 	   src/init/init_pointers.c \
 	   src/init/setup_game.c \
-	   src/init/init_entities.c \
 	   src/game/game_disptach.c \
 	   src/game/finish_game.c \
 	   src/game/move_player.c \
@@ -33,8 +32,6 @@ SRCS = src/main.c \
 	   src/game/draw_player.c \
 	   src/game/draw_pixels.c \
 	   src/game/key_management.c \
-	   src/game/obj_management.c \
-	   src/game/obj_management_utils.c \
 	   src/game/mouse_management.c \
 	   src/game/door_management.c \
 	   src/game/init_raycast.c \

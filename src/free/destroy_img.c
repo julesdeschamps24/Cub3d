@@ -45,16 +45,3 @@ void	destroy_mlx_pointers(t_args *args)
 		free(args->mlx_ptr);
 	}
 }
-
-void	destroy_entitie_img(void *mlx_ptr, t_entitie *ent)
-{
-	int	i;
-
-	i = 0;
-	while (i < ent->nb_img)
-	{
-		if (ent->sprites[i].data.img)
-			mlx_destroy_image(mlx_ptr, ent->sprites[i].data.img);
-		++i;
-	}
-}

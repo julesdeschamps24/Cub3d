@@ -28,15 +28,6 @@ static int	valid_entitie(char *file, int *type, int *i)
 		*i += 4;
 		return (0);
 	}
-	if (ft_strncmp("ENEMIE", &file[0], 6) == 0 && ft_isspace(file[6]))
-	{
-		if (entities[1] == true)
-			return (error_return(ERR_REDEF, 1));
-		entities[1] = true;
-		*type = 1;
-		*i += 6;
-		return (0);
-	}
 	return (error_return(ERR_INVALID_ID, 1));
 }
 
@@ -76,8 +67,6 @@ static int	fill_entities(char *file, t_args *args, int *i, int type)
 		return (-1);
 	if (type == 0)
 		args->surfaces.door.img_path = path;
-	else
-		args->surfaces.enemie.path = path;
 	return (0);
 }
 

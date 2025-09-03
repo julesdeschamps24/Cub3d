@@ -87,7 +87,6 @@ static void	draw_minimap_square(t_args *args, int x, int y, unsigned int color)
 int	draw_minimap(t_args *args, int y)
 {
 	int			x;
-	static bool	first_draw = true;
 
 	draw_background(args);
 	while (args->game.map[y])
@@ -102,13 +101,10 @@ int	draw_minimap(t_args *args, int y)
 			else if (args->game.map[y][x] == '3')
 			{
 				draw_minimap_entity(args, x, y, 0xAAAAFF);
-				if (first_draw == true)
-					args->surfaces.enemie.total_sprites++;
 			}
 			++x;
 		}
 		++y;
 	}
-	first_draw = false;
 	return (0);
 }

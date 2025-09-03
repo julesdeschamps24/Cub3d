@@ -31,14 +31,11 @@ void			draw_line(t_args *args, t_2_vectors start, t_2_vectors end,
 					unsigned int color);
 void			setup_game(t_args *args);
 void			cast_ray(t_args *args, t_2_vectors map_tile, t_2_vectors step);
-void			fill_projection_list(t_args *args, t_2_int_vectors coord,
-					t_sprite_proj *list, int *list_size);
 int				game_dispatch(t_args *args);
 int				end_game(t_args *args);
 void			draw_vert_line(t_args *args, t_3_vectors limits, float step,
 					int texture_x);
 void			raycasting(t_args *args);
-int				draw_obj(t_args *args);
 unsigned int	get_pixel_color(int x, int y, t_data *img);
 long int		now_ms(void);
 void			render_sprites(t_args *args);
