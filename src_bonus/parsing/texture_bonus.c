@@ -10,10 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "error_msg.h"
-#include "libft.h"
-#include "struct.h"
-#include "texture.h"
+#include "error_msg_bonus.h"
+#include "struct_bonus.h"
+#include "texture_bonus.h"
 
 static int	valid_entitie(char *file, int *type, int *i)
 {

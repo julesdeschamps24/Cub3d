@@ -13,7 +13,7 @@
 #ifndef MLX_MANAGER_BONUS_H
 # define MLX_MANAGER_BONUS_H
 
-# include "struct.h"
+# include "struct_bonus.h"
 
 int				mlx_initialisation(t_args *args, int i);
 void			pixel_put_custom(int x, int y, t_data *img, int color);

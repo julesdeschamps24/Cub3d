@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
-#include "error_msg.h"
+#include "parsing_bonus.h"
+#include "error_msg_bonus.h"
 #include <stdbool.h>
 
 int	is_map_part(char c, bool include_walls,

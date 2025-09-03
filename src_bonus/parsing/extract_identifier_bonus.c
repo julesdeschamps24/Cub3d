@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "defined_values.h"
+#include "defined_values_bonus.h"
 #include "error_msg_bonus.h"
 #include "texture_bonus.h"
 
