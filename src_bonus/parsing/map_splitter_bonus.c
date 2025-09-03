@@ -12,7 +12,7 @@
 
 #include <stdlib.h>
 #include "libft.h"
-#include "error_msg.h"
+#include "error_msg_bonus.h"
 
 static int	calc_len(char *file)
 {

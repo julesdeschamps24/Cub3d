@@ -94,8 +94,11 @@ bonus:$(B_NAME)
 $(B_NAME): $(MLX) $(B_OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(B_INC) $(B_OBJS) $(LDFLAGS) -o $(B_NAME) -lm
 
-%.o : %.c 
-	$(CC) $(CFLAGS) $(INC) $(B_INC) $< -c -o $@
+src/%.o: src/%.c
+	$(CC) $(CFLAGS) $(INC) -c $< -o $@
+
+src_bonus/%.o: src_bonus/%.c
+	$(CC) $(CFLAGS) $(B_INC) -c $< -o $@
 
 $(LIBFT):
 	make -C libft

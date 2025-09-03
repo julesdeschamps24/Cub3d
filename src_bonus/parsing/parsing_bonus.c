@@ -10,13 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "error_msg.h"
-#include "free.h"
-#include "parsing.h"
-#include "texture.h"
-#include "defined_values.h"
-#include <stdlib.h>
-#include <unistd.h>
+#include "error_msg_bonus.h"
+#include "parsing_bonus.h"
+#include "texture_bonus.h"
+#include "defined_values_bonus.h"
 
 static char	*read_map(int fd)
 {

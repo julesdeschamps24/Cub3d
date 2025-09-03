@@ -13,7 +13,7 @@
 #ifndef FREE_BONUS_H
 # define FREE_BONUS_H
 
-# include "struct.h"
+# include "struct_bonus.h"
 
 void	free_args(t_args *args);
 void	destroy_images(t_args *args);

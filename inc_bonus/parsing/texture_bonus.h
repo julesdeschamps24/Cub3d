@@ -14,7 +14,7 @@
 # define TEXTURE_BONUS_H
 
 # include "libft.h"
-# include "struct.h"
+# include "struct_bonus.h"
 # include <fcntl.h>
 # include <stdbool.h>
 # include <stdio.h>
