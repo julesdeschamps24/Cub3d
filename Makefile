@@ -12,7 +12,7 @@
 
 CC = cc
 NAME = cub3D
-HEADER = inc/cub3d.h
+B_NAME = cub3d_bonus
 SRCS = src/main.c \
 	   src/parsing/parsing.c \
 	   src/parsing/texture.c \
@@ -43,8 +43,41 @@ SRCS = src/main.c \
 	   src/free/free_struct.c \
 	   src/free/destroy_img.c 
 
+B_SRCS = src_bonus/main_bonus.c \
+	   src_bonus/parsing/parsing_bonus.c \
+	   src_bonus/parsing/texture_bonus.c \
+	   src_bonus/parsing/parse_map_bonus.c \
+	   src_bonus/parsing/map_splitter_bonus.c \
+	   src_bonus/parsing/check_content_bonus.c \
+	   src_bonus/parsing/extract_identifier_bonus.c \
+	   src_bonus/parsing/extract_bound_bonus.c \
+	   src_bonus/init/mlx_init_bonus.c \
+	   src_bonus/init/init_pointers_bonus.c \
+	   src_bonus/init/setup_game_bonus.c \
+	   src_bonus/init/init_entities_bonus.c \
+	   src_bonus/game/game_disptach_bonus.c \
+	   src_bonus/game/finish_game_bonus.c \
+	   src_bonus/game/move_player_bonus.c \
+	   src_bonus/game/player_utils_bonus.c \
+	   src_bonus/game/minimap_bonus.c \
+	   src_bonus/game/draw_player_bonus.c \
+	   src_bonus/game/draw_pixels_bonus.c \
+	   src_bonus/game/key_management_bonus.c \
+	   src_bonus/game/obj_management_bonus.c \
+	   src_bonus/game/obj_management_utils_bonus.c \
+	   src_bonus/game/mouse_management_bonus.c \
+	   src_bonus/game/door_management_bonus.c \
+	   src_bonus/game/init_raycast_bonus.c \
+	   src_bonus/game/cast_rays_bonus.c \
+	   src_bonus/error/error_bonus.c \
+	   src_bonus/free/free_struct_bonus.c \
+	   src_bonus/free/destroy_img_bonus.c 
+
 OBJS = $(SRCS:.c=.o)
-CFLAGS = -Wall -Wextra -Werror -g -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/game #TODO -Werror flag
+B_OBJS = $(B_SRCS:.c=.o)
+CFLAGS = -Wall -Wextra -Werror -g
+INC = -I libft -I minilibx-linux -I inc -I inc/parsing -I inc/game
+B_INC = -I libft -I minilibx-linux -I inc_bonus -I inc_bonus/parsing -I inc_bonus/game
 MLX = minilibx-linux/libmlx.a
 LDFLAGS =  $(LIBFT) $(MLX) $(shell pkg-config --libs x11 xext)
 LIBFT = libft/libft.a
@@ -54,10 +87,15 @@ ARGS = maps/test_bonus.cub
 all:$(NAME)
 
 $(NAME): $(MLX) $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) -o $(NAME) -lm
+	$(CC) $(CFLAGS) $(INC) $(OBJS) $(LDFLAGS) -o $(NAME) -lm
 
-%.o : %.c $(HEADER_BONUS) $(HEADER)
-	$(CC) $(CFLAGS) $< -c -o $@
+bonus:$(B_NAME)
+
+$(B_NAME): $(MLX) $(B_OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(B_INC) $(B_OBJS) $(LDFLAGS) -o $(B_NAME) -lm
+
+%.o : %.c 
+	$(CC) $(CFLAGS) $(INC) $(B_INC) $< -c -o $@
 
 $(LIBFT):
 	make -C libft
@@ -69,12 +107,12 @@ minilibx-linux:
 	git clone https://github.com/42Paris/minilibx-linux.git
 
 fclean: clean
-	rm -f $(NAME) $(LIBFT) $(MLX)
+	rm -f $(NAME) $(B_NAME) $(LIBFT) $(MLX)
 
 clean:
 	make clean -C libft
 	make clean -C minilibx-linux
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(B_OBJS)
 
 
 run: all
@@ -85,4 +123,4 @@ run2: all
 
 re: fclean all
 
-.PHONY: all fclean clean run run2 re 
+.PHONY: all bonus fclean clean run run2 re 

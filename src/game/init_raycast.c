@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   raycast.c                                          :+:      :+:    :+:   */
+/*   init_raycast.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sacgarci <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 02:37:37 by sacgarci          #+#    #+#             */
-/*   Updated: 2025/09/01 02:37:37 by sacgarci         ###   ########.fr       */
+/*   Updated: 2025/09/03 17:41:41 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "struct.h"
 #include "defined_values.h"
 #include "cub3d.h"
 #include <math.h>
-#include <stdio.h>
 
 static void	init_ray_dist_and_step(t_args *args,
 		t_2_vectors *step, t_2_vectors map_tile)

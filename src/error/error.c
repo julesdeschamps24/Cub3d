@@ -10,10 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "error_msg.h"
 #include "free.h"
-#include "libft.h"
-#include "struct.h"
 
 int	freerror_return(void *ptr, int floor, char *err_msg, int status)
 {
