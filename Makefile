@@ -11,7 +11,7 @@
 # **************************************************************************** #
 
 CC = cc
-NAME = cub3D
+NAME = cub3d
 B_NAME = cub3d_bonus
 SRCS = src/main.c \
 	   src/parsing/parsing.c \
