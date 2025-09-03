@@ -39,7 +39,7 @@ void	ms_sleep(int ms)
 	}
 }
 
-int	render(t_args *args)
+static int	render(t_args *args)
 {
 	static bool	first_loop = true;
 
