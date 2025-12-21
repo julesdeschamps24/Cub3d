@@ -8,11 +8,10 @@ F 255,255,255
 C 0,0,0
 
 DOOR textures/door.xpm
-ENEMIE textures/enemie/bubble_gum
 
 11111111
 10000001
 100N0001
 10020001
-10030001
+10000001
 11111111
