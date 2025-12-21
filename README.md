@@ -4,9 +4,7 @@ Un moteur de raycasting 3D inspiré de Wolfenstein 3D, réalisé dans le cadre d
 
 ## 📹 Démo
 
-https://github.com/user-attachments/assets/demo.mp4
-
-https://github.com/user-attachments/assets/demo.mp4
+![Cub3D Demo](assets/demo.gif)
 
 > *Naviguez dans un labyrinthe en 3D avec gestion des textures, minimap et portes !*
 
@@ -109,8 +107,8 @@ sudo apt install build-essential libx11-dev libxext-dev
 
 ## 👥 Auteurs
 
-- **sacgarci** - [42](https://42.fr)
-- **judescha** - [42](https://42.fr)
+- **sacgarci** - [@Petibros](https://github.com/Petibros)
+- **judescha** - [@julesdeschamps24](https://github.com/julesdeschamps24)
 
 ## 📜 Licence
 
